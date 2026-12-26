@@ -98,6 +98,7 @@ const LUGARES = {
   'jogos:primeiro-acorde': ['Primeiro Acorde', 'O jogo do dia pode ficar indisponível.'],
   jogos: ['Jogos', 'Um jogo não respondeu ou ficou sem o desafio do dia.'],
   agendador: ['Agendador do Caderno', 'O robô não foi iniciado nesse horário.'],
+  'agendador:chave': ['Chave do agendador do Caderno', 'Os robôs ainda funcionam. Depois dessa data, carrossel e Reel de horário fixo e datas comemorativas não saem, e notícias e newsletter atrasam.'],
   redis: ['Banco de dados (Redis)', 'Comentários, curtidas, painel e jogos ficam sem funcionar.'],
   'robo:caderno-coleta': ['Coleta de notícias', 'Notícias podem não ter sido publicadas nesta rodada.'],
   'robo:caderno-newsletter': ['Envio da newsletter', 'Assinantes podem não ter recebido o e-mail de hoje.'],
@@ -128,6 +129,7 @@ function descreverLugar({ parte, origem = '', pagina = '/' }) {
 
 // ---------- o que fazer ----------
 const ORIENTACOES = [
+  [/^A chave do GitHub|^GitHub respondeu 401 ao disparar/, 'Gere outra chave no GitHub, atualize a variável na Vercel e faça um novo deploy. Passo a passo em src/monitoramento/README.md, "Trocar a chave do agendador".'],
   [/^A fonte de notícias/, 'Caso isolado pode ser ignorado: as outras fontes seguem valendo. Se durar dias, o site da fonte mudou ou passou a bloquear a coleta; revise-a em scripts/caderno/fontes.mjs.'],
   [/^O servidor (?:caiu|demorou)/, 'Abra os logs da função na Vercel, no mesmo horário deste aviso.'],
   [/Brevo recusou os campos/, 'Em geral é erro de preenchimento. Se repetir, confira no Brevo se os campos do formulário mudaram.'],
