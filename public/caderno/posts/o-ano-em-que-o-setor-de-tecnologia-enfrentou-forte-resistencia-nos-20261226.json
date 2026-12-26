@@ -1,0 +1,75 @@
+{
+  "versao": 1,
+  "slug": "o-ano-em-que-o-setor-de-tecnologia-enfrentou-forte-resistencia-nos-20261226",
+  "titulo": "O ano em que o setor de tecnologia enfrentou forte resistência nos Estados Unidos",
+  "subtitulo": "Grandes empresas de tecnologia e inteligência artificial lidam com reações negativas da sociedade, moratórias de data centers e reviravoltas políticas em 2026.",
+  "resumo": "O ano de 2026 marcou uma virada de cenário para o setor de tecnologia e inteligência artificial nos Estados Unidos, que passou de um momento de euforia e forte apoio político para uma onda generalizada de rejeição pública, bloqueios de infraestrutura e processos judiciais históricos.",
+  "categoria": "negocios",
+  "tags": [
+    "inteligência artificial",
+    "mercado de tecnologia",
+    "big tech",
+    "regulação"
+  ],
+  "publicadoEm": "2026-12-26T20:15:01.821Z",
+  "atualizadoEm": "2026-12-26T20:15:01.821Z",
+  "tempoLeitura": 3,
+  "palavras": 437,
+  "pontosChave": [
+    "Comunidades locais bloquearam ou atrasaram mais de 140 projetos de data centers.",
+    "Processos judiciais contra a Meta resultaram em acordos multibilionários.",
+    "Derrotas eleitorais democratas mudaram o panorama político para líderes de tecnologia."
+  ],
+  "secoes": [
+    {
+      "titulo": "Reação popular contra expansão de data centers",
+      "paragrafos": [
+        "A indústria tecnológica iniciou o ano de 2026 embalada pelo avanço acelerado da inteligência artificial e por planos ambiciosos de construção de infraestrutura nos Estados Unidos. No entanto, o cenário transformou-se radicalmente ao longo dos meses com o surgimento de uma oposição ferrenha por parte de comunidades locais. Moradores se mobilizaram para barrar a instalação de novos centros de dados devido a preocupações com o consumo excessivo de energia, poluição sonora e a desvalorização de propriedades.",
+        "De acordo com dados de monitoramento do setor, centenas de instalações de grande porte sofreram atrasos ou foram bloqueadas nos primeiros nove meses do ano. A rejeição popular foi tão expressiva que propostas locais voltadas a limitar a construção de novos centros de dados obtiveram ampla aprovação em votações municipais, refletindo o descontentamento da população com os impactos ambientais e na qualidade de vida."
+      ]
+    },
+    {
+      "titulo": "Processos judiciais e o cerco regulatório",
+      "paragrafos": [
+        "Além da resistência nas ruas, as principais empresas do setor enfrentaram uma série de ações judiciais de grande repercussão que culminaram em julgamentos neste ano. Gigantes da tecnologia responderam a acusações relacionadas a práticas de design viciante em plataformas digitais e à falta de proteção adequada para usuários jovens. Jurados em tribunais estaduais responsabilizaram companhias por danos causados à saúde mental de menores e por negligência em relação à segurança infantil.",
+        "O impacto financeiro e operacional dessas disputas foi severo para algumas das maiores marcas do mercado. Uma das empresas envolvidas concordou em pagar uma quantia expressiva em acordo judicial e precisará modificar de forma drástica a operação de seus produtos para menores de idade. Outras companhias também negociaram acordos para encerrar contenciosos envolvendo a implementação de ferramentas de inteligência artificial em ambientes educacionais."
+      ]
+    },
+    {
+      "titulo": "Mudança no cenário político após as eleições",
+      "paragrafos": [
+        "No plano político, executivos do setor que mantinham laços estreitos com a administração federal passaram a enfrentar um ambiente muito mais hostil após as eleições de meio de mandato. Candidatos ligados à indústria tecnológica tornaram-se alvos de campanhas críticas, e investimentos pesados feitos por bilionários em candidaturas não foram suficientes para conter o avanço de opositores que prometeram maior rigor regulatório.",
+        "Com a nova configuração no Congresso americano, lideranças de destaque da área de inteligência artificial e de fabricantes de chips passaram a ser alvos de investigações e de um escrutínio parlamentar sem precedentes. Diante do novo panorama político, alguns executivos que antes apoiavam abertamente o governo buscaram se distanciar publicamente de suas antigas posições partidárias."
+      ]
+    }
+  ],
+  "porQueImporta": "Para empresas e desenvolvedores, o endurecimento do cenário regulatório e a forte oposição social nos Estados Unidos indicam que o ritmo de expansão da inteligência artificial e de grandes infraestruturas passará a exigir maior transparência, conformidade rigorosa e diálogo comunitário para evitar custos judiciais e bloqueios operacionais.",
+  "gancho": "Protestos e barreiras locais atrasaram centenas de data centers de inteligência artificial nos Estados Unidos.",
+  "chamada": "O ano em que a revolta contra a tecnologia se tornou real",
+  "assuntosImagem": [
+    "Jensen Huang",
+    "OpenAI",
+    "Meta"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/b9aa4726255bbce369ecc6d76d08ef4827be059d/21_0_3663_2933/2000.jpg",
+    "largura": 1999,
+    "altura": 1601,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real",
+      "titulo": "The year the big tech backlash got real",
+      "publicadoEm": "2026-12-26T16:00:26.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-26T20:15:01.821Z"
+  }
+}

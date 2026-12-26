@@ -1,8 +1,49 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-26T15:51:19.494Z",
-  "proximaAtualizacao": "2026-12-26T20:05:00.000Z",
+  "atualizadoEm": "2026-12-26T20:15:01.821Z",
+  "proximaAtualizacao": "2026-12-27T00:05:00.000Z",
   "posts": [
+    {
+      "slug": "o-ano-em-que-o-setor-de-tecnologia-enfrentou-forte-resistencia-nos-20261226",
+      "titulo": "O ano em que o setor de tecnologia enfrentou forte resistência nos Estados Unidos",
+      "subtitulo": "Grandes empresas de tecnologia e inteligência artificial lidam com reações negativas da sociedade, moratórias de data centers e reviravoltas políticas em 2026.",
+      "resumo": "O ano de 2026 marcou uma virada de cenário para o setor de tecnologia e inteligência artificial nos Estados Unidos, que passou de um momento de euforia e forte apoio político para uma onda generalizada de rejeição pública, bloqueios de infraestrutura e processos judiciais históricos.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligência artificial",
+        "mercado de tecnologia",
+        "big tech",
+        "regulação"
+      ],
+      "publicadoEm": "2026-12-26T20:15:01.821Z",
+      "tempoLeitura": 3,
+      "destaque": 5.37,
+      "imagem": {
+        "url": "https://media.guim.co.uk/b9aa4726255bbce369ecc6d76d08ef4827be059d/21_0_3663_2933/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real"
+        }
+      ],
+      "chave": [
+        "year",
+        "big",
+        "tech",
+        "backlash",
+        "got",
+        "real"
+      ],
+      "entidades": [
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real"
+      ]
+    },
     {
       "slug": "marcas-de-beleza-e-moda-apostam-em-criadoras-de-conteudo-com-mais-de-20261226",
       "titulo": "Marcas de beleza e moda apostam em criadoras de conteúdo com mais de 50 anos",
