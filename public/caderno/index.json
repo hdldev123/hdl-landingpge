@@ -1,8 +1,150 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-25T20:47:09.741Z",
-  "proximaAtualizacao": "2026-12-26T01:05:00.000Z",
+  "atualizadoEm": "2026-12-26T15:51:19.494Z",
+  "proximaAtualizacao": "2026-12-26T20:05:00.000Z",
   "posts": [
+    {
+      "slug": "marcas-de-beleza-e-moda-apostam-em-criadoras-de-conteudo-com-mais-de-20261226",
+      "titulo": "Marcas de beleza e moda apostam em criadoras de conteúdo com mais de 50 anos",
+      "subtitulo": "Comunidade de influenciadoras seniores conquista espaço no mercado digital e desafia o foco tradicional na juventude",
+      "resumo": "Marcas de moda e beleza direcionam investimentos para influenciadoras digitais acima dos 50 anos, impulsionadas pelo alto poder de consumo desse público e pela consolidação de parcerias de longo prazo na internet.",
+      "categoria": "negocios",
+      "tags": [
+        "negocios",
+        "mercado de tecnologia",
+        "redes sociais",
+        "influenciadores",
+        "tendencias"
+      ],
+      "publicadoEm": "2026-12-26T15:51:19.494Z",
+      "tempoLeitura": 2,
+      "destaque": 5.88,
+      "imagem": {
+        "url": "https://media.guim.co.uk/81415253a01ef989936145b078fd97c8a1d75fbb/0_0_3163_2530/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty"
+        }
+      ],
+      "chave": [
+        "silver",
+        "dollar",
+        "50-plus",
+        "influencers",
+        "fashion",
+        "beauty",
+        "hottest",
+        "ticket"
+      ],
+      "entidades": [
+        "50-plus"
+      ],
+      "urls": [
+        "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty"
+      ]
+    },
+    {
+      "slug": "pesquisa-revela-forte-ceticismo-publico-e-desconfianca-sobre-20261226",
+      "titulo": "Pesquisa revela forte ceticismo público e desconfiança sobre inteligência artificial no Ocidente",
+      "subtitulo": "Estudo aponta que cidadãos de países ocidentais defendem regulamentação mais rígida para a inteligência artificial e um ritmo de desenvolvimento mais lento",
+      "resumo": "Levantamento realizado em países ocidentais indica que o ceticismo em relação à inteligência artificial supera o otimismo, com forte desconfiança nas empresas desenvolvedoras e apoio a regras mais rígidas.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "regulamentação",
+        "pesquisa",
+        "tecnologia",
+        "mercado"
+      ],
+      "publicadoEm": "2026-12-26T09:08:33.784Z",
+      "tempoLeitura": 3,
+      "destaque": 5.86,
+      "imagem": {
+        "url": "https://media.guim.co.uk/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+        }
+      ],
+      "chave": [
+        "western",
+        "public",
+        "opinion",
+        "towards",
+        "ai",
+        "defined",
+        "distrust",
+        "survey",
+        "finds"
+      ],
+      "entidades": [
+        "ocidente"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+      ]
+    },
+    {
+      "slug": "em-mensagem-de-natal-rei-charles-iii-pede-que-avanco-tecnologico-nao-20261225",
+      "titulo": "Em mensagem de Natal, rei Charles III pede que avanço tecnológico não ofusque a humanidade",
+      "subtitulo": "Monarca britânico ressalta o poder transformador das inovações e defende que virtudes como compaixão e solidariedade não podem ser programadas em chips",
+      "resumo": "Durante seu tradicional pronunciamento de fim de ano gravado em Highgrove, o rei Charles III alertou sobre os impactos do avanço acelerado da tecnologia e defendeu a preservação de valores humanos essenciais diante da expansão da inteligência artificial.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "tecnologia",
+        "reino unido",
+        "ética"
+      ],
+      "publicadoEm": "2026-12-26T01:12:48.642Z",
+      "tempoLeitura": 3,
+      "destaque": 8.22,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/yMNqGkW4t41ZmdjMyFUlZJCSZbE=/4480x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/5/N/quw5kJQYKE8lmJXUQ5RA/2026-04-29t174245z-1861301134-rc24zka48uv6-rtrmadp-3-usa-britain-king.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/25/charles-ia.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/25/carros-e-tecnologia/rei-charles-iii-alerta-para-que-inteligencia-artificial-nao-ofusque-qualidades-humanas"
+        }
+      ],
+      "chave": [
+        "rei",
+        "charles",
+        "iii",
+        "nao",
+        "ofusque",
+        "qualidades",
+        "humanas",
+        "alerta",
+        "inteligencia",
+        "artificial",
+        "faz",
+        "apelo",
+        "ia"
+      ],
+      "entidades": [
+        "charles",
+        "iii",
+        "natal"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/25/charles-ia.ghtml",
+        "https://olhardigital.com.br/2026/12/25/carros-e-tecnologia/rei-charles-iii-alerta-para-que-inteligencia-artificial-nao-ofusque-qualidades-humanas"
+      ]
+    },
     {
       "slug": "eua-aprovam-novas-restricoes-a-chips-e-china-alerta-para-caos-no-20261225",
       "titulo": "EUA aprovam novas restrições a chips e China alerta para caos no mercado global",

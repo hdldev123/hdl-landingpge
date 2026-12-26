@@ -7,6 +7,7 @@ rastreio de desempenho e sem estatística de visita. **Sem `SENTRY_DSN`, nada é
 |---|---|---|
 | Navegador (home, Caderno, Jogos, painel) | Erro de JavaScript; função da API que caiu ou estourou o tempo; imagem, estilo ou código do site que não existe; formulário de contato que não foi enviado | `navegador.js` |
 | API (`api/`) | Falha inesperada, serviço fora do ar ou variável de ambiente ausente | `api/_lib/monitoramento.js` |
+| Agendador do Caderno (`api/caderno/agendador.js`) | Robô que não foi iniciado; chave do GitHub que vence em 14 dias ou menos | `api/_lib/monitoramento.js` |
 | Robôs do Caderno (GitHub Actions) | Rodada que falha ou termina com ressalva, com o motivo e as últimas linhas do log | `scripts/caderno/encerrar.mjs` |
 
 **Nível:** `error` é algo que não funcionou; `warning` é algo que o site contornou (voz natural, revisão por IA,
@@ -51,6 +52,23 @@ tratamento de dados (DPA) do Sentry.
 5. No GitHub, em *Settings › Secrets and variables › Actions*, crie (em Variables ou em Secrets) `SENTRY_DSN` com o mesmo valor.
 6. Teste: no site publicado, abra o console do navegador e rode
    `setTimeout(() => { throw new Error('Teste do Sentry') })`. O aviso chega em segundos.
+
+## Trocar a chave do agendador
+
+O agendador da Vercel inicia os robôs do Caderno com um token do GitHub, em `GITHUB_DISPATCH_TOKEN`. Quando ele
+vence, o GitHub responde 401: carrossel e Reel de horário fixo e datas comemorativas param, e coleta e newsletter
+passam a depender do agendamento reserva do GitHub, que atrasa. A tela **Agendamentos** do painel usa o mesmo token
+e deixa de mostrar as execuções recentes.
+
+1. No GitHub, entre com a conta dona do repositório (`hdldev123`) e abra *Settings › Developer settings ›
+   Personal access tokens › Fine-grained tokens*.
+2. No token do agendador, use **Regenerate token** e escolha a validade. O token antigo para de valer na hora: siga
+   até o passo 4 sem interromper. Para trocar sem intervalo, crie outro (acesso só a este repositório, com
+   **Actions: Read and write**) e apague o antigo depois do deploy.
+3. Na Vercel, atualize `GITHUB_DISPATCH_TOKEN` em Production.
+4. Refaça o deploy de produção. Sem isso, o site continua com o token antigo.
+5. Na hora cheia seguinte, dentro da janela da coleta, confira em *Actions* se a coleta começou por
+   `workflow_dispatch`.
 
 ## Variáveis de ambiente
 

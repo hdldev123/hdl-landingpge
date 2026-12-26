@@ -6,7 +6,8 @@
 // dispara o workflow correspondente via API (workflow_dispatch).
 //
 // Variáveis de ambiente (Vercel):
-//   GITHUB_DISPATCH_TOKEN  token fine-grained com "Actions: Read and write" neste repositório
+//   GITHUB_DISPATCH_TOKEN  token fine-grained com "Actions: Read and write" neste repositório;
+//                          como trocar: src/monitoramento/README.md
 //   GITHUB_REPO            opcional, padrão hdldev123/hdl-solucoes.github.io
 import { handleSchedule } from '@vercel/schedules';
 import { obterRedis } from '../_lib/redis.js';
@@ -25,6 +26,9 @@ export const ATRASO_MAX_MS = 2 * 3600 * 1000;
 // O Instagram usa horários fixos: uma entrega com mais de 50 min de atraso cairia no horário errado.
 export const ATRASO_MAX_INSTAGRAM_MS = 50 * 60 * 1000;
 
+// Antecedência do aviso de que o token do GitHub vai vencer.
+export const AVISO_VENCIMENTO_MS = 14 * 24 * 3600 * 1000;
+
 // Nome do schedule no vercel.json → workflow a disparar.
 export const AGENDAMENTOS = {
   'caderno-coleta': { workflow: 'caderno-hdl.yml', inputs: { agendado: 'true' } },
@@ -33,7 +37,20 @@ export const AGENDAMENTOS = {
   'instagram-datas': { workflow: 'caderno-instagram.yml', inputs: { formato: 'data', agendado: 'true' } },
 };
 
-export async function dispararWorkflow(nome, { env = process.env, fetchFn = fetch, inputs = {} } = {}) {
+// O GitHub informa a validade em cada resposta ("2026-12-26 12:20:00 UTC" ou com "-0300"); token sem
+// validade não traz o cabeçalho. Só a newsletter avisa: dispara todo dia, sem depender do CMS, com
+// no máximo 6 avisos por dia em vez de um a cada disparo.
+async function avisarVencimento(nome, resp, { agora, avisar }) {
+  if (nome !== 'caderno-newsletter') return;
+  const vence = Date.parse(resp.headers.get('github-authentication-token-expiration') ?? '');
+  if (!Number.isFinite(vence) || vence - agora.getTime() > AVISO_VENCIMENTO_MS) return;
+  const data = new Date(vence).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  await avisar(`A chave do GitHub que inicia os robôs vence em ${data}.`, { origem: 'agendador:chave', nivel: 'warning' });
+}
+
+export async function dispararWorkflow(nome, {
+  env = process.env, fetchFn = fetch, inputs = {}, agora = new Date(), avisar = reportarErro,
+} = {}) {
   const alvo = AGENDAMENTOS[nome];
   if (!alvo) throw new Error(`Agendamento desconhecido: ${nome}`);
   const token = env.GITHUB_DISPATCH_TOKEN;
@@ -52,17 +69,20 @@ export async function dispararWorkflow(nome, { env = process.env, fetchFn = fetc
     body: JSON.stringify({ ref: 'main', inputs: { ...alvo.inputs, ...inputs } }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  // Sem o corpo da resposta: o Sentry oculta textos com "credentials".
+  if (resp.status === 401) throw new Error(`GitHub respondeu 401 ao disparar ${alvo.workflow}: chave recusada ou vencida.`);
   if (!resp.ok) {
     const detalhe = await resp.text().catch(() => '');
     throw new Error(`GitHub respondeu ${resp.status} ao disparar ${alvo.workflow}: ${detalhe.slice(0, 300)}`);
   }
+  await avisarVencimento(nome, resp, { agora, avisar });
   return { workflow: alvo.workflow };
 }
 
 const avisarAtraso = (nome) => reportarErro('A Vercel entregou o horário com atraso demais e a rodada foi pulada.', { origem: `agendador:${nome}`, nivel: 'warning' });
 
 export async function executarAgendamento(metadata, {
-  env = process.env, fetchFn = fetch, agora = new Date(), redis,
+  env = process.env, fetchFn = fetch, agora = new Date(), redis, avisar,
 } = {}) {
   const atraso = agora.getTime() - new Date(metadata.scheduledAt).getTime();
   if (Number.isFinite(atraso) && atraso > ATRASO_MAX_MS) {
@@ -115,7 +135,7 @@ export async function executarAgendamento(metadata, {
     }
     inputs = { formato, agendado: 'true' };
   }
-  const { workflow } = await dispararWorkflow(metadata.name, { env, fetchFn, inputs });
+  const { workflow } = await dispararWorkflow(metadata.name, { env, fetchFn, inputs, agora, avisar });
   console.log(`[agendador] ${metadata.name} (${metadata.executionId}) → ${workflow} disparado.`);
   return { disparado: true, workflow };
 }

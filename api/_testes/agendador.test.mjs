@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dispararWorkflow, executarAgendamento, AGENDAMENTOS, ATRASO_MAX_MS, ATRASO_MAX_INSTAGRAM_MS } from '../caderno/agendador.js';
+import { dispararWorkflow, executarAgendamento, AGENDAMENTOS, AVISO_VENCIMENTO_MS, ATRASO_MAX_MS, ATRASO_MAX_INSTAGRAM_MS } from '../caderno/agendador.js';
 
 const ENV = { GITHUB_DISPATCH_TOKEN: 'ghp_teste' };
 
@@ -37,7 +37,34 @@ test('agendador: erros de configuração e da API viram exceção (500 no histó
   await assert.rejects(dispararWorkflow('desconhecido', { env: ENV, fetchFn: fn }), /Agendamento desconhecido/);
   await assert.rejects(dispararWorkflow('caderno-coleta', { env: {}, fetchFn: fn }), /GITHUB_DISPATCH_TOKEN ausente/);
   const { fn: fn401 } = fetchFalso(401, '{"message":"Bad credentials"}');
-  await assert.rejects(dispararWorkflow('caderno-coleta', { env: ENV, fetchFn: fn401 }), /GitHub respondeu 401.*Bad credentials/);
+  await assert.rejects(dispararWorkflow('caderno-coleta', { env: ENV, fetchFn: fn401 }), /^Error: GitHub respondeu 401 ao disparar caderno-hdl\.yml: chave recusada ou vencida\.$/);
+  const { fn: fn422 } = fetchFalso(422, '{"message":"Unexpected inputs"}');
+  await assert.rejects(dispararWorkflow('caderno-coleta', { env: ENV, fetchFn: fn422 }), /GitHub respondeu 422.*Unexpected inputs/);
+});
+
+test('agendador: a newsletter avisa quando a chave do GitHub está perto de vencer', async () => {
+  const agora = new Date('2026-12-26T12:00:00Z');
+  const avisosCom = async (nome, validade) => {
+    const avisos = [];
+    const fetchFn = async () => new Response(null, {
+      status: 204, headers: validade ? { 'GitHub-Authentication-Token-Expiration': validade } : {},
+    });
+    const metadata = { name: nome, executionId: 'v', scheduledAt: agora };
+    const r = await executarAgendamento(metadata, {
+      env: ENV, fetchFn, agora, redis: redisComConfig(null), avisar: async (...args) => { avisos.push(args); },
+    });
+    assert.equal(r.disparado, true);
+    return avisos;
+  };
+  const esperado = [['A chave do GitHub que inicia os robôs vence em 05/01/2027.', { origem: 'agendador:chave', nivel: 'warning' }]];
+  assert.deepEqual(await avisosCom('caderno-newsletter', '2027-01-06 01:30:00 UTC'), esperado); // 22h30 do dia 5 em Brasília
+  assert.deepEqual(await avisosCom('caderno-newsletter', '2027-01-05 22:30:00 -0300'), esperado);
+  const limite = agora.getTime() + AVISO_VENCIMENTO_MS;
+  assert.equal((await avisosCom('caderno-newsletter', new Date(limite).toISOString())).length, 1);
+  assert.equal((await avisosCom('caderno-newsletter', new Date(limite + 1000).toISOString())).length, 0);
+  assert.equal((await avisosCom('caderno-newsletter', '')).length, 0); // token sem validade
+  assert.equal((await avisosCom('caderno-newsletter', 'formato novo')).length, 0);
+  assert.equal((await avisosCom('caderno-coleta', '2027-01-06 01:30:00 UTC')).length, 0);
 });
 
 test('agendador: ocorrência muito atrasada é descartada; no prazo é disparada', async () => {

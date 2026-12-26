@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "slug": "marcas-de-beleza-e-moda-apostam-em-criadoras-de-conteudo-com-mais-de-20261226",
+  "titulo": "Marcas de beleza e moda apostam em criadoras de conteúdo com mais de 50 anos",
+  "subtitulo": "Comunidade de influenciadoras seniores conquista espaço no mercado digital e desafia o foco tradicional na juventude",
+  "resumo": "Marcas de moda e beleza direcionam investimentos para influenciadoras digitais acima dos 50 anos, impulsionadas pelo alto poder de consumo desse público e pela consolidação de parcerias de longo prazo na internet.",
+  "categoria": "negocios",
+  "tags": [
+    "negocios",
+    "mercado de tecnologia",
+    "redes sociais",
+    "influenciadores",
+    "tendencias"
+  ],
+  "publicadoEm": "2026-12-26T15:51:19.494Z",
+  "atualizadoEm": "2026-12-26T15:51:19.494Z",
+  "tempoLeitura": 2,
+  "palavras": 353,
+  "pontosChave": [
+    "Marcas de moda e beleza valorizam influenciadoras com mais de 50 anos.",
+    "O mercado reconhece o elevado poder de compra do público sênior.",
+    "Parcerias pontuais dão lugar a contratos de longo prazo e campanhas amplas.",
+    "O avanço de criadoras virtuais geradas por inteligência artificial gera preocupação."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O ecossistema de influência digital passa por uma transformação profunda com a valorização de criadoras de conteúdo com mais de 50 anos por marcas globais de moda e beleza. O que antes era restrito a campanhas pontuais e focadas exclusivamente no público jovem evoluiu para colaborações contínuas e estratégicas nas plataformas sociais.",
+        "Nomes de destaque acumulam centenas de milhares ou até milhões de seguidores, provando que o engajamento digital cruza barreiras geracionais. Profissionais da área apontam que o mercado finalmente compreendeu o potencial financeiro e a fidelidade do público sênior, que busca referências reais de consumo alinhadas à própria faixa etária."
+      ]
+    },
+    {
+      "titulo": "A transição de nicho para o centro do mercado",
+      "paragrafos": [
+        "A jornada para obter reconhecimento corporativo exigiu perseverança por parte das pioneiras desse segmento. Há cerca de uma década, obter apoio financeiro ou recebimento de mercadorias adequadas para peles maduras representava um desafio constante, com empresas muitas vezes limitando o público a estereótipos antiquados.",
+        "Com o amadurecimento das plataformas sociais, a dinâmica comercial mudou de forma significativa. Especialistas do setor relatam que as empresas passaram a integrar mulheres de diferentes idades em eventos presenciais e campanhas publicitárias, buscando refletir a diversidade demográfica real de suas consumidoras.",
+        "O crescimento da visibilidade trouxe estabilidade financeira e contratos duraderos. Algumas criadoras relatam parcerias recorrentes com dezenas de marcas ao longo de um único ano, consolidando uma relação de confiança mútua que antes parecia improvável no ambiente digital."
+      ]
+    },
+    {
+      "titulo": "Novos desafios com o avanço de avatares virtuais",
+      "paragrafos": [
+        "Apesar dos avanços conquistados ao longo dos últimos quinze anos, o cenário atual apresenta novas incertezas com a proliferação de perfis sintéticos. A ascensão de avatares e criadoras geradas por inteligência artificial que simulam mulheres idosas perfeitas desperta receios quanto ao futuro do trabalho humano no setor.",
+        "Especialistas do setor alertam que a popularização dessas imagens sintéticas pode criar expectativas irreais nos consumidores e prejudicar a trajetória de mulheres reais que construíram sua audiência com dedicação e autenticidade ao longo dos anos."
+      ]
+    }
+  ],
+  "porQueImporta": "A ascensão de influenciadoras seniores redefine estratégias de marketing para empresas e criadores de conteúdo no Brasil e no mundo, demonstrando a força econômica de um público frequentemente negligenciado pelas marcas e destacando a urgência de debater os impactos éticos da inteligência artificial na representatividade digital.",
+  "chamada": "O poder das influenciadoras seniores na internet",
+  "assuntosImagem": [
+    "Influencer marketing",
+    "Social media",
+    "Ageism"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/81415253a01ef989936145b078fd97c8a1d75fbb/0_0_3163_2530/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty",
+      "titulo": "The silver dollar: why 50-plus influencers are fashion and beauty’s hottest ticket",
+      "publicadoEm": "2026-12-26T15:00:24.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-26T15:51:19.494Z"
+  }
+}
