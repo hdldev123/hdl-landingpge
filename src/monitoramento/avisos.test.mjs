@@ -64,6 +64,16 @@ test('a orientação combina com a falha', () => {
   assert.match(oQueFazer({}, 'O Brevo recusou o cadastro (HTTP 400) no formulário de contato.'), /segue por e-mail/);
 });
 
+test('chave do agendador: o aviso diz o impacto e onde está o passo a passo', () => {
+  const vencendo = evento({ parte: 'api', origem: 'agendador:chave' }, 'Aviso', 'A chave do GitHub que inicia os robôs vence em 05/01/2027.');
+  assert.equal(vencendo.exception.values[0].type, '[API] Chave do agendador do Caderno');
+  assert.match(vencendo.contexts.Resumo.Impacto, /ainda funcionam/);
+  assert.match(vencendo.contexts.Resumo['O que fazer'], /novo deploy.*README/);
+  const recusada = evento({ parte: 'api', origem: 'agendador:caderno-coleta' }, 'Error', 'GitHub respondeu 401 ao disparar caderno-hdl.yml: chave recusada ou vencida.');
+  assert.match(recusada.contexts.Resumo.Impacto, /não foi iniciado/);
+  assert.match(recusada.contexts.Resumo['O que fazer'], /novo deploy.*README/);
+});
+
 test('só o erro avisado ganha o título; as causas mantêm o tipo', () => {
   const e = prepararEvento({ tags: { parte: 'api', origem: 'cms' }, exception: { values: [{ type: 'RangeError', value: 'a' }, { type: 'Error', value: 'b' }] } });
   assert.deepEqual(e.exception.values.map((x) => x.type), ['RangeError', '[API] Painel de edição']);
