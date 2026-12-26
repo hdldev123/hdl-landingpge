@@ -1,8 +1,51 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-26T09:08:33.784Z",
-  "proximaAtualizacao": "2026-12-26T13:05:00.000Z",
+  "atualizadoEm": "2026-12-26T15:51:19.494Z",
+  "proximaAtualizacao": "2026-12-26T20:05:00.000Z",
   "posts": [
+    {
+      "slug": "marcas-de-beleza-e-moda-apostam-em-criadoras-de-conteudo-com-mais-de-20261226",
+      "titulo": "Marcas de beleza e moda apostam em criadoras de conteúdo com mais de 50 anos",
+      "subtitulo": "Comunidade de influenciadoras seniores conquista espaço no mercado digital e desafia o foco tradicional na juventude",
+      "resumo": "Marcas de moda e beleza direcionam investimentos para influenciadoras digitais acima dos 50 anos, impulsionadas pelo alto poder de consumo desse público e pela consolidação de parcerias de longo prazo na internet.",
+      "categoria": "negocios",
+      "tags": [
+        "negocios",
+        "mercado de tecnologia",
+        "redes sociais",
+        "influenciadores",
+        "tendencias"
+      ],
+      "publicadoEm": "2026-12-26T15:51:19.494Z",
+      "tempoLeitura": 2,
+      "destaque": 5.88,
+      "imagem": {
+        "url": "https://media.guim.co.uk/81415253a01ef989936145b078fd97c8a1d75fbb/0_0_3163_2530/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty"
+        }
+      ],
+      "chave": [
+        "silver",
+        "dollar",
+        "50-plus",
+        "influencers",
+        "fashion",
+        "beauty",
+        "hottest",
+        "ticket"
+      ],
+      "entidades": [
+        "50-plus"
+      ],
+      "urls": [
+        "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty"
+      ]
+    },
     {
       "slug": "pesquisa-revela-forte-ceticismo-publico-e-desconfianca-sobre-20261226",
       "titulo": "Pesquisa revela forte ceticismo público e desconfiança sobre inteligência artificial no Ocidente",
