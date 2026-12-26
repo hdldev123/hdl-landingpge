@@ -1,8 +1,55 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-26T20:15:01.821Z",
-  "proximaAtualizacao": "2026-12-27T00:05:00.000Z",
+  "atualizadoEm": "2026-12-26T23:52:45.964Z",
+  "proximaAtualizacao": "2026-12-27T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "tcl-85p8l-vale-a-pena-investir-na-tv-de-85-polegadas-nas-promocoes-de-20261226",
+      "titulo": "TCL 85P8L: vale a pena investir na TV de 85 polegadas nas promoções de fim de ano?",
+      "subtitulo": "Com painel QLED de 144 Hz e som Onkyo, modelo gigante exige análise de preço após atingir mínima na Black Friday.",
+      "resumo": "Análise de custo-benefício da TV TCL 85P8L mostra faixas de preço ideais após o modelo atingir R$ 5.549 na Black Friday. Equipamento traz tela QLED de 85 polegadas com 144 Hz, áudio Onkyo 2.1 e sistema Google TV.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "smart tv",
+        "tcl",
+        "telas",
+        "games"
+      ],
+      "publicadoEm": "2026-12-26T23:52:45.964Z",
+      "tempoLeitura": 3,
+      "destaque": 4.88,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Logo_of_the_TCL_Corporation.svg/1280px-Logo_of_the_TCL_Corporation.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/tv/tv-tcl-de-85-polegadas-quanto-vale-pagar-no-fim-do-ano"
+        }
+      ],
+      "chave": [
+        "tv",
+        "tcl",
+        "85",
+        "polegadas",
+        "quanto",
+        "vale",
+        "pagar",
+        "fim",
+        "ano"
+      ],
+      "entidades": [
+        "tv",
+        "tcl",
+        "85p8l"
+      ],
+      "urls": [
+        "https://canaltech.com.br/tv/tv-tcl-de-85-polegadas-quanto-vale-pagar-no-fim-do-ano"
+      ]
+    },
     {
       "slug": "o-ano-em-que-o-setor-de-tecnologia-enfrentou-forte-resistencia-nos-20261226",
       "titulo": "O ano em que o setor de tecnologia enfrentou forte resistência nos Estados Unidos",
