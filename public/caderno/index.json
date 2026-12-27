@@ -1,8 +1,57 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-27T19:02:51.860Z",
-  "proximaAtualizacao": "2026-12-27T23:05:00.000Z",
+  "atualizadoEm": "2026-12-27T23:03:19.878Z",
+  "proximaAtualizacao": "2026-12-28T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "aviso-de-donald-trump-sobre-nova-lei-de-chips-divide-republicanos-e-20261227",
+      "titulo": "Aviso de Donald Trump sobre nova lei de chips divide republicanos e gera alerta",
+      "subtitulo": "Presidente americano enviou mensagem a congressistas alertando que restrições à exportação de semicondutores podem tornar inevitável um ataque a Taiwan",
+      "resumo": "Uma mensagem enviada em nome do presidente Donald Trump a parlamentares republicanos alertou que a nova legislação sobre exportação de chips pode desencadear conflitos graves, mudando o tom de sua postura anterior em relação à China.",
+      "categoria": "hardware",
+      "tags": [
+        "chip",
+        "exportação",
+        "governo",
+        "taiwan",
+        "china"
+      ],
+      "publicadoEm": "2026-12-27T23:03:19.878Z",
+      "tempoLeitura": 2,
+      "destaque": 4.89,
+      "imagem": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/SEG_DVD_430_-_Printed_circuit_board-4276.jpg/1280px-SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
+        "fonte": "Wikimedia Commons",
+        "reserva": true
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable"
+        }
+      ],
+      "chave": [
+        "trump",
+        "warns",
+        "republicans",
+        "chip",
+        "export",
+        "bill",
+        "make",
+        "attack",
+        "taiwan",
+        "inevitable"
+      ],
+      "entidades": [
+        "republicans",
+        "taiwan",
+        "donald",
+        "trump"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable"
+      ]
+    },
     {
       "slug": "manifesto-questiona-avanco-desenfreado-da-inteligencia-artificial-e-20261227",
       "titulo": "Manifesto questiona avanço desenfreado da inteligência artificial e aponta excessos",
