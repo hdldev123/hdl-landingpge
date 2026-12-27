@@ -1,8 +1,46 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-27T13:49:40.697Z",
-  "proximaAtualizacao": "2026-12-27T18:05:00.000Z",
+  "atualizadoEm": "2026-12-27T19:02:51.860Z",
+  "proximaAtualizacao": "2026-12-27T23:05:00.000Z",
   "posts": [
+    {
+      "slug": "manifesto-questiona-avanco-desenfreado-da-inteligencia-artificial-e-20261227",
+      "titulo": "Manifesto questiona avanço desenfreado da inteligência artificial e aponta excessos",
+      "subtitulo": "Artigo publicado pelo The Guardian propõe a indolência humana como resistência ao avanço tecnológico invasivo e sem propósito claro.",
+      "resumo": "Um manifesto recente publicado na imprensa internacional cuestiona a inevitabilidade do avanço da inteligência artificial e sugere o uso da inércia humana para frear inovações tecnológicas consideradas inúteis ou potencialmente perigosas.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "tecnologia",
+        "sociedade",
+        "inovação",
+        "mercado de tecnologia"
+      ],
+      "publicadoEm": "2026-12-27T19:02:51.860Z",
+      "tempoLeitura": 2,
+      "destaque": 5.26,
+      "imagem": {
+        "url": "https://media.guim.co.uk/8c2cad3fdda13e7f7e998f58c8f4c8bea56dd5f6/0_238_2400_1919/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not"
+        }
+      ],
+      "chave": [
+        "manifesto",
+        "defeating",
+        "ai",
+        "apocalypse",
+        "laziness"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not"
+      ]
+    },
     {
       "slug": "avaliacao-da-de-longhi-stilosa-ec230-revela-espresso-de-qualidade-por-20261227",
       "titulo": "Avaliação da De'Longhi Stilosa EC230 revela espresso de qualidade por preço acessível",
