@@ -1,8 +1,43 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-26T23:52:45.964Z",
-  "proximaAtualizacao": "2026-12-27T09:05:00.000Z",
+  "atualizadoEm": "2026-12-27T09:16:52.437Z",
+  "proximaAtualizacao": "2026-12-27T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "gerontecnologia-atrai-investimentos-e-busca-publico-idoso-sem-20261227",
+      "titulo": "Gerontecnologia atrai investimentos e busca público idoso sem aplicativos",
+      "subtitulo": "Especialistas apontam que mercado voltado à longevidade movimenta milhões e aposta em canais tradicionais como SMS e TV para alcançar usuários.",
+      "resumo": "Levantamento internacional de gerontecnologia mostra que o mercado de inovação voltado para a longevidade captou mais de 300 milhões de dólares em 2026, com foco em cuidadores e uso de canais tradicionais como TV e mensagens de texto.",
+      "categoria": "negocios",
+      "tags": [
+        "mercado de tecnologia",
+        "startup",
+        "inteligência artificial",
+        "negócios"
+      ],
+      "publicadoEm": "2026-12-27T09:16:52.437Z",
+      "tempoLeitura": 3,
+      "destaque": 4.66,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/YlwuPxPGUuifAsCu-IrWS4ciAhg=/1280x0/filters:format(jpeg)/https://s04.video.glbimg.com/x720/992055.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/bemestar/blog/longevidade-modo-de-usar/post/2026/12/27/projecoes-para-o-futuro-da-gerontecnologia.ghtml"
+        }
+      ],
+      "chave": [
+        "projecoes",
+        "futuro",
+        "gerontecnologia"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://g1.globo.com/bemestar/blog/longevidade-modo-de-usar/post/2026/12/27/projecoes-para-o-futuro-da-gerontecnologia.ghtml"
+      ]
+    },
     {
       "slug": "tcl-85p8l-vale-a-pena-investir-na-tv-de-85-polegadas-nas-promocoes-de-20261226",
       "titulo": "TCL 85P8L: vale a pena investir na TV de 85 polegadas nas promoções de fim de ano?",
