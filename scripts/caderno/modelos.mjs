@@ -14,8 +14,8 @@ export const TIMEOUT_MS = 120_000;
 export const modeloPadrao = (env = process.env) => env.CADERNO_MODELO || 'gemini-3.8-flash';
 export const modeloReserva = (env = process.env) => env.CADERNO_MODELO_RESERVA || 'gemini-3.5-flash-lite';
 
-/** Entram quando o principal e o reserva falham. O último é de outra empresa, para o caso de o Google inteiro cair. */
-const EXTRAS = ['gemini-helium', 'gemini-4-hydrogen', 'openrouter:z-ai/glm-5.3:free'];
+/** Entram quando o principal e o reserva falham, do mais rápido ao mais lento. O último é de outra empresa, para o caso de o Google inteiro cair. */
+const EXTRAS = ['gemini-4-hydrogen', 'gemini-helium', 'openrouter:z-ai/glm-5.3:free'];
 
 /** CADERNO_MODELOS_EXTRAS: nomes separados por vírgula; "nenhum" desliga os extras. */
 export function modelosExtras(env = process.env) {
@@ -77,9 +77,9 @@ function lerOpenRouter(json) {
   return { texto: escolha.message?.content || '', tokens: json.usage?.total_tokens, versao: json.model };
 }
 
-/** Remove as chaves de textos que possam ir para o log. */
-function semChaves(texto, chaves) {
-  return Object.values(chaves).filter(Boolean).reduce((t, c) => t.split(c).join('[chave]'), String(texto ?? ''));
+/** Mensagem de erro para o log: sem as chaves e em uma linha curta (o aviso do Sentry é lido linha a linha). */
+function resumirErro(texto, chaves) {
+  return Object.values(chaves).filter(Boolean).reduce((t, c) => t.split(c).join('[chave]'), String(texto ?? '')).replace(/\s+/g, ' ').trim().slice(0, 300);
 }
 
 /**
@@ -111,11 +111,11 @@ export async function chamar({ fetchFn, modelo, chaves, sistema, prompt, schema,
     // O OpenRouter pode responder 200 com o erro do provedor no corpo.
     const erro = json?.error || json?.choices?.[0]?.error;
     const status = res.status >= 400 ? res.status : Number(erro?.code) || (erro ? 500 : 0);
-    if (status) return { status, motivo: `erro da API (${status}): ${semChaves(erro?.message || '(sem mensagem)', chaves)}` };
+    if (status) return { status, motivo: `erro da API (${status}): ${resumirErro(erro?.message || '(sem mensagem)', chaves)}` };
     return openrouter ? lerOpenRouter(json) : lerGemini(json);
   } catch (e) {
     if (ctrl.signal.aborted) return { demorou: true, motivo: `sem resposta em ${Math.round(limiteMs / 1000)} s` };
-    return { rede: true, motivo: `erro de rede: ${semChaves(e?.message || e, chaves)}` };
+    return { rede: true, motivo: `erro de rede: ${resumirErro(e?.message || e, chaves)}` };
   } finally {
     clearTimeout(timer);
   }

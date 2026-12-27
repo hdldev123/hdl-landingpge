@@ -141,10 +141,13 @@ function lerMateria(r) {
   if (r.falha) return r;
   if (!r.texto) return { falha: 'resposta sem texto' };
   try {
-    return { dados: JSON.parse(r.texto) };
+    // Alguns modelos abertos devolvem o JSON dentro de um bloco de código.
+    const dados = JSON.parse(r.texto.trim().replace(/^```(?:json)?\s*|\s*```$/g, ''));
+    if (dados && typeof dados === 'object') return { dados };
   } catch {
-    return { falha: 'resposta não é JSON válido' };
+    /* cai na falha abaixo */
   }
+  return { falha: 'resposta não é JSON válido' };
 }
 
 /**

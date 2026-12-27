@@ -470,6 +470,18 @@ test('redigir: OpenRouter com erro no corpo de um 200 é falha', async () => {
   assert.match(r.motivo, /502.*provedor fora/);
 });
 
+test('redigir: aceita JSON em bloco de código e recusa JSON que não é objeto', async () => {
+  const com = (texto) => redigir(fontesFake, opts(fakeFetch(ok({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: texto }] } }] }))));
+  assert.equal((await com(`\`\`\`json\n${JSON.stringify(base())}\n\`\`\``)).dados.titulo, base().titulo);
+  assert.deepEqual(await com('null'), { ok: false, motivo: 'resposta não é JSON válido' });
+});
+
+test('redigir: mensagem de erro em várias linhas vira uma linha curta', async () => {
+  const r = await redigir(fontesFake, opts(fakeFetch(erroHttp(503, `linha 1\n* linha 2\n${'x'.repeat(900)}`))));
+  assert.match(r.motivo, /^erro da API \(503\): linha 1 \* linha 2 x+$/);
+  assert.ok(r.motivo.length < 340);
+});
+
 test('redigir: extra recusado (404) sai da fila sem derrubar a rodada', async () => {
   const f = fetchPorModelo({ [PRINCIPAL]: erroHttp(429), [RESERVA]: erroHttp(429), 'gemini-helium': erroHttp(404), 'gemini-4-hydrogen': ok() });
   const estado = {};
@@ -526,8 +538,13 @@ test('avisoSemNoticia: só avisa após 6 h do horário de coleta, com o motivo',
   const noite = (iso) => avisoSemNoticia('2026-12-27T23:00:00Z', { config: CFG(), agora: new Date(iso) });
   assert.equal(noite('2026-12-28T11:30:00Z'), '');
   assert.notEqual(noite('2026-12-28T12:05:00Z'), '');
-  // intervalo maior no CMS estica o limite
+  // intervalo maior no CMS: só depois do intervalo mais 2h30 de coleta
   assert.equal(em('2026-12-27T20:00:00Z', { config: CFG({ intervaloHoras: 6 }) }), '');
+  assert.notEqual(em('2026-12-27T21:35:00Z', { config: CFG({ intervaloHoras: 6 }) }), '');
+  // janela curta (8h às 10h, uma por dia): avisa no dia seguinte ao que falhou, não em semanas
+  const curta = { config: CFG({ horaInicio: 8, horaFim: 10, intervaloHoras: 24 }) };
+  assert.equal(em('2026-12-28T13:30:00Z', curta), '');
+  assert.notEqual(em('2026-12-29T13:30:00Z', curta), '');
   assert.equal(avisoSemNoticia(undefined, { config: CFG() }), '');
 });
 
@@ -578,6 +595,10 @@ test('validar: reprova parágrafo cortado, frase repetida e trecho fora do portu
   assert.match(com(`${boa} ${boa}`), /frase repetida/);
   assert.match(com('The company said that the new feature is free for all of the current customers in the region.'), /fora do português/);
   assert.match(com('La empresa dijo que el nuevo recurso es gratis para los clientes actuales y las nuevas cuentas del país.'), /fora do português/);
+  const ingles = { ...base(), titulo: 'The company launches a new feature for all of the users', resumo: 'The company said that the new feature is free for all of the current customers in the region and that more is to come.' };
+  assert.match(validar(ingles, []).erros.join(), /título, resumo ou pontos-chave fora do português/);
+  const gancho = validar({ ...base(), gancho: 'The company just launched a new version of the product for all' }, []);
+  assert.deepEqual([gancho.ok, gancho.post.gancho], [true, undefined]);
   assert.match(com('A empresa chinesa 智谱 lançou o modelo em dezembro.'), /outro alfabeto/);
 });
 

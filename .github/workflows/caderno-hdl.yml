@@ -101,6 +101,7 @@ jobs:
         with:
           name: modelos-previa
           path: modelos-previa
+          retention-days: 1 # leva o texto das matérias de origem, só para comparar
 
   coletar:
     if: ${{ !inputs.radar_previa && !inputs.modelos_previa }}

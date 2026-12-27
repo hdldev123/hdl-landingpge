@@ -24,6 +24,7 @@ const MAX_CHAMADAS_IA = 3;
 // O job do GitHub para em 20 min: sobra tempo para a imagem e o commit.
 const TEMPO_DE_REDACAO_MS = 13 * 60_000;
 const HORAS_SEM_NOTICIA = 6;
+const TOLERANCIA_HORAS = 2.5; // de rodadas falhas depois do intervalo do CMS
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 
 export function lerArgs(argv, env = process.env) {
@@ -66,8 +67,8 @@ export function maximoDaRodada(args, config, env = process.env) {
 }
 
 /**
- * Aviso (vai ao Sentry) quando o site passa horas demais sem notícia nova. Só conta o horário de coleta, e
- * o limite acompanha o intervalo do CMS. Falha isolada, que a rodada seguinte resolve, não avisa.
+ * Aviso (vai ao Sentry) quando o site passa horas demais sem notícia nova: 6 h, sendo 2h30 delas de rodadas
+ * que já podiam publicar. Só conta o horário de coleta. Falha isolada, que a rodada seguinte resolve, não avisa.
  * @returns {string} '' se não há o que avisar
  */
 export function avisoSemNoticia(ultimaPublicacao, { config, motivo = '', agora = new Date() } = {}) {
@@ -75,13 +76,18 @@ export function avisoSemNoticia(ultimaPublicacao, { config, motivo = '', agora =
   const ultima = Date.parse(ultimaPublicacao);
   if (!Number.isFinite(ultima)) return '';
   const PASSO_MS = 5 * 60_000;
-  const limite = Math.max(HORAS_SEM_NOTICIA, coleta.intervaloHoras + 2.5);
-  let abertos = 0;
-  for (let t = ultima; t < new Date(agora).getTime(); t += PASSO_MS) if (naJanelaDaColeta(t, coleta)) abertos += PASSO_MS;
-  const horas = abertos / 3600_000;
-  if (horas < limite) return '';
+  const fim = new Date(agora).getTime();
+  const horasDeColeta = (inicio) => {
+    let abertos = 0;
+    for (let t = inicio; t < fim; t += PASSO_MS) if (naJanelaDaColeta(t, coleta)) abertos += PASSO_MS;
+    return abertos / 3600_000;
+  };
+  const horas = horasDeColeta(ultima);
+  // Janela curta no CMS (ex.: das 8h às 10h) não chega a 6 h num dia: valem as horas corridas.
+  const paradas = Math.max(horas, (fim - ultima) / 3600_000 >= 24 ? HORAS_SEM_NOTICIA : 0);
+  if (paradas < HORAS_SEM_NOTICIA || horasDeColeta(ultima + coleta.intervaloHoras * 3600_000) < TOLERANCIA_HORAS) return '';
   const causa = motivo ? ` Último motivo: "${motivo.replaceAll('"', "'")}"` : '';
-  return `o Caderno está há ${Math.floor(horas)} h do horário de coleta sem notícia nova.${causa}`;
+  return `o Caderno está há ${Math.floor((fim - ultima) / 3600_000)} h sem notícia nova.${causa}`;
 }
 
 // Lê a agenda do CMS (Redis). Sem Redis ou com erro, vale o padrão.
@@ -217,7 +223,7 @@ async function main() {
   }
 
   const publicados = [];
-  // No máximo 3 chamadas de IA por rodada, para não queimar a cota diária gratuita.
+  // No máximo 3 textos por rodada, para não queimar a cota diária gratuita (a fila de modelos pode chamar mais de um por texto).
   const maxTentativas = Math.min(maxRodada * 3, MAX_CHAMADAS_IA);
   let tentativas = 0;
   let motivoSemNoticia = candidatos.length ? '' : 'nenhum assunto novo nas fontes';

@@ -33,9 +33,9 @@ async function escrever(modelo, fontes) {
 
 function emMarkdown({ modelo, segundos, situacao, dados }) {
   const linhas = [`## ${modelo}`, '', `${situacao}, em ${segundos} s`, ''];
-  if (dados) {
+  if (Array.isArray(dados?.secoes)) {
     linhas.push(`### ${dados.titulo}`, '', `*${dados.subtitulo}*`, '');
-    for (const s of dados.secoes || []) linhas.push(...(s.titulo ? [`**${s.titulo}**`, ''] : []), ...(s.paragrafos || []).flatMap((p) => [p, '']));
+    for (const s of dados.secoes) linhas.push(...(s?.titulo ? [`**${s.titulo}**`, ''] : []), ...[s?.paragrafos ?? []].flat().flatMap((p) => [p, '']));
     linhas.push(`**Por que importa:** ${dados.porQueImporta}`, '');
   }
   return linhas.join('\n');

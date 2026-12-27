@@ -80,15 +80,19 @@ function fraseRepetida(paragrafos) {
   return null;
 }
 
-/** Sinais de texto malfeito: parágrafo cortado, frase repetida, trecho em outro idioma. */
+const foraDoPortugues = (t) => contar(t, PALAVRAS_ESTRANGEIRAS) > contar(t, PALAVRAS_PT);
+
+/** Sinais de texto malfeito: parágrafo cortado, frase repetida, trecho em outro idioma. `outros`: título, resumo etc. */
 export function problemasDeCoerencia(paragrafos, outros = []) {
   const erros = [];
   const cortado = paragrafos.find((p) => !FIM_DE_PARAGRAFO.test(p));
   if (cortado) erros.push(`parágrafo sem fim: "…${cortado.slice(-60)}"`);
   const repetida = fraseRepetida(paragrafos);
   if (repetida) erros.push(`frase repetida: "${repetida.slice(0, 80)}"`);
-  const estrangeiro = paragrafos.find((p) => contarPalavras(p) >= MIN_PALAVRAS_IDIOMA && contar(p, PALAVRAS_ESTRANGEIRAS) > contar(p, PALAVRAS_PT));
+  const estrangeiro = paragrafos.find((p) => contarPalavras(p) >= MIN_PALAVRAS_IDIOMA && foraDoPortugues(p));
   if (estrangeiro) erros.push(`parágrafo fora do português: "${estrangeiro.slice(0, 60)}…"`);
+  // Juntos, porque um título sozinho pode ter só nomes em inglês.
+  if (foraDoPortugues(outros.join(' '))) erros.push('título, resumo ou pontos-chave fora do português');
   if ([...paragrafos, ...outros].some((t) => OUTRO_ALFABETO.test(t))) erros.push('texto com letras de outro alfabeto');
   return erros;
 }
@@ -239,7 +243,7 @@ export function validar(dados, textosFontes = []) {
   }
 
   if (erros.length) return { ok: false, erros, post: null };
-  const limpoInsta = (v) => (RE_MOJIBAKE.test(v) ? '' : v);
+  const limpoInsta = (v) => (RE_MOJIBAKE.test(v) || OUTRO_ALFABETO.test(v) || foraDoPortugues(v) ? '' : v);
   const gancho = limpoInsta(limparTextoInstagram(dados.gancho, 40, 120, titulo));
   const chamada = limpoInsta(limparTextoInstagram(dados.chamada, 25, 60, titulo));
   return {
