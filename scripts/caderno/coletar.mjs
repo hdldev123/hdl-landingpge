@@ -8,12 +8,12 @@ import { buscarFonte } from './rss.mjs';
 import { agrupar, chaveDoCluster, entidadesDoTitulo, dentroDaJanela, ehOferta, jaPublicado } from './agrupar.mjs';
 import { extrairCluster } from './extrair.mjs';
 import { candidatosDasFontes, resolverImagem } from './imagem.mjs';
-import { ErroRodada, modeloPadrao, redigir, validarConfig } from './redigir.mjs';
+import { ErroRodada, redigir, validarConfig } from './redigir.mjs';
 import { validar, MOTIVO_SEM_ACENTO } from './validar.mjs';
 import { repararMojibakeProfundo } from './texto.mjs';
 import { lerIndex, proximaAtualizacao, publicarPost, escreverJsonAtomico, resumoAgenda, INTERVALO_MIN_MS } from './publicar.mjs';
 import { obterRedis } from '../../api/_lib/redis.js';
-import { lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
+import { dentroDaJanela as naJanelaDaColeta, lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
 import { montarRadar, gravarRadar } from '../../api/_lib/caderno/radar.js';
 import { avisarAssuntosQuentes } from './radar-aviso.mjs';
 import { acompanharLog, encerrar } from './encerrar.mjs';
@@ -21,6 +21,9 @@ import { acompanharLog, encerrar } from './encerrar.mjs';
 export { INTERVALO_MIN_MS };
 
 const MAX_CHAMADAS_IA = 3;
+// O job do GitHub para em 20 min: sobra tempo para a imagem e o commit.
+const TEMPO_DE_REDACAO_MS = 13 * 60_000;
+const HORAS_SEM_NOTICIA = 6;
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/caderno');
 
 export function lerArgs(argv, env = process.env) {
@@ -60,6 +63,25 @@ export function portaoDeRitmo(posts, { env = process.env, agora = new Date(), co
 /** Máximo de notícias da rodada: agendada usa o CMS; manual usa o `--max` dos argumentos. */
 export function maximoDaRodada(args, config, env = process.env) {
   return execucaoAgendada(env) ? (config ?? normalizarConfig(null)).coleta.maxPorRodada : args.max;
+}
+
+/**
+ * Aviso (vai ao Sentry) quando o site passa horas demais sem notícia nova. Só conta o horário de coleta, e
+ * o limite acompanha o intervalo do CMS. Falha isolada, que a rodada seguinte resolve, não avisa.
+ * @returns {string} '' se não há o que avisar
+ */
+export function avisoSemNoticia(ultimaPublicacao, { config, motivo = '', agora = new Date() } = {}) {
+  const { coleta } = config ?? normalizarConfig(null);
+  const ultima = Date.parse(ultimaPublicacao);
+  if (!Number.isFinite(ultima)) return '';
+  const PASSO_MS = 5 * 60_000;
+  const limite = Math.max(HORAS_SEM_NOTICIA, coleta.intervaloHoras + 2.5);
+  let abertos = 0;
+  for (let t = ultima; t < new Date(agora).getTime(); t += PASSO_MS) if (naJanelaDaColeta(t, coleta)) abertos += PASSO_MS;
+  const horas = abertos / 3600_000;
+  if (horas < limite) return '';
+  const causa = motivo ? ` Último motivo: "${motivo.replaceAll('"', "'")}"` : '';
+  return `o Caderno está há ${Math.floor(horas)} h do horário de coleta sem notícia nova.${causa}`;
 }
 
 // Lê a agenda do CMS (Redis). Sem Redis ou com erro, vale o padrão.
@@ -198,9 +220,10 @@ async function main() {
   // No máximo 3 chamadas de IA por rodada, para não queimar a cota diária gratuita.
   const maxTentativas = Math.min(maxRodada * 3, MAX_CHAMADAS_IA);
   let tentativas = 0;
-  let falhaDaIa = '';
+  let motivoSemNoticia = candidatos.length ? '' : 'nenhum assunto novo nas fontes';
   let posts = index.posts;
-  const estado = { modelo: modeloPadrao() };
+  const estado = {}; // modelos fora da fila nesta rodada (ver redigir)
+  const prazo = Date.now() + TEMPO_DE_REDACAO_MS;
 
   try {
     validarConfig();
@@ -213,22 +236,25 @@ async function main() {
       const fontes = await extrairCluster(cluster, { max: 3 });
       if (!fontes.length) {
         console.warn('  Sem texto utilizável nas fontes; pulando.');
+        motivoSemNoticia = 'fontes sem texto utilizável';
         continue;
       }
       let r;
       let v;
       let reforco = false;
+      let evitar = '';
       let abortar = false;
       while (true) {
-        r = await redigir(fontes, { estado, reforco });
+        r = await redigir(fontes, { estado, reforco, evitar, prazo });
         if (!r.ok) {
           console.warn(`  Falha na redação: ${r.motivo}`);
-          falhaDaIa = r.motivo;
+          motivoSemNoticia = r.motivo;
           abortar = true;
           break;
         }
         if (r.dados.pular === true) {
           console.log(`  IA pediu para pular: ${r.dados.motivoPular || '(sem motivo)'}`);
+          motivoSemNoticia = 'a IA recusou os assuntos';
           abortar = true;
           break;
         }
@@ -236,10 +262,12 @@ async function main() {
         v = validar(r.dados, fontes.map((f) => f.texto));
         if (v.ok) break;
         console.warn(`  Validação reprovou: ${v.erros.join('; ')}`);
-        // Uma nova tentativa no mesmo assunto, informando à IA o que reprovou, se ainda houver chamadas de IA.
+        motivoSemNoticia = `texto de ${r.escritor} reprovado: ${v.erros.join('; ')}`;
+        // Uma nova tentativa no mesmo assunto, de preferência com outro modelo e informando o que reprovou.
         if (!reforco && tentativas < maxTentativas) {
           tentativas++;
           reforco = v.erros;
+          evitar = r.escritor;
           const foco = v.erros.every((e) => e === MOTIVO_SEM_ACENTO) ? 'reforçando a acentuação' : 'corrigindo o que reprovou';
           console.log(`  [${tentativas}/${maxTentativas}] Nova tentativa no mesmo assunto, ${foco}.`);
           continue;
@@ -282,15 +310,21 @@ async function main() {
       console.log(`  Publicado: ${res.slug}`);
     }
   } catch (e) {
-    if (e instanceof ErroRodada) {
+    if (!(e instanceof ErroRodada)) throw e;
+    if (e.fatal) {
       console.error(`ERRO: ${e.message}`);
       resumoDaRodada(publicados);
-      return e.fatal ? 1 : 0;
+      return 1;
     }
-    throw e;
+    console.warn(`Rodada interrompida: ${e.message}.`);
+    motivoSemNoticia = e.message;
   }
 
-  if (falhaDaIa && !publicados.length) console.warn(`AVISO: nada foi publicado porque a IA não escreveu a notícia: ${falhaDaIa}`);
+  if (!publicados.length) {
+    console.log(`Nada publicado nesta rodada: ${motivoSemNoticia || 'sem motivo registrado'}.`);
+    const aviso = avisoSemNoticia(index.posts[0]?.publicadoEm, { config, motivo: motivoSemNoticia });
+    if (aviso) console.warn(`AVISO: ${aviso}`);
+  }
   console.log(`\nRodada concluída: ${publicados.length} notícia(s) publicada(s) em ${tentativas} tentativa(s).`);
   resumoDaRodada(publicados);
   return 0;
