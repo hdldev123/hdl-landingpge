@@ -1,8 +1,56 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-27T09:16:52.437Z",
-  "proximaAtualizacao": "2026-12-27T13:05:00.000Z",
+  "atualizadoEm": "2026-12-27T13:49:40.697Z",
+  "proximaAtualizacao": "2026-12-27T18:05:00.000Z",
   "posts": [
+    {
+      "slug": "avaliacao-da-de-longhi-stilosa-ec230-revela-espresso-de-qualidade-por-20261227",
+      "titulo": "Avaliação da De'Longhi Stilosa EC230 revela espresso de qualidade por preço acessível",
+      "subtitulo": "Modelo econômico foca no desempenho e surpreende com vaporizador potente, apesar do visual simples em plástico preto.",
+      "resumo": "A máquina de espresso De'Longhi Stilosa EC230 custa cerca de cem libras e entrega resultados surpreendentes para quem busca café de qualidade sem gastar muito.",
+      "categoria": "hardware",
+      "tags": [
+        "cafeteira",
+        "espresso",
+        "delonghi",
+        "cozinha",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-27T13:49:40.697Z",
+      "tempoLeitura": 3,
+      "destaque": 5.45,
+      "imagem": {
+        "url": "https://media.guim.co.uk/73d50d9c28dc76c3afb6494c104bd3480ee1a8cc/0_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review"
+        }
+      ],
+      "chave": [
+        "outrageously",
+        "good",
+        "ludicrously",
+        "cheap",
+        "longhi",
+        "stilosa",
+        "ec230",
+        "coffee",
+        "machine",
+        "review"
+      ],
+      "entidades": [
+        "de’longhi",
+        "stilosa",
+        "ec230",
+        "de'longhi"
+      ],
+      "urls": [
+        "https://www.theguardian.com/thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review"
+      ]
+    },
     {
       "slug": "gerontecnologia-atrai-investimentos-e-busca-publico-idoso-sem-20261227",
       "titulo": "Gerontecnologia atrai investimentos e busca público idoso sem aplicativos",
