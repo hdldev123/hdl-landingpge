@@ -1,0 +1,85 @@
+{
+  "versao": 1,
+  "slug": "ciberataque-tira-do-ar-sites-da-springer-nature-e-da-revista-nature-20261228",
+  "titulo": "Ciberataque tira do ar sites da Springer Nature e da revista Nature",
+  "subtitulo": "Editora científica suspendeu plataformas como Nature, BioMed Central e SNAPP após detectar incidente em 24 de dezembro; retorno será em etapas",
+  "resumo": "A Springer Nature desligou sistemas após um ciberataque detectado em 24 de dezembro, deixando fora do ar portais como Nature e BioMed Central. A empresa afirma não haver indícios de impacto a dados de clientes ou registros científicos.",
+  "categoria": "seguranca",
+  "tags": [
+    "ciberataque",
+    "segurança digital",
+    "springer nature",
+    "nature"
+  ],
+  "publicadoEm": "2026-12-28T17:13:55.764Z",
+  "atualizadoEm": "2026-12-28T17:13:55.764Z",
+  "tempoLeitura": 3,
+  "palavras": 530,
+  "pontosChave": [
+    "Springer Nature detectou um ciberataque em 24 de dezembro e tirou plataformas do ar por precaução.",
+    "Portais como Nature, BioMed Central, Springer Nature Link e SNAPP ficaram indisponíveis com erro 503.",
+    "Editora afirma não haver indícios de comprometimento em dados de clientes ou registros de pesquisa.",
+    "Restabelecimento ocorrerá em etapas a partir da semana seguinte, sem prazo definido para conclusão."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A editora acadêmica Springer Nature mantém diversas de suas plataformas digitais fora do ar após identificar um ataque cibernético em 24 de dezembro. A interrupção já dura vários dias e afeta serviços centrais da companhia, incluindo o portal da revista científica Nature, o BioMed Central, o Springer Nature Link e a plataforma de processamento de artigos SNAPP.",
+        "Responsável por publicar a Nature, um dos periódicos semanais revisados por pares mais influentes e citados do planeta, além de livros acadêmicos, bases de dados e estudos de acesso aberto, a empresa viu suas páginas exibirem falhas de conexão para o público global. Com a suspensão, pesquisadores perderam temporariamente o acesso online a milhares de artigos científicos revisados por pares."
+      ]
+    },
+    {
+      "titulo": "Desligamento preventivo e investigação",
+      "paragrafos": [
+        "Em comunicado publicado no LinkedIn na sexta-feira posterior à detecção do ocorrido, a Springer Nature informou que optou por suspender alguns sistemas de forma proativa enquanto investigava o incidente de segurança cibernética. Na nota, a companhia afirmou que não havia evidências de que dados de clientes tivessem sido impactados ou acessados pelos invasores.",
+        "Dois dias depois, em 27 de dezembro, a editora divulgou um novo aviso em seu site oficial para atualizar a comunidade acadêmica. No texto, destacou que trata com seriedade seu papel de guardiã do registro científico e reforçou que também não existem indícios de comprometimento nos registros de pesquisa armazenados pela organização.",
+        "Para apurar o ocorrido, a equipe interna de cibersegurança da Springer Nature passou a atuar em caráter de urgência com o apoio de especialistas externos. Enquanto os trabalhos seguem em andamento, visitantes que tentam abrir os portais desligados recebem uma mensagem de erro 503, indicando serviço indisponível, com a justificativa de que o problema pode decorrer de tráfego anormal na rede ou falhas nos sistemas."
+      ]
+    },
+    {
+      "titulo": "Retorno gradual e dúvidas em aberto",
+      "paragrafos": [
+        "No comunicado de 27 de dezembro, a editora antecipou que a recuperação dos serviços deve começar na semana seguinte por meio de uma abordagem em fases. Ainda assim, a empresa evitou estabelecer um cronograma fechado para o restabelecimento completo de todos os ambientes afetados, mantendo tanto os sites de leitura quanto os sistemas de publicação suspensos até o término das investigações.",
+        "Apesar das garantias preliminares sobre dados de clientes e acervos científicos, pontos relevantes do episódio permanecem sem esclarecimento público. A Springer Nature não revelou se os autores do ataque chegaram a acessar sua infraestrutura interna nem confirmou se houve roubo de informações durante a ofensiva digital.",
+        "A companhia também não atribuiu a responsabilidade pelo ciberataque a nenhum agente específico, e nenhum grupo ligado a ransomware ou extorsão havia reivindicado a autoria até a publicação das reportagens sobre o caso. Questionada pela imprensa sobre mais detalhes da ocorrência, incluindo a eventual existência de um pedido de resgate, a assessoria da editora não respondeu de imediato."
+      ]
+    }
+  ],
+  "porQueImporta": "Para universidades, centros de pesquisa, empresas e profissionais no Brasil que acompanham publicações da Nature e do BioMed Central ou submetem trabalhos pelo sistema SNAPP, a paralisação interrompe consultas a artigos revisados por pares e fluxos de publicação acadêmica enquanto durar o desligamento. Para equipes de segurança digital e tecnologia, o caso ilustra a decisão de tirar sistemas críticos do ar de forma preventiva para proteger bases de dados durante uma investigação conduzida com apoio de especialistas externos.",
+  "gancho": "Ataque cibernético derruba sites da Springer Nature e trava acesso a milhares de artigos da revista Nature",
+  "chamada": "Ataque tira revista Nature do ar por dias",
+  "assuntosImagem": [
+    "Springer Nature",
+    "Nature (journal)",
+    "BioMed Central"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+      "titulo": "Springer Nature’s websites have been offline for days after a cyberattack",
+      "publicadoEm": "2026-12-28T15:46:39.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack",
+      "titulo": "Academic publishing giant Springer Nature hit by cyberattack",
+      "publicadoEm": "2026-12-28T12:23:41.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-4-hydrogen",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-28T17:13:55.764Z"
+  }
+}

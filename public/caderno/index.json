@@ -1,8 +1,58 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-28T13:10:43.462Z",
-  "proximaAtualizacao": "2026-12-28T17:05:00.000Z",
+  "atualizadoEm": "2026-12-28T17:13:55.764Z",
+  "proximaAtualizacao": "2026-12-28T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "ciberataque-tira-do-ar-sites-da-springer-nature-e-da-revista-nature-20261228",
+      "titulo": "Ciberataque tira do ar sites da Springer Nature e da revista Nature",
+      "subtitulo": "Editora científica suspendeu plataformas como Nature, BioMed Central e SNAPP após detectar incidente em 24 de dezembro; retorno será em etapas",
+      "resumo": "A Springer Nature desligou sistemas após um ciberataque detectado em 24 de dezembro, deixando fora do ar portais como Nature e BioMed Central. A empresa afirma não haver indícios de impacto a dados de clientes ou registros científicos.",
+      "categoria": "seguranca",
+      "tags": [
+        "ciberataque",
+        "segurança digital",
+        "springer nature",
+        "nature"
+      ],
+      "publicadoEm": "2026-12-28T17:13:55.764Z",
+      "tempoLeitura": 3,
+      "destaque": 9.8,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack"
+        }
+      ],
+      "chave": [
+        "springer",
+        "nature",
+        "cyberattack",
+        "websites",
+        "offline",
+        "days",
+        "academic",
+        "publishing",
+        "giant",
+        "hit"
+      ],
+      "entidades": [
+        "nature",
+        "springer"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+        "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack"
+      ]
+    },
     {
       "slug": "ataque-cibernetico-a-vodafone-atinge-menos-de-25-mil-clientes-no-20261228",
       "titulo": "Ataque cibernético à Vodafone atinge menos de 25 mil clientes no Reino Unido",
