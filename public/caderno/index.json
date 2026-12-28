@@ -1,8 +1,53 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-27T23:03:19.878Z",
-  "proximaAtualizacao": "2026-12-28T09:05:00.000Z",
+  "atualizadoEm": "2026-12-28T09:19:47.335Z",
+  "proximaAtualizacao": "2026-12-28T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "cingapura-processa-empresa-em-escandalo-envolvendo-chips-da-nvidia-20261228",
+      "titulo": "Cingapura processa empresa em escândalo envolvendo chips da Nvidia",
+      "subtitulo": "A companhia Megaspeed recebeu acusações criminais por suposta movimentação irregular de servidores e chips de alta tecnologia.",
+      "resumo": "Cingapura tornou-se o primeiro país a apresentar acusações criminais contra a Megaspeed no escândalo de chips da Nvidia que envolve desvio para a China e investigações internacionais.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "chip",
+        "processo",
+        "cingapura",
+        "china"
+      ],
+      "publicadoEm": "2026-12-28T09:19:47.335Z",
+      "tempoLeitura": 3,
+      "destaque": 5.16,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/c1ff/live/6ce91760-026e-11f2-a70b-6d17543dc6e0.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "singapore",
+        "becomes",
+        "first",
+        "country",
+        "charge",
+        "megaspeed",
+        "nvidia",
+        "chip",
+        "scandal"
+      ],
+      "entidades": [
+        "megaspeed",
+        "nvidia"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "aviso-de-donald-trump-sobre-nova-lei-de-chips-divide-republicanos-e-20261227",
       "titulo": "Aviso de Donald Trump sobre nova lei de chips divide republicanos e gera alerta",
