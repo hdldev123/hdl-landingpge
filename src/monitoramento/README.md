@@ -13,6 +13,10 @@ rastreio de desempenho e sem estatística de visita. **Sem `SENTRY_DSN`, nada é
 **Nível:** `error` é algo que não funcionou; `warning` é algo que o site contornou (voz natural, revisão por IA,
 trecho do Deezer) ou uma ressalva do robô.
 
+**Coleta de notícias:** uma rodada sem notícia não avisa, porque a seguinte costuma resolver. O aviso sai quando o
+site passa 6 horas do horário de coleta sem notícia nova (com intervalo longo no CMS, 2h30 depois do intervalo), com
+o último motivo. Chave ou configuração recusada avisa na hora.
+
 Não avisam: dado inválido, limite de tentativas, página que não existe, internet do visitante (só o formulário de
 contato avisa, como alerta), extensões do
 navegador, rodada de robô pulada de propósito e as páginas estáticas do app Luz de Minas (`public/rotaluzdeminas/`).
@@ -69,6 +73,26 @@ e deixa de mostrar as execuções recentes.
 4. Refaça o deploy de produção. Sem isso, o site continua com o token antigo.
 5. Na hora cheia seguinte, dentro da janela da coleta, confira em *Actions* se a coleta começou por
    `workflow_dispatch`.
+
+## Modelos de IA que escrevem as notícias
+
+A coleta tenta, nesta ordem, até um texto passar na revisão automática (`scripts/caderno/validar.mjs`):
+
+| Ordem | Modelo padrão | Variável (GitHub Actions) |
+|---|---|---|
+| Principal | `gemini-3.8-flash` | `CADERNO_MODELO` |
+| Reserva | `gemini-3.5-flash-lite` | `CADERNO_MODELO_RESERVA` |
+| Extras | `gemini-4-hydrogen`, `gemini-helium`, `openrouter:z-ai/glm-5.3:free` | `CADERNO_MODELOS_EXTRAS` (separados por vírgula; `nenhum` desliga) |
+
+- Todos têm plano gratuito. Do OpenRouter, só nomes terminados em `:free` são aceitos.
+- O modelo do OpenRouter precisa do secret `OPENROUTER_API_KEY`; sem ele, fica fora da fila. Ele cobre uma queda
+  geral do Google.
+- Modelo sem resposta em 2 minutos ou sem cota sai da fila até o fim da rodada. Texto reprovado é reescrito
+  por outro modelo; só o principal ganha uma segunda chance, porque costuma corrigir bem.
+- A revisão automática confere tamanho, acentos, cópia das fontes, parágrafo cortado, frase repetida e idioma. Ela não
+  confere se os fatos estão certos.
+- Antes de trocar um modelo, compare os textos: *Actions › Caderno HDL — coleta de notícias › Run workflow*, com
+  **modelos_previa** marcado. Nada é publicado; os textos ficam no arquivo da execução.
 
 ## Variáveis de ambiente
 

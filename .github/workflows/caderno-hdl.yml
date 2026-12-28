@@ -30,6 +30,10 @@ on:
         description: 'Só gerar a prévia do radar e dos kits (não publica nada)'
         type: boolean
         default: false
+      modelos_previa:
+        description: 'Só comparar os modelos de IA com notícias reais (não publica nada; gasta a cota do dia)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -67,8 +71,40 @@ jobs:
           name: radar-previa
           path: radar-previa
 
+  modelos-previa:
+    if: ${{ inputs.modelos_previa }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # Sem ref fixa: a prévia roda no código da branch escolhida no disparo.
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Escrever as mesmas notícias com cada modelo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CADERNO_MODELO: ${{ vars.CADERNO_MODELO }}
+          CADERNO_MODELO_RESERVA: ${{ vars.CADERNO_MODELO_RESERVA }}
+          CADERNO_MODELOS_EXTRAS: ${{ vars.CADERNO_MODELOS_EXTRAS }}
+        run: node scripts/caderno/modelos-previa.mjs --saida=modelos-previa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modelos-previa
+          path: modelos-previa
+          retention-days: 1 # leva o texto das matérias de origem, só para comparar
+
   coletar:
-    if: ${{ !inputs.radar_previa }}
+    if: ${{ !inputs.radar_previa && !inputs.modelos_previa }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -89,6 +125,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CADERNO_MODELO: ${{ vars.CADERNO_MODELO }}
           CADERNO_MODELO_RESERVA: ${{ vars.CADERNO_MODELO_RESERVA }}
+          # Modelos gratuitos usados quando os dois acima falham (padrão em scripts/caderno/modelos.mjs)
+          CADERNO_MODELOS_EXTRAS: ${{ vars.CADERNO_MODELOS_EXTRAS }}
+          # Opcional: sem ela, os modelos do OpenRouter ficam fora da fila
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MAX_NOTICIAS: ${{ inputs.max || 1 }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           CADERNO_AGENDADO: ${{ inputs.agendado && 'true' || 'false' }}

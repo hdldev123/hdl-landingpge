@@ -1,6 +1,7 @@
-// Redação do texto original em PT-BR com a API Gemini (plano gratuito), a partir das fontes extraídas.
+// Redação do texto original em PT-BR com modelos gratuitos de IA (fila em modelos.mjs), a partir das fontes extraídas.
 import { randomBytes } from 'node:crypto';
 import { termosParaPrompt } from './palavras-chave.mjs';
+import { TIMEOUT_MS, chamar, ehOpenRouter, modeloPadrao, modeloReserva, modelosExtras, nomeValido } from './modelos.mjs';
 
 export const CATEGORIAS = ['ia', 'seguranca', 'desenvolvimento', 'nuvem', 'hardware', 'mobile', 'negocios', 'ciencia'];
 
@@ -107,10 +108,10 @@ export function montarConteudoUsuario(fontes, nonce = randomBytes(8).toString('h
   ].join('\n');
 }
 
-const MODELO_RE = /^[a-z0-9][a-z0-9.\-]{2,60}$/;
-const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
-const TIMEOUT_MS = 120_000;
 const ESPERA_RETRY_MS = 5_000;
+// Todos sobrecarregados: espera e percorre a fila de novo.
+const ESPERAS_VOLTA_MS = [20_000, 60_000];
+const TEMPO_MINIMO_MS = 15_000; // menos que isso não dá para escrever uma matéria
 
 /** Erro que deve interromper toda a rodada. */
 export class ErroRodada extends Error {
@@ -121,140 +122,105 @@ export class ErroRodada extends Error {
   }
 }
 
-export function modeloPadrao() {
-  return process.env.CADERNO_MODELO || 'gemini-3.8-flash';
-}
-
-export function modeloReserva() {
-  return process.env.CADERNO_MODELO_RESERVA || 'gemini-3.5-flash-lite';
-}
-
-/** Valida os nomes de modelo (CADERNO_MODELO / CADERNO_MODELO_RESERVA); lança ErroRodada fatal se inválidos. */
-export function validarConfig(principal = modeloPadrao(), reserva = modeloReserva()) {
-  for (const [nome, valor] of [['CADERNO_MODELO', principal], ['CADERNO_MODELO_RESERVA', reserva]]) {
-    if (!MODELO_RE.test(valor)) {
-      throw new ErroRodada(`${nome} inválido: "${valor}". Use um nome como gemini-3.8-flash.`, { fatal: true });
+/** Valida os nomes de modelo (CADERNO_MODELO, _RESERVA e CADERNO_MODELOS_EXTRAS); lança ErroRodada fatal se inválidos. */
+export function validarConfig(principal = modeloPadrao(), reserva = modeloReserva(), extras = modelosExtras()) {
+  const nomes = [['CADERNO_MODELO', principal], ['CADERNO_MODELO_RESERVA', reserva], ...extras.map((m) => ['CADERNO_MODELOS_EXTRAS', m])];
+  for (const [nome, valor] of nomes) {
+    if (!nomeValido(valor)) {
+      throw new ErroRodada(`${nome} inválido: "${valor}". Use um nome como gemini-3.8-flash ou openrouter:empresa/modelo:free.`, { fatal: true });
     }
   }
-}
-
-/** Remove qualquer ocorrência da chave de textos que possam ir para o log. */
-function sanitizar(texto, chave) {
-  const t = String(texto ?? '');
-  return chave ? t.split(chave).join('[chave]') : t;
 }
 
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Uma chamada HTTP. Retorna { status, json } ou { erroRede }. */
-async function chamar(fetchFn, modelo, chave, corpo) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetchFn(`${ENDPOINT}/${modelo}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chave },
-      body: JSON.stringify(corpo),
-      signal: ctrl.signal,
-    });
-    let json = null;
-    try {
-      json = await res.json();
-    } catch {
-      json = null;
-    }
-    return { status: res.status, json };
-  } catch (e) {
-    return { erroRede: e?.name === 'AbortError' ? 'timeout' : sanitizar(e?.message || e, chave) };
-  } finally {
-    clearTimeout(timer);
-  }
-}
+const passageira = (r) => Boolean(r.rede) || r.status >= 500;
 
-/** Chamada com 1 nova tentativa após espera em 500/503/rede/timeout. */
-async function chamarComRetry(fetchFn, modelo, chave, corpo, espera) {
-  let r = await chamar(fetchFn, modelo, chave, corpo);
-  if (r.erroRede || r.status === 500 || r.status === 503) {
-    await dormir(espera);
-    r = await chamar(fetchFn, modelo, chave, corpo);
+/** Interpreta a resposta: devolve { dados } ou { falha }. */
+function lerMateria(r) {
+  if (r.falha) return r;
+  if (!r.texto) return { falha: 'resposta sem texto' };
+  try {
+    // Alguns modelos abertos devolvem o JSON dentro de um bloco de código.
+    const dados = JSON.parse(r.texto.trim().replace(/^```(?:json)?\s*|\s*```$/g, ''));
+    if (dados && typeof dados === 'object') return { dados };
+  } catch {
+    /* cai na falha abaixo */
   }
-  return r;
+  return { falha: 'resposta não é JSON válido' };
 }
 
 /**
- * Pede ao Gemini a matéria. Retorna { ok:true, dados, modelo } | { ok:false, motivo }.
- * Opções (injetáveis nos testes): fetch, chave, modelo, reserva, estado, espera.
- * `estado` ({ modelo }) é compartilhado entre as chamadas da rodada: depois de cair no
- * modelo reserva por cota esgotada, as próximas chamadas já usam o reserva.
+ * Pede a matéria à fila de modelos (principal → reserva → extras) e devolve a primeira que vier inteira:
+ * { ok:true, dados, modelo, escritor } | { ok:false, motivo }. `modelo` é a versão informada pela API e
+ * `escritor`, o nome na fila.
+ *
+ * `estado.fora` é compartilhado entre as chamadas da rodada: guarda os modelos que não valem nova tentativa
+ * (cota esgotada, sem resposta no tempo ou recusados). Sobrecarga (5xx) é passageira e não tira ninguém da fila.
+ * `evitar` (o modelo cujo texto foi reprovado) vai para o fim da fila; o principal fica, porque corrige bem.
+ * `prazo` (ms epoch) limita o tempo total. As demais opções são injetáveis nos testes.
  */
 export async function redigir(fontes, {
   fetch: fetchFn = globalThis.fetch,
   chave = process.env.GEMINI_API_KEY,
+  chaveOpenRouter = process.env.OPENROUTER_API_KEY,
   modelo = modeloPadrao(),
   reserva = modeloReserva(),
-  estado = { modelo },
+  extras = modelosExtras(),
+  estado = {},
+  evitar = '',
+  prazo = Infinity,
   espera = ESPERA_RETRY_MS,
+  esperasVolta = ESPERAS_VOLTA_MS,
   reforco = false,
 } = {}) {
-  validarConfig(modelo, reserva);
+  validarConfig(modelo, reserva, extras);
   if (!chave) throw new ErroRodada('GEMINI_API_KEY não definida.', { fatal: true });
-  estado.modelo ||= modelo;
+  const fora = (estado.fora ||= new Map());
+  const fila = [...new Set([modelo, reserva, ...extras])].filter((m) => chaveOpenRouter || !ehOpenRouter(m));
+  if (evitar && evitar !== modelo && fila.includes(evitar)) fila.push(...fila.splice(fila.indexOf(evitar), 1));
 
-  const corpo = {
-    systemInstruction: { parts: [{ text: SISTEMA }] },
-    contents: [{ role: 'user', parts: [{ text: montarConteudoUsuario(fontes, undefined, { reforco }) }] }],
-    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA, maxOutputTokens: 16384 },
-  };
+  const pedido = { fetchFn, chaves: { gemini: chave, openrouter: chaveOpenRouter }, sistema: SISTEMA, prompt: montarConteudoUsuario(fontes, undefined, { reforco }), schema: SCHEMA };
+  const restante = () => prazo - Date.now();
+  const tentar = (m) => chamar({ ...pedido, modelo: m, limiteMs: Math.min(TIMEOUT_MS, restante()) });
 
-  let usado = estado.modelo;
-  let r = await chamarComRetry(fetchFn, usado, chave, corpo, espera);
-  // Cota esgotada (429) ou modelo sobrecarregado/indisponível mesmo após nova tentativa
-  // (500/503/rede): cai para o modelo reserva. Só a cota esgotada mantém o reserva no resto
-  // da rodada; sobrecarga é passageira e o reserva escreve pior (mais reprovações), então a
-  // próxima chamada volta a tentar o principal.
-  const indisponivel = (x) => x.status === 429 || x.status === 500 || x.status === 503 || !!x.erroRede;
-  if (indisponivel(r) && usado !== reserva) {
-    const cotaEsgotada = r.status === 429;
-    const causa = cotaEsgotada ? 'com a cota esgotada' : 'sobrecarregado ou indisponível';
-    console.warn(`  Modelo ${usado} ${causa}; tentando o modelo reserva ${reserva}.`);
-    usado = reserva;
-    r = await chamarComRetry(fetchFn, usado, chave, corpo, espera);
-    if (cotaEsgotada && !indisponivel(r)) estado.modelo = reserva;
-  }
-  if (r.status === 429) {
-    throw new ErroRodada('Cota gratuita do Gemini esgotada; a próxima rodada tenta de novo.', { fatal: false });
-  }
-  if (r.erroRede) return { ok: false, motivo: `erro de rede/timeout: ${r.erroRede}` };
+  let motivo = '';
+  let candidatos = fila.filter((m) => !fora.has(m));
+  for (let volta = 0; candidatos.length; volta++) {
+    const sobrecarregados = [];
+    for (const m of candidatos) {
+      if (restante() < TEMPO_MINIMO_MS) return { ok: false, motivo: motivo || 'o tempo da rodada acabou' };
+      let r = await tentar(m);
+      if (volta === 0 && passageira(r) && restante() > espera + TEMPO_MINIMO_MS) {
+        await dormir(espera);
+        r = await tentar(m);
+      }
+      const materia = r.motivo ? null : lerMateria(r);
+      if (materia?.dados) {
+        if (r.tokens != null) console.log(`  Escrito por ${m} (${r.tokens} tokens).`);
+        return { ok: true, dados: materia.dados, modelo: typeof r.versao === 'string' && r.versao ? r.versao : m, escritor: m };
+      }
+      motivo = r.motivo || materia.falha;
+      console.warn(`  Modelo ${m} falhou: ${motivo}`);
+      if (passageira(r)) sobrecarregados.push(m);
+      else if (r.motivo) fora.set(m, r.status === 429 ? 'cota' : 'indisponivel');
 
-  if (r.status >= 400) {
-    const msg = sanitizar(r.json?.error?.message || '(sem mensagem)', chave);
-    if ([400, 401, 403, 404].includes(r.status)) {
-      throw new ErroRodada(`Erro de configuração na API Gemini (${r.status} ${r.json?.error?.status || ''}): ${msg}. Verifique GEMINI_API_KEY (e se a API está habilitada) e CADERNO_MODELO / CADERNO_MODELO_RESERVA.`, { fatal: true });
+      if (r.status >= 400 && r.status < 500 && r.status !== 429 && r.status !== 408) {
+        if (m === modelo || m === reserva) {
+          throw new ErroRodada(`Configuração recusada pela API de IA no modelo ${m}: ${motivo}. Verifique GEMINI_API_KEY (e se a API está habilitada) e CADERNO_MODELO / CADERNO_MODELO_RESERVA.`, { fatal: true });
+        }
+        console.warn(`AVISO: o modelo extra ${m} foi recusado: ${motivo}`);
+      }
     }
-    return { ok: false, motivo: `erro da API (${r.status}): ${msg}` };
+    if (!sobrecarregados.length || volta >= esperasVolta.length) break;
+    if (restante() < esperasVolta[volta] + TEMPO_MINIMO_MS) break;
+    console.warn(`  Nenhum modelo respondeu; nova volta em ${esperasVolta[volta] / 1000} s.`);
+    await dormir(esperasVolta[volta]);
+    candidatos = sobrecarregados;
   }
-
-  const resp = r.json || {};
-  const cand = resp.candidates?.[0];
-  if (!cand) {
-    const bloqueio = resp.promptFeedback?.blockReason;
-    return { ok: false, motivo: bloqueio ? `prompt bloqueado (${bloqueio})` : 'resposta sem candidates' };
+  if (fila.every((m) => fora.has(m))) {
+    const cota = [...fora.values()].every((causa) => causa === 'cota');
+    throw new ErroRodada(cota ? 'a cota gratuita de todos os modelos acabou' : `nenhum modelo de IA disponível${motivo ? `: ${motivo}` : ''}`, { fatal: false });
   }
-  if (resp.usageMetadata?.totalTokenCount != null) console.log(`  Tokens usados: ${resp.usageMetadata.totalTokenCount}`);
-  if (cand.finishReason && cand.finishReason !== 'STOP') {
-    const motivo = cand.finishReason === 'RECITATION'
-      ? 'RECITATION (a IA tentou reproduzir texto de terceiros)'
-      : cand.finishReason === 'MAX_TOKENS' ? 'resposta cortada por MAX_TOKENS' : `finishReason ${cand.finishReason}`;
-    return { ok: false, motivo };
-  }
-
-  const texto = (cand.content?.parts || []).filter((p) => typeof p.text === 'string' && p.thought !== true).map((p) => p.text).join('');
-  if (!texto) return { ok: false, motivo: 'resposta sem texto' };
-  let dados;
-  try {
-    dados = JSON.parse(texto);
-  } catch {
-    return { ok: false, motivo: 'resposta não é JSON válido' };
-  }
-  return { ok: true, dados, modelo: typeof resp.modelVersion === 'string' && resp.modelVersion ? resp.modelVersion : usado };
+  return { ok: false, motivo };
 }

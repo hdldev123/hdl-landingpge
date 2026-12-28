@@ -130,6 +130,8 @@ function descreverLugar({ parte, origem = '', pagina = '/' }) {
 // ---------- o que fazer ----------
 const ORIENTACOES = [
   [/^A chave do GitHub|^GitHub respondeu 401 ao disparar/, 'Gere outra chave no GitHub, atualize a variável na Vercel e faça um novo deploy. Passo a passo em src/monitoramento/README.md, "Trocar a chave do agendador".'],
+  [/^o Caderno está há/, 'Abra o log da execução para ver por que cada modelo de IA falhou. Se for a IA, a fila de modelos está em scripts/caderno/modelos.mjs; se forem as fontes, em scripts/caderno/fontes.mjs.'],
+  [/^o modelo extra/, 'O modelo saiu do ar, mudou de nome ou a chave foi recusada. Troque-o em CADERNO_MODELOS_EXTRAS (GitHub Actions) ou em scripts/caderno/modelos.mjs. As notícias continuam saindo pelos outros.'],
   [/^A fonte de notícias/, 'Caso isolado pode ser ignorado: as outras fontes seguem valendo. Se durar dias, o site da fonte mudou ou passou a bloquear a coleta; revise-a em scripts/caderno/fontes.mjs.'],
   [/^O servidor (?:caiu|demorou)/, 'Abra os logs da função na Vercel, no mesmo horário deste aviso.'],
   [/Brevo recusou os campos/, 'Em geral é erro de preenchimento. Se repetir, confira no Brevo se os campos do formulário mudaram.'],

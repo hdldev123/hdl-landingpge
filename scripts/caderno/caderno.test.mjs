@@ -9,7 +9,8 @@ import { gerarSlug, proximaAtualizacao, publicarPost, SLUG_RE } from './publicar
 import { validar, limparTextoInstagram, acharTrechoCopiado, acentuadosPor100, apararResumo, MAX_RESUMO, MOTIVO_SEM_ACENTO, MOTIVO_MOJIBAKE } from './validar.mjs';
 import { repararMojibake, repararMojibakeProfundo } from './texto.mjs';
 import { redigir, ErroRodada, montarConteudoUsuario, SISTEMA, SCHEMA } from './redigir.mjs';
-import { lerArgs, portaoDeRitmo, maximoDaRodada, INTERVALO_MIN_MS } from './coletar.mjs';
+import { avisoSemNoticia, lerArgs, portaoDeRitmo, maximoDaRodada, INTERVALO_MIN_MS } from './coletar.mjs';
+import { modelosExtras, nomeValido } from './modelos.mjs';
 import { FONTES } from './fontes.mjs';
 
 const fonteEn = { id: 'verge', nome: 'The Verge', site: 'theverge.com', idioma: 'en' };
@@ -323,7 +324,7 @@ function fakeFetch(...respostas) {
   f.chamadas = chamadas;
   return f;
 }
-const opts = (f, extra = {}) => ({ fetch: f, chave: CHAVE, modelo: 'gemini-3.8-flash', reserva: 'gemini-3.5-flash-lite', espera: 0, ...extra });
+const opts = (f, extra = {}) => ({ fetch: f, chave: CHAVE, modelo: 'gemini-3.8-flash', reserva: 'gemini-3.5-flash-lite', extras: [], chaveOpenRouter: '', espera: 0, esperasVolta: [], ...extra });
 
 test('redigir: sucesso envia o corpo certo, ignora thought e grava modelVersion', async () => {
   const f = fakeFetch(ok());
@@ -397,27 +398,154 @@ test('redigir: finishReason diferente de STOP e promptFeedback falham o cluster'
   assert.equal(invalido.ok, false);
 });
 
-test('redigir: 429 no principal usa o reserva e as próximas chamadas ficam no reserva', async () => {
+const modelosDe = (f) => f.chamadas.map((c) => c.corpo.model || c.url.match(/models\/(.+):/)[1]);
+const PRINCIPAL = 'gemini-3.8-flash';
+const RESERVA = 'gemini-3.5-flash-lite';
+const GLM = 'openrouter:z-ai/glm-5.3:free';
+/** fetch falso por modelo: { nome: resposta | [respostas] }; a última se repete. */
+function fetchPorModelo(mapa) {
+  const vezes = {};
+  const f = fakeFetch();
+  return Object.assign(async (url, init) => {
+    f.chamadas.push({ url, init, corpo: JSON.parse(init.body) });
+    const m = modelosDe(f).at(-1);
+    const lista = [mapa[m]].flat();
+    const r = lista[Math.min((vezes[m] = (vezes[m] ?? -1) + 1), lista.length - 1)];
+    return typeof r === 'function' ? r(init) : r;
+  }, { chamadas: f.chamadas });
+}
+const okOpenRouter = () => resp(200, { model: 'z-ai/glm-5.3', choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(base()) } }], usage: { total_tokens: 9 } });
+const semResposta = (init) => new Promise((_, rejeitar) => init.signal.addEventListener('abort', () => rejeitar(init.signal.reason)));
+
+test('redigir: 429 no principal usa o reserva, e o principal fica fora até o fim da rodada', async () => {
   const f = fakeFetch(erroHttp(429, 'cota', 'RESOURCE_EXHAUSTED'), ok());
-  const estado = { modelo: 'gemini-3.8-flash' };
+  const estado = {};
   const r = await redigir(fontesFake, opts(f, { estado }));
   assert.equal(r.ok, true);
-  assert.equal(f.chamadas.length, 2);
-  assert.match(f.chamadas[0].url, /gemini-3\.8-flash:/);
-  assert.match(f.chamadas[1].url, /gemini-3\.5-flash-lite:/);
-  assert.equal(estado.modelo, 'gemini-3.5-flash-lite');
+  assert.equal(r.escritor, RESERVA);
+  assert.deepEqual(modelosDe(f), [PRINCIPAL, RESERVA]);
   const f2 = fakeFetch(ok());
   await redigir(fontesFake, opts(f2, { estado }));
-  assert.match(f2.chamadas[0].url, /gemini-3\.5-flash-lite:/);
+  assert.deepEqual(modelosDe(f2), [RESERVA]);
 });
 
-test('redigir: 429 nos dois modelos (ou já no reserva) encerra a rodada sem falhar', async () => {
+test('redigir: 429 em todos os modelos encerra a rodada sem falhar', async () => {
   const f = fakeFetch(erroHttp(429));
-  await assert.rejects(redigir(fontesFake, opts(f)), (e) => e instanceof ErroRodada && e.fatal === false && /Cota gratuita do Gemini esgotada/.test(e.message));
+  const estado = {};
+  await assert.rejects(redigir(fontesFake, opts(f, { estado })), (e) => e instanceof ErroRodada && e.fatal === false && /cota gratuita de todos/.test(e.message));
   assert.equal(f.chamadas.length, 2);
-  const f2 = fakeFetch(erroHttp(429));
-  await assert.rejects(redigir(fontesFake, opts(f2, { estado: { modelo: 'gemini-3.5-flash-lite' } })), (e) => e.fatal === false);
-  assert.equal(f2.chamadas.length, 1);
+  await assert.rejects(redigir(fontesFake, opts(f, { estado })), (e) => e.fatal === false);
+  assert.equal(f.chamadas.length, 2); // ninguém na fila: nem chama
+});
+
+test('redigir: extras entram na ordem quando principal e reserva falham, até o de outro provedor', async () => {
+  const f = fetchPorModelo({
+    [PRINCIPAL]: erroHttp(503), [RESERVA]: erroHttp(503), 'gemini-helium': erroHttp(429),
+    'z-ai/glm-5.3:free': okOpenRouter(),
+  });
+  const r = await redigir(fontesFake, opts(f, { extras: ['gemini-helium', GLM], chaveOpenRouter: 'CHAVE-OR' }));
+  assert.equal(r.ok, true);
+  assert.equal(r.escritor, GLM);
+  assert.equal(r.modelo, 'z-ai/glm-5.3');
+  assert.equal(r.dados.titulo, base().titulo);
+  assert.deepEqual(modelosDe(f), [PRINCIPAL, PRINCIPAL, RESERVA, RESERVA, 'gemini-helium', 'z-ai/glm-5.3:free']);
+  const { url, init, corpo } = f.chamadas.at(-1);
+  assert.equal(url, 'https://openrouter.ai/api/v1/chat/completions');
+  assert.equal(init.headers.Authorization, 'Bearer CHAVE-OR');
+  assert.ok(!JSON.stringify(f.chamadas.at(-1)).includes(CHAVE)); // a chave do Google não vai para outro provedor
+  assert.equal(corpo.response_format.json_schema.schema.type, 'object');
+  assert.match(corpo.messages[0].content, /Caderno HDL/);
+});
+
+test('redigir: sem OPENROUTER_API_KEY, o modelo do OpenRouter fica fora da fila', async () => {
+  const f = fakeFetch(erroHttp(503));
+  assert.equal((await redigir(fontesFake, opts(f, { extras: [GLM] }))).ok, false);
+  assert.ok(f.chamadas.every((c) => c.url.includes('googleapis.com')));
+});
+
+test('redigir: OpenRouter com erro no corpo de um 200 é falha', async () => {
+  const f = fetchPorModelo({ [PRINCIPAL]: erroHttp(429), [RESERVA]: erroHttp(429), 'z-ai/glm-5.3:free': resp(200, { error: { code: 502, message: 'provedor fora' } }) });
+  const r = await redigir(fontesFake, opts(f, { extras: [GLM], chaveOpenRouter: 'k' }));
+  assert.equal(r.ok, false);
+  assert.match(r.motivo, /502.*provedor fora/);
+});
+
+test('redigir: aceita JSON em bloco de código e recusa JSON que não é objeto', async () => {
+  const com = (texto) => redigir(fontesFake, opts(fakeFetch(ok({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: texto }] } }] }))));
+  assert.equal((await com(`\`\`\`json\n${JSON.stringify(base())}\n\`\`\``)).dados.titulo, base().titulo);
+  assert.deepEqual(await com('null'), { ok: false, motivo: 'resposta não é JSON válido' });
+});
+
+test('redigir: mensagem de erro em várias linhas vira uma linha curta', async () => {
+  const r = await redigir(fontesFake, opts(fakeFetch(erroHttp(503, `linha 1\n* linha 2\n${'x'.repeat(900)}`))));
+  assert.match(r.motivo, /^erro da API \(503\): linha 1 \* linha 2 x+$/);
+  assert.ok(r.motivo.length < 340);
+});
+
+test('redigir: extra recusado (404) sai da fila sem derrubar a rodada', async () => {
+  const f = fetchPorModelo({ [PRINCIPAL]: erroHttp(429), [RESERVA]: erroHttp(429), 'gemini-helium': erroHttp(404), 'gemini-4-hydrogen': ok() });
+  const estado = {};
+  const r = await redigir(fontesFake, opts(f, { extras: ['gemini-helium', 'gemini-4-hydrogen'], estado }));
+  assert.equal(r.escritor, 'gemini-4-hydrogen');
+  assert.ok(estado.fora.has('gemini-helium'));
+});
+
+test('redigir: modelo que não responde no tempo não é chamado de novo', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const f = fetchPorModelo({ [PRINCIPAL]: semResposta, [RESERVA]: ok() });
+  const estado = {};
+  const pedido = redigir(fontesFake, opts(f, { estado }));
+  await Promise.resolve();
+  t.mock.timers.tick(120_000);
+  assert.equal((await pedido).escritor, RESERVA);
+  assert.deepEqual(modelosDe(f), [PRINCIPAL, RESERVA]);
+  assert.ok(estado.fora.has(PRINCIPAL));
+});
+
+test('redigir: todos sobrecarregados, dá novas voltas e para no prazo da rodada', async () => {
+  const f = fetchPorModelo({ [PRINCIPAL]: erroHttp(503), [RESERVA]: [erroHttp(503), erroHttp(503), ok()] });
+  const r = await redigir(fontesFake, opts(f, { esperasVolta: [0, 0] }));
+  assert.equal(r.escritor, RESERVA);
+  assert.deepEqual(modelosDe(f), [PRINCIPAL, PRINCIPAL, RESERVA, RESERVA, PRINCIPAL, RESERVA]);
+  const g = fakeFetch(ok());
+  const semTempo = await redigir(fontesFake, opts(g, { prazo: Date.now() + 1000 }));
+  assert.deepEqual([semTempo.ok, g.chamadas.length], [false, 0]);
+});
+
+test('redigir: evitar manda para o fim da fila quem teve o texto reprovado, menos o principal', async () => {
+  const extras = ['gemini-helium'];
+  const estado = { fora: new Map([[PRINCIPAL, 'cota']]) };
+  const f = fakeFetch(ok());
+  assert.equal((await redigir(fontesFake, opts(f, { extras, estado, evitar: RESERVA }))).escritor, 'gemini-helium');
+  assert.equal((await redigir(fontesFake, opts(f, { extras, evitar: PRINCIPAL }))).escritor, PRINCIPAL);
+});
+
+test('modelos extras: padrão, lista própria, desligado e só nomes gratuitos do OpenRouter', () => {
+  assert.ok(modelosExtras({}).length >= 2 && modelosExtras({}).every(nomeValido));
+  assert.deepEqual(modelosExtras({ CADERNO_MODELOS_EXTRAS: ' a-1 , b-2,' }), ['a-1', 'b-2']);
+  assert.deepEqual(modelosExtras({ CADERNO_MODELOS_EXTRAS: 'nenhum' }), []);
+  assert.equal(nomeValido('openrouter:z-ai/glm-5.3'), false); // sem ":free" cobraria
+  assert.equal(nomeValido('../outro'), false);
+});
+
+// ---------- aviso de site parado ----------
+test('avisoSemNoticia: só avisa após 6 h do horário de coleta, com o motivo', () => {
+  const ultima = '2026-12-27T13:00:00Z'; // 10h BRT
+  const em = (iso, extra = {}) => avisoSemNoticia(ultima, { config: CFG(), agora: new Date(iso), ...extra });
+  assert.equal(em('2026-12-27T18:50:00Z'), '');
+  assert.match(em('2026-12-27T19:05:00Z', { motivo: 'erro "x" (503)' }), /^o Caderno está há 6 h .*Último motivo: "erro 'x' \(503\)"$/);
+  // a madrugada não conta: última às 20h, 3 h até as 23h, e o resto só a partir das 6h
+  const noite = (iso) => avisoSemNoticia('2026-12-27T23:00:00Z', { config: CFG(), agora: new Date(iso) });
+  assert.equal(noite('2026-12-28T11:30:00Z'), '');
+  assert.notEqual(noite('2026-12-28T12:05:00Z'), '');
+  // intervalo maior no CMS: só depois do intervalo mais 2h30 de coleta
+  assert.equal(em('2026-12-27T20:00:00Z', { config: CFG({ intervaloHoras: 6 }) }), '');
+  assert.notEqual(em('2026-12-27T21:35:00Z', { config: CFG({ intervaloHoras: 6 }) }), '');
+  // janela curta (8h às 10h, uma por dia): avisa no dia seguinte ao que falhou, não em semanas
+  const curta = { config: CFG({ horaInicio: 8, horaFim: 10, intervaloHoras: 24 }) };
+  assert.equal(em('2026-12-28T13:30:00Z', curta), '');
+  assert.notEqual(em('2026-12-29T13:30:00Z', curta), '');
+  assert.equal(avisoSemNoticia(undefined, { config: CFG() }), '');
 });
 
 test('redigir: 400/401/403/404 são fatais, citam config e nunca vazam a chave', async () => {
@@ -435,35 +563,43 @@ test('redigir: 400/401/403/404 são fatais, citam config e nunca vazam a chave',
 });
 
 test('redigir: 503 e erro de rede tentam de novo, caem no reserva e só então pulam o cluster', async () => {
-  // principal 503 duas vezes → reserva 503 duas vezes → pula
   const f = fakeFetch(erroHttp(503, 'indisponível'));
-  const r = await redigir(fontesFake, opts(f));
+  const estado = {};
+  const r = await redigir(fontesFake, opts(f, { estado }));
   assert.equal(r.ok, false);
-  assert.equal(f.chamadas.length, 4);
-  assert.match(f.chamadas[0].url, /gemini-3\.8-flash:/);
-  assert.match(f.chamadas[2].url, /gemini-3\.5-flash-lite:/);
+  assert.match(r.motivo, /503.*indisponível/);
+  assert.deepEqual(modelosDe(f), [PRINCIPAL, PRINCIPAL, RESERVA, RESERVA]);
+  assert.equal(estado.fora.size, 0); // sobrecarga é passageira: o próximo assunto volta a tentar o principal
   // 503 uma vez e depois ok no principal: não usa o reserva
   const f2 = fakeFetch(erroHttp(503), ok());
-  assert.equal((await redigir(fontesFake, opts(f2))).ok, true);
+  assert.equal((await redigir(fontesFake, opts(f2))).escritor, PRINCIPAL);
   assert.equal(f2.chamadas.length, 2);
-  // principal sobrecarregado (503 duas vezes) e reserva responde: publica, mas a próxima
-  // chamada volta a tentar o principal (sobrecarga é passageira; só a cota "gruda" o reserva)
-  const estado = { modelo: 'gemini-3.8-flash' };
-  const f4 = fakeFetch(erroHttp(503), erroHttp(503), ok());
-  const r4 = await redigir(fontesFake, opts(f4, { estado }));
-  assert.equal(r4.ok, true);
-  assert.equal(f4.chamadas.length, 3);
-  assert.match(f4.chamadas[2].url, /gemini-3\.5-flash-lite:/);
-  assert.equal(estado.modelo, 'gemini-3.8-flash');
-  const f5 = fakeFetch(ok());
-  await redigir(fontesFake, opts(f5, { estado }));
-  assert.match(f5.chamadas[0].url, /gemini-3\.8-flash:/);
-  // erro de rede persistente: 2 tentativas no principal + 2 no reserva, sem vazar a chave
+  // erro de rede persistente: 2 tentativas em cada, sem vazar a chave
   const f3 = fakeFetch(new Error(`falha de rede em ${CHAVE}`));
   const r3 = await redigir(fontesFake, opts(f3));
   assert.equal(r3.ok, false);
   assert.equal(f3.chamadas.length, 4);
   assert.ok(!r3.motivo.includes(CHAVE));
+});
+
+test('validar: reprova parágrafo cortado, frase repetida e trecho fora do português', () => {
+  const com = (paragrafo) => {
+    const d = base();
+    d.secoes[1].paragrafos.push(paragrafo);
+    return validar(d, []).erros.join('; ');
+  };
+  const boa = 'A empresa disse que o novo recurso chega ao Brasil no próximo mês, sem custo para os clientes atuais.';
+  assert.equal(com(boa), '');
+  assert.equal(com('O executivo resumiu: “a mudança é boa para todos os clientes.”'), '');
+  assert.match(com('A empresa disse que o novo recurso chega ao'), /parágrafo sem fim/);
+  assert.match(com(`${boa} ${boa}`), /frase repetida/);
+  assert.match(com('The company said that the new feature is free for all of the current customers in the region.'), /fora do português/);
+  assert.match(com('La empresa dijo que el nuevo recurso es gratis para los clientes actuales y las nuevas cuentas del país.'), /fora do português/);
+  const ingles = { ...base(), titulo: 'The company launches a new feature for all of the users', resumo: 'The company said that the new feature is free for all of the current customers in the region and that more is to come.' };
+  assert.match(validar(ingles, []).erros.join(), /título, resumo ou pontos-chave fora do português/);
+  const gancho = validar({ ...base(), gancho: 'The company just launched a new version of the product for all' }, []);
+  assert.deepEqual([gancho.ok, gancho.post.gancho], [true, undefined]);
+  assert.match(com('A empresa chinesa 智谱 lançou o modelo em dezembro.'), /outro alfabeto/);
 });
 
 // ---------- mojibake ----------
