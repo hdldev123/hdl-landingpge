@@ -1,8 +1,48 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-28T17:13:55.764Z",
-  "proximaAtualizacao": "2026-12-28T21:05:00.000Z",
+  "atualizadoEm": "2026-12-28T21:13:43.229Z",
+  "proximaAtualizacao": "2026-12-29T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-amplia-uso-de-inteligencia-artificial-nas-buscas-com-foco-em-20261228",
+      "titulo": "Google amplia uso de inteligência artificial nas buscas com foco em planejamento pessoal e rotina",
+      "subtitulo": "Ferramentas no buscador conectam serviços como Carteira e Agenda para auxiliar no controle de gastos, organização de viagens e hábitos diários.",
+      "resumo": "O Google detalhou como recursos de inteligência artificial na Busca auxiliam usuários no planejamento de rotinas, controle financeiro pessoal e organização de viagens por meio de novas integrações de serviços.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "busca",
+        "inteligência artificial",
+        "google wallet",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-28T21:13:43.229Z",
+      "tempoLeitura": 4,
+      "destaque": 6.22,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027"
+        }
+      ],
+      "chave": [
+        "ways",
+        "stick",
+        "2027",
+        "resolutions",
+        "search"
+      ],
+      "entidades": [
+        "search"
+      ],
+      "urls": [
+        "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027"
+      ]
+    },
     {
       "slug": "ciberataque-tira-do-ar-sites-da-springer-nature-e-da-revista-nature-20261228",
       "titulo": "Ciberataque tira do ar sites da Springer Nature e da revista Nature",
