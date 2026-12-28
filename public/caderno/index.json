@@ -1,8 +1,266 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-26T15:51:19.494Z",
-  "proximaAtualizacao": "2026-12-26T20:05:00.000Z",
+  "atualizadoEm": "2026-12-27T23:03:19.878Z",
+  "proximaAtualizacao": "2026-12-28T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "aviso-de-donald-trump-sobre-nova-lei-de-chips-divide-republicanos-e-20261227",
+      "titulo": "Aviso de Donald Trump sobre nova lei de chips divide republicanos e gera alerta",
+      "subtitulo": "Presidente americano enviou mensagem a congressistas alertando que restrições à exportação de semicondutores podem tornar inevitável um ataque a Taiwan",
+      "resumo": "Uma mensagem enviada em nome do presidente Donald Trump a parlamentares republicanos alertou que a nova legislação sobre exportação de chips pode desencadear conflitos graves, mudando o tom de sua postura anterior em relação à China.",
+      "categoria": "hardware",
+      "tags": [
+        "chip",
+        "exportação",
+        "governo",
+        "taiwan",
+        "china"
+      ],
+      "publicadoEm": "2026-12-27T23:03:19.878Z",
+      "tempoLeitura": 2,
+      "destaque": 4.89,
+      "imagem": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/SEG_DVD_430_-_Printed_circuit_board-4276.jpg/1280px-SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
+        "fonte": "Wikimedia Commons",
+        "reserva": true
+      },
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable"
+        }
+      ],
+      "chave": [
+        "trump",
+        "warns",
+        "republicans",
+        "chip",
+        "export",
+        "bill",
+        "make",
+        "attack",
+        "taiwan",
+        "inevitable"
+      ],
+      "entidades": [
+        "republicans",
+        "taiwan",
+        "donald",
+        "trump"
+      ],
+      "urls": [
+        "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable"
+      ]
+    },
+    {
+      "slug": "manifesto-questiona-avanco-desenfreado-da-inteligencia-artificial-e-20261227",
+      "titulo": "Manifesto questiona avanço desenfreado da inteligência artificial e aponta excessos",
+      "subtitulo": "Artigo publicado pelo The Guardian propõe a indolência humana como resistência ao avanço tecnológico invasivo e sem propósito claro.",
+      "resumo": "Um manifesto recente publicado na imprensa internacional cuestiona a inevitabilidade do avanço da inteligência artificial e sugere o uso da inércia humana para frear inovações tecnológicas consideradas inúteis ou potencialmente perigosas.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "tecnologia",
+        "sociedade",
+        "inovação",
+        "mercado de tecnologia"
+      ],
+      "publicadoEm": "2026-12-27T19:02:51.860Z",
+      "tempoLeitura": 2,
+      "destaque": 5.26,
+      "imagem": {
+        "url": "https://media.guim.co.uk/8c2cad3fdda13e7f7e998f58c8f4c8bea56dd5f6/0_238_2400_1919/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not"
+        }
+      ],
+      "chave": [
+        "manifesto",
+        "defeating",
+        "ai",
+        "apocalypse",
+        "laziness"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not"
+      ]
+    },
+    {
+      "slug": "avaliacao-da-de-longhi-stilosa-ec230-revela-espresso-de-qualidade-por-20261227",
+      "titulo": "Avaliação da De'Longhi Stilosa EC230 revela espresso de qualidade por preço acessível",
+      "subtitulo": "Modelo econômico foca no desempenho e surpreende com vaporizador potente, apesar do visual simples em plástico preto.",
+      "resumo": "A máquina de espresso De'Longhi Stilosa EC230 custa cerca de cem libras e entrega resultados surpreendentes para quem busca café de qualidade sem gastar muito.",
+      "categoria": "hardware",
+      "tags": [
+        "cafeteira",
+        "espresso",
+        "delonghi",
+        "cozinha",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-27T13:49:40.697Z",
+      "tempoLeitura": 3,
+      "destaque": 5.45,
+      "imagem": {
+        "url": "https://media.guim.co.uk/73d50d9c28dc76c3afb6494c104bd3480ee1a8cc/0_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review"
+        }
+      ],
+      "chave": [
+        "outrageously",
+        "good",
+        "ludicrously",
+        "cheap",
+        "longhi",
+        "stilosa",
+        "ec230",
+        "coffee",
+        "machine",
+        "review"
+      ],
+      "entidades": [
+        "de’longhi",
+        "stilosa",
+        "ec230",
+        "de'longhi"
+      ],
+      "urls": [
+        "https://www.theguardian.com/thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review"
+      ]
+    },
+    {
+      "slug": "gerontecnologia-atrai-investimentos-e-busca-publico-idoso-sem-20261227",
+      "titulo": "Gerontecnologia atrai investimentos e busca público idoso sem aplicativos",
+      "subtitulo": "Especialistas apontam que mercado voltado à longevidade movimenta milhões e aposta em canais tradicionais como SMS e TV para alcançar usuários.",
+      "resumo": "Levantamento internacional de gerontecnologia mostra que o mercado de inovação voltado para a longevidade captou mais de 300 milhões de dólares em 2026, com foco em cuidadores e uso de canais tradicionais como TV e mensagens de texto.",
+      "categoria": "negocios",
+      "tags": [
+        "mercado de tecnologia",
+        "startup",
+        "inteligência artificial",
+        "negócios"
+      ],
+      "publicadoEm": "2026-12-27T09:16:52.437Z",
+      "tempoLeitura": 3,
+      "destaque": 4.66,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/YlwuPxPGUuifAsCu-IrWS4ciAhg=/1280x0/filters:format(jpeg)/https://s04.video.glbimg.com/x720/992055.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/bemestar/blog/longevidade-modo-de-usar/post/2026/12/27/projecoes-para-o-futuro-da-gerontecnologia.ghtml"
+        }
+      ],
+      "chave": [
+        "projecoes",
+        "futuro",
+        "gerontecnologia"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://g1.globo.com/bemestar/blog/longevidade-modo-de-usar/post/2026/12/27/projecoes-para-o-futuro-da-gerontecnologia.ghtml"
+      ]
+    },
+    {
+      "slug": "tcl-85p8l-vale-a-pena-investir-na-tv-de-85-polegadas-nas-promocoes-de-20261226",
+      "titulo": "TCL 85P8L: vale a pena investir na TV de 85 polegadas nas promoções de fim de ano?",
+      "subtitulo": "Com painel QLED de 144 Hz e som Onkyo, modelo gigante exige análise de preço após atingir mínima na Black Friday.",
+      "resumo": "Análise de custo-benefício da TV TCL 85P8L mostra faixas de preço ideais após o modelo atingir R$ 5.549 na Black Friday. Equipamento traz tela QLED de 85 polegadas com 144 Hz, áudio Onkyo 2.1 e sistema Google TV.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "smart tv",
+        "tcl",
+        "telas",
+        "games"
+      ],
+      "publicadoEm": "2026-12-26T23:52:45.964Z",
+      "tempoLeitura": 3,
+      "destaque": 4.88,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Logo_of_the_TCL_Corporation.svg/1280px-Logo_of_the_TCL_Corporation.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/tv/tv-tcl-de-85-polegadas-quanto-vale-pagar-no-fim-do-ano"
+        }
+      ],
+      "chave": [
+        "tv",
+        "tcl",
+        "85",
+        "polegadas",
+        "quanto",
+        "vale",
+        "pagar",
+        "fim",
+        "ano"
+      ],
+      "entidades": [
+        "tv",
+        "tcl",
+        "85p8l"
+      ],
+      "urls": [
+        "https://canaltech.com.br/tv/tv-tcl-de-85-polegadas-quanto-vale-pagar-no-fim-do-ano"
+      ]
+    },
+    {
+      "slug": "o-ano-em-que-o-setor-de-tecnologia-enfrentou-forte-resistencia-nos-20261226",
+      "titulo": "O ano em que o setor de tecnologia enfrentou forte resistência nos Estados Unidos",
+      "subtitulo": "Grandes empresas de tecnologia e inteligência artificial lidam com reações negativas da sociedade, moratórias de data centers e reviravoltas políticas em 2026.",
+      "resumo": "O ano de 2026 marcou uma virada de cenário para o setor de tecnologia e inteligência artificial nos Estados Unidos, que passou de um momento de euforia e forte apoio político para uma onda generalizada de rejeição pública, bloqueios de infraestrutura e processos judiciais históricos.",
+      "categoria": "negocios",
+      "tags": [
+        "inteligência artificial",
+        "mercado de tecnologia",
+        "big tech",
+        "regulação"
+      ],
+      "publicadoEm": "2026-12-26T20:15:01.821Z",
+      "tempoLeitura": 3,
+      "destaque": 5.37,
+      "imagem": {
+        "url": "https://media.guim.co.uk/b9aa4726255bbce369ecc6d76d08ef4827be059d/21_0_3663_2933/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real"
+        }
+      ],
+      "chave": [
+        "year",
+        "big",
+        "tech",
+        "backlash",
+        "got",
+        "real"
+      ],
+      "entidades": [
+        "estados",
+        "unidos"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real"
+      ]
+    },
     {
       "slug": "marcas-de-beleza-e-moda-apostam-em-criadoras-de-conteudo-com-mais-de-20261226",
       "titulo": "Marcas de beleza e moda apostam em criadoras de conteúdo com mais de 50 anos",

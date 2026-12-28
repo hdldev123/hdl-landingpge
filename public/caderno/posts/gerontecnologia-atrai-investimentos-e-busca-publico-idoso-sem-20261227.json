@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "slug": "gerontecnologia-atrai-investimentos-e-busca-publico-idoso-sem-20261227",
+  "titulo": "Gerontecnologia atrai investimentos e busca público idoso sem aplicativos",
+  "subtitulo": "Especialistas apontam que mercado voltado à longevidade movimenta milhões e aposta em canais tradicionais como SMS e TV para alcançar usuários.",
+  "resumo": "Levantamento internacional de gerontecnologia mostra que o mercado de inovação voltado para a longevidade captou mais de 300 milhões de dólares em 2026, com foco em cuidadores e uso de canais tradicionais como TV e mensagens de texto.",
+  "categoria": "negocios",
+  "tags": [
+    "mercado de tecnologia",
+    "startup",
+    "inteligência artificial",
+    "negócios"
+  ],
+  "publicadoEm": "2026-12-27T09:16:52.437Z",
+  "atualizadoEm": "2026-12-27T09:16:52.437Z",
+  "tempoLeitura": 3,
+  "palavras": 416,
+  "pontosChave": [
+    "Mercado global mapeia 309 organizações voltadas ao envelhecimento ativo.",
+    "Empresas abandonam novos aplicativos e usam SMS, telefone e TV.",
+    "Soluções para cuidadores familiares ganham destaque e investimentos.",
+    "Investimentos nas companhias do setor superaram 300 milhões de dólares."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O avanço demográfico global tem impulsionado a gerontecnologia, uma área que une inovação digital e gerontologia para promover o envelhecimento ativo. Com o propósito de compensar alterações físicas ou cognitivas, o setor busca ampliar a autonomia dos adultos mais velhos e dar suporte aos responsáveis pelos cuidados. Um mapeamento recente conduzido pela gerontóloga Keren Etkin analisou centenas de iniciativas ao redor do mundo, revelando um ecossistema diversificado que movimenta bilhões de dólares e atrai atenções no mercado de tecnologia.",
+        "No Brasil, o segmento ainda engaja os primeiros passos, mas apresenta um potencial expressivo de crescimento. A economia da longevidade já é avaliada em valores expressivos e atrai investimentos robustos para empresas que desenvolvem softwares de gestão para residenciais geriátricos e ferramentas voltadas para o público sênior com recursos financeiros e foco em lazer."
+      ]
+    },
+    {
+      "titulo": "Foco nos cuidadores e tecnologias de apoio",
+      "paragrafos": [
+        "Um dos principais destaques do levantamento aponta que os cuidadores familiares formam o alvo principal de um número significativo de organizações. Para auxiliar essas pessoas na rotina intensa, desenvolvedores têm criado aplicativos de coordenação de tarefas entre familiares, assistentes de inteligência artificial voltados para diálogos rápidos durante as atividades diárias e plataformas focadas em simplificar trâmites burocráticos e gestão de benefícios.",
+        "Essa rede de apoio visa aliviar a sobrecarga de quem cuida, integrando recursos digitais inteligentes que otimizam o tempo e reduzem o estresse associado ao cuidado de idosos que exigem atenção contínua."
+      ]
+    },
+    {
+      "titulo": "A tecnologia vai onde o público está",
+      "paragrafos": [
+        "Em vez de exigir que o público sênior baixe novos aplicativos ou navegue por interfaces complexas, as empresas do setor estão mudando a estratégia. O movimento atual consiste em utilizar canais já consolidados no cotidiano dos idosos, como mensagens de texto via SMS, ligações telefônicas e a própria televisão da sala de estar.",
+        "Com essa abordagem, as soluções tecnológicas chegam de forma mais natural e acessível, superando barreiras de adaptação digital e permitindo maior penetração das ferramentas no dia a dia da terceira idade."
+      ]
+    },
+    {
+      "titulo": "Volume de investimentos e perspectivas",
+      "paragrafos": [
+        "O ecossistema mapeado captou mais de 300 milhões de dólares ao longo de 2026. Além dos softwares voltados para residenciais geriátricos, as startups dedicadas a auxiliar cuidadores tiveram desempenho financeiro destacado.",
+        "Embora o foco inicial costume mirar os idosos com maior poder aquisitivo e estilo de vida ativo, a tendência natural do mercado é a massificação das inovações, o que deve resultar na redução dos preços de produtos e serviços ao longo do tempo."
+      ]
+    }
+  ],
+  "porQueImporta": "Para empresas e desenvolvedores no Brasil, o setor de gerontecnologia representa uma oportunidade inexplorada de grande porte, permitindo a criação de produtos adaptados à realidade demográfica nacional e focados em canais acessíveis.",
+  "gancho": "Empresas de tecnologia abandonam aplicativos e passam a usar TV e mensagens de texto para alcançar o público idoso.",
+  "chamada": "Inovações para idosos dispensam aplicativos",
+  "assuntosImagem": [
+    "Assistive technology",
+    "Aging"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/YlwuPxPGUuifAsCu-IrWS4ciAhg=/1280x0/filters:format(jpeg)/https://s04.video.glbimg.com/x720/992055.jpg",
+    "largura": 1280,
+    "altura": 716,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/bemestar/blog/longevidade-modo-de-usar/post/2026/12/27/projecoes-para-o-futuro-da-gerontecnologia.ghtml",
+      "titulo": "Projeções para o futuro da gerontecnologia",
+      "publicadoEm": "2026-12-27T07:00:01.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-27T09:16:52.437Z"
+  }
+}

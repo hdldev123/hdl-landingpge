@@ -1,0 +1,76 @@
+{
+  "versao": 1,
+  "slug": "avaliacao-da-de-longhi-stilosa-ec230-revela-espresso-de-qualidade-por-20261227",
+  "titulo": "Avaliação da De'Longhi Stilosa EC230 revela espresso de qualidade por preço acessível",
+  "subtitulo": "Modelo econômico foca no desempenho e surpreende com vaporizador potente, apesar do visual simples em plástico preto.",
+  "resumo": "A máquina de espresso De'Longhi Stilosa EC230 custa cerca de cem libras e entrega resultados surpreendentes para quem busca café de qualidade sem gastar muito.",
+  "categoria": "hardware",
+  "tags": [
+    "cafeteira",
+    "espresso",
+    "delonghi",
+    "cozinha",
+    "tecnologia"
+  ],
+  "publicadoEm": "2026-12-27T13:49:40.697Z",
+  "atualizadoEm": "2026-12-27T13:49:40.697Z",
+  "tempoLeitura": 3,
+  "palavras": 498,
+  "pontosChave": [
+    "Custa cerca de cem libras no mercado internacional.",
+    "Modelo EC230 possui cestas não pressurizadas para sabor autêntico.",
+    "Inclui vaporizador de leite eficiente apesar do tamanho compacto.",
+    "Exige investimento separado em um bom moedor de café."
+  ],
+  "secoes": [
+    {
+      "titulo": "Desempenho e simplicidade no preparo",
+      "paragrafos": [
+        "A cafeteira manual De'Longhi Stilosa EC230 aposta na simplicidade para conquistar quem deseja preparar um bom espresso em casa sem investir uma fortuna. Custando por volta de cem libras e frequentemente encontrada em promoções, a máquina prioriza a qualidade da extração em detrimento da estética exterior. O painel superior abriga um tanque de água removível de um litro, enquanto os controles se resumem a um botão liga e desliga na lateral e um grande seletor frontal para alternar entre espresso, vapor e água quente.",
+        "Diferente de versões alternativas da mesma linha, o modelo EC230 vem equipado com cestas não pressurizadas, tanto para dose simples quanto dupla. Especialistas apontam que esse recurso oferece um sabor mais autêntico, aproximando a experiência caseira à de cafeterias profissionais. Por outro lado, a máquina carece de válvulas de alívio de pressão, o que exige atenção redobrada na moagem dos grãos para evitar o entupimento da bomba durante a extração."
+      ]
+    },
+    {
+      "titulo": "Construção, limitações e vaporização",
+      "paragrafos": [
+        "O acabamento externo da Stilosa EC230 é predominantemente em plástico preto brilhante, o que a torna a integrante menos vistosa da família Stilosa em comparação com modelos adornados com detalhes metálicos ou tons pastéis. O porta-filtro aparenta ser leve se comparado a equipamentos mais caros, mas encaixa-se com firmeza. A bandeja de gotejamento original é rasa e restringe a altura dos copos a cerca de oito centímetros, embora seja possível acomodar canecas maiores de até onze centímetros removendo a bandeja plástica.",
+        "Apesar do visual modesto e do pilão de plástico incluído na embalagem que se mostra pouco útil, o vaporizador de leite surpreende positivamente. Mesmo sendo curto e exigindo o uso de uma leiteira menor, o componente gera vapor suficiente para produzir uma espuma sedosa e cremosa em aproximadamente um minuto e meio. O pequeno tamanho da caldeira limita o preparo simultâneo de várias bebidas grandes, exigindo foco em uma xícara de cada vez."
+      ]
+    },
+    {
+      "titulo": "Manutenção, garantia e alternativas",
+      "paragrafos": [
+        "Para extrair o melhor potencial da máquina, o fabricante oferece uma garantia de dois anos para reparo ou substituição do produto. Especialistas em assistência técnica apontam que componentes de reposição para os equipamentos da marca costumam ser fáceis de encontrar, embora reparos fora da garantia possam não valer a pena devido ao baixo custo inicial do aparelho. Como o modelo não possui filtro de água interno, recomenda-se cuidado com a dureza da água da rede para evitar o acúmulo de calcário.",
+        "Quem dispõe de um orçamento um pouco mais elástico pode encontrar alternativas no mercado, como o modelo ProCook ou a própria De'Longhi Dedica Style, que oferecem acabamentos mais refinados e recursos adicionais. No entanto, para consumidores focados exclusivamente em obter o melhor espresso possível pelo menor preço, a combinação da Stilosa EC230 com um bom moedor manual e grãos frescos é apontada como uma excelente escolha."
+      ]
+    }
+  ],
+  "porQueImporta": "A análise demonstra que entusiastas do café no Brasil e no exterior podem alcançar resultados de cafeterias em casa com equipamentos de entrada, desde que combinados com moagem adequada e grãos de qualidade, sem a necessidade de gastar o triplo em máquinas avançadas.",
+  "gancho": "A cafeteira De'Longhi Stilosa EC230 surpreende ao entregar um espresso de alta qualidade por cerca de cem libras.",
+  "chamada": "Cafeteira econômica surpreende no espresso",
+  "assuntosImagem": [
+    "De'Longhi",
+    "Espresso machine"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/73d50d9c28dc76c3afb6494c104bd3480ee1a8cc/0_0_5000_4000/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review",
+      "titulo": "Outrageously good, ludicrously cheap: De’Longhi Stilosa EC230 coffee machine review",
+      "publicadoEm": "2026-12-27T10:00:49.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-27T13:49:40.697Z"
+  }
+}

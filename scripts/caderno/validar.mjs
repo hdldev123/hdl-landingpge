@@ -55,6 +55,48 @@ export function acentuadosPor100(textos) {
   return ((limpo.match(RE_ACENTUADO) || []).length / palavras) * 100;
 }
 
+// ---------- coerência ----------
+// Limites conferidos com as 147 notícias publicadas até 27/12/2026: nenhuma seria reprovada.
+const FIM_DE_PARAGRAFO = /[.!?…:;]["'”’»)\]]*$/;
+const OUTRO_ALFABETO = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Cyrillic}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}]/u;
+const PALAVRAS_PT = /(?<!\p{L})(?:do|da|dos|das|em|no|na|nos|nas|um|uma|não|com|ao|à|o|os|e|é|são|mais|pelo|pela)(?!\p{L})/giu;
+const PALAVRAS_ESTRANGEIRAS = /(?<!\p{L})(?:the|and|of|to|in|is|are|with|for|from|that|this|was|el|la|los|las|una|un|y|en|con|del|es|más|pero|por)(?!\p{L})/giu;
+const MIN_PALAVRAS_IDIOMA = 15;
+const MIN_PALAVRAS_FRASE = 8;
+
+const contar = (texto, re) => (texto.match(re) || []).length;
+
+/** Primeira frase que aparece mais de uma vez no corpo, ou null. */
+function fraseRepetida(paragrafos) {
+  const vistas = new Set();
+  for (const p of paragrafos) {
+    for (const frase of p.split(/(?<=[.!?…]["'”’»)]*)\s+/)) {
+      const chave = palavrasNormalizadas(frase).join(' ');
+      if (contarPalavras(chave) < MIN_PALAVRAS_FRASE) continue;
+      if (vistas.has(chave)) return frase;
+      vistas.add(chave);
+    }
+  }
+  return null;
+}
+
+const foraDoPortugues = (t) => contar(t, PALAVRAS_ESTRANGEIRAS) > contar(t, PALAVRAS_PT);
+
+/** Sinais de texto malfeito: parágrafo cortado, frase repetida, trecho em outro idioma. `outros`: título, resumo etc. */
+export function problemasDeCoerencia(paragrafos, outros = []) {
+  const erros = [];
+  const cortado = paragrafos.find((p) => !FIM_DE_PARAGRAFO.test(p));
+  if (cortado) erros.push(`parágrafo sem fim: "…${cortado.slice(-60)}"`);
+  const repetida = fraseRepetida(paragrafos);
+  if (repetida) erros.push(`frase repetida: "${repetida.slice(0, 80)}"`);
+  const estrangeiro = paragrafos.find((p) => contarPalavras(p) >= MIN_PALAVRAS_IDIOMA && foraDoPortugues(p));
+  if (estrangeiro) erros.push(`parágrafo fora do português: "${estrangeiro.slice(0, 60)}…"`);
+  // Juntos, porque um título sozinho pode ter só nomes em inglês.
+  if (foraDoPortugues(outros.join(' '))) erros.push('título, resumo ou pontos-chave fora do português');
+  if ([...paragrafos, ...outros].some((t) => OUTRO_ALFABETO.test(t))) erros.push('texto com letras de outro alfabeto');
+  return erros;
+}
+
 const RE_HTML = /</;
 const RE_MD_NEGRITO = /\*\*|__/;
 const RE_MD_TITULO = /^\s{0,3}#{1,6}\s/m;
@@ -193,13 +235,15 @@ export function validar(dados, textosFontes = []) {
     erros.push(MOTIVO_SEM_ACENTO);
   }
 
+  erros.push(...problemasDeCoerencia(corpo.filter(Boolean), [titulo, subtitulo, resumo, ...tags, ...pontosChave, ...secoes.map((s) => s.titulo || '')]));
+
   if (!erros.length && textosFontes.length) {
     const trecho = acharTrechoCopiado([titulo, subtitulo, resumo, ...pontosChave, ...corpo], textosFontes);
     if (trecho) erros.push(`anti-plágio: sequência de ${JANELA_PLAGIO}+ palavras idênticas a uma fonte ("${trecho}")`);
   }
 
   if (erros.length) return { ok: false, erros, post: null };
-  const limpoInsta = (v) => (RE_MOJIBAKE.test(v) ? '' : v);
+  const limpoInsta = (v) => (RE_MOJIBAKE.test(v) || OUTRO_ALFABETO.test(v) || foraDoPortugues(v) ? '' : v);
   const gancho = limpoInsta(limparTextoInstagram(dados.gancho, 40, 120, titulo));
   const chamada = limpoInsta(limparTextoInstagram(dados.chamada, 25, 60, titulo));
   return {

@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "slug": "manifesto-questiona-avanco-desenfreado-da-inteligencia-artificial-e-20261227",
+  "titulo": "Manifesto questiona avanço desenfreado da inteligência artificial e aponta excessos",
+  "subtitulo": "Artigo publicado pelo The Guardian propõe a indolência humana como resistência ao avanço tecnológico invasivo e sem propósito claro.",
+  "resumo": "Um manifesto recente publicado na imprensa internacional cuestiona a inevitabilidade do avanço da inteligência artificial e sugere o uso da inércia humana para frear inovações tecnológicas consideradas inúteis ou potencialmente perigosas.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "tecnologia",
+    "sociedade",
+    "inovação",
+    "mercado de tecnologia"
+  ],
+  "publicadoEm": "2026-12-27T19:02:51.860Z",
+  "atualizadoEm": "2026-12-27T19:02:51.860Z",
+  "tempoLeitura": 2,
+  "palavras": 361,
+  "pontosChave": [
+    "Crítica ao ritmo acelerado e inevitável imposto por líderes de tecnologia na inteligência artificial.",
+    "Proposta de um movimento baseado na inércia e na recusa de inovações sem utilidade prática real.",
+    "Discussão sobre os impactos negativos da digitalização excessiva e da dependência de aplicativos no cotidiano.",
+    "Defesa de testes rigorosos de utilidade para novos desenvolvimentos tecnológicos."
+  ],
+  "secoes": [
+    {
+      "titulo": "A ilusão do inevitável",
+      "paragrafos": [
+        "A narrativa de que a expansão da inteligência artificial e de outras inovações tecnológicas é um caminho natural e inevitável tem sido repetida por entusiastas e executivos que obtêm lucros financeiros expressivos com esse mercado. No entanto, a tecnologia é construída por pessoas e decisões humanas, e não por forças espontâneas da natureza.",
+        "Diante do cenário atual dominado por debates sobre o impacto de robôs e algoritmos, surge o questionamento sobre a necessidade real de aceitar passivamente todas as transformações impostas pelas grandes empresas do setor. O argumento central é que a sociedade possui agência sobre suas ações e pode optar por não seguir desenvolvendo ferramentas que ameaçam postos de trabalho e a estabilidade social."
+      ]
+    },
+    {
+      "titulo": "Conveniência que complica a rotina",
+      "paragrafos": [
+        "Enquanto tecnologias passadas ofereciam soluções claras para problemas reais, grande parte das novidades digitais recentes parece buscar problemas para justificar sua existência. A digitalização de tarefas cotidianas simples transformou processos rotineiros em procedimentos complexos que exigem o uso de aplicativos ou conexões de internet onde elas não são necessárias.",
+        "A proliferação de dispositivos conectados e softwares obrigatórios para ações corriqueiras muitas vezes gera mais atrito do que comodidade para os usuários. A crítica aponta que a busca incessante por inovação tem criado um ambiente em que a tecnologia invade o espaço pessoal sem trazer benefícios proporcionais à complexidade adicionada."
+      ]
+    },
+    {
+      "titulo": "Pilares de um novo posicionamento",
+      "paragrafos": [
+        "Como contraponto a essa corrida tecnológica, surge a proposta de um movimento que utiliza a inércia humana de forma positiva, fundamentado em três pilares principais. O primeiro consiste em questionar a atuação de líderes tecnológicos cujas decisões afetam toda a civilização, enquanto o segundo estabelece um teste rigoroso de utilidade para qualquer novo produto digital lançado no mercado.",
+        "O terceiro pilar enfatiza que o progresso técnico frequentemente traz riscos de regressão e efeitos colaterais indesejados. O avanço promovido por novas ferramentas deve ser avaliado criticamente para determinar se as perdas em termos de segurança e qualidade de vida compensam os ganhos práticos prometidos."
+      ]
+    }
+  ],
+  "porQueImporta": "Para empresas, desenvolvedores e usuários no Brasil, a discussão reflete o debate global sobre a fadiga digital e a necessidade de avaliar criticamente se cada nova ferramenta de inteligência artificial ou sistema conectado realmente resolve problemas reais ou apenas adiciona complexidade desnecessária ao cotidiano.",
+  "gancho": "A expansão da inteligência artificial gera debates sobre a necessidade real de tantas inovações tecnológicas na rotina.",
+  "chamada": "O manifesto contra o apocalipse da inteligência artificial",
+  "assuntosImagem": [
+    "Artificial intelligence",
+    "Consumer electronics",
+    "Technology"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/8c2cad3fdda13e7f7e998f58c8f4c8bea56dd5f6/0_238_2400_1919/2000.jpg",
+    "largura": 2000,
+    "altura": 1599,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not",
+      "titulo": "Can we just not? A manifesto on defeating the AI apocalypse with laziness",
+      "publicadoEm": "2026-12-27T14:00:53.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-27T19:02:51.860Z"
+  }
+}
