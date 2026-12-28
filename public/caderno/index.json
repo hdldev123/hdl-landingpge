@@ -1,8 +1,59 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-28T09:19:47.335Z",
-  "proximaAtualizacao": "2026-12-28T13:05:00.000Z",
+  "atualizadoEm": "2026-12-28T13:10:43.462Z",
+  "proximaAtualizacao": "2026-12-28T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "ataque-cibernetico-a-vodafone-atinge-menos-de-25-mil-clientes-no-20261228",
+      "titulo": "Ataque cibernético à Vodafone atinge menos de 25 mil clientes no Reino Unido",
+      "subtitulo": "Operadora britânica tirou sistemas afetados do ar após invasão em 22 de dezembro e notificou diretamente os consumidores impactados em meio à alta de ataques no país",
+      "resumo": "A Vodafone confirmou que um ataque cibernético em 22 de dezembro comprometeu informações limitadas de menos de 25 mil clientes no Reino Unido. Os serviços de comunicação seguiram operando normalmente enquanto reguladores foram acionados, em um ano de escalada de invasões no país.",
+      "categoria": "seguranca",
+      "tags": [
+        "vodafone",
+        "segurança digital",
+        "ataque cibernético",
+        "reino unido",
+        "telecomunicações"
+      ],
+      "publicadoEm": "2026-12-28T13:10:43.462Z",
+      "tempoLeitura": 4,
+      "destaque": 8.03,
+      "imagem": {
+        "url": "https://media.guim.co.uk/226b55bd09ada7567f518c514f893ec0bf561438/508_76_4072_3258/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers"
+        }
+      ],
+      "chave": [
+        "vodafone",
+        "limited",
+        "information",
+        "some",
+        "customers",
+        "cyberattack",
+        "affected",
+        "accessed",
+        "cyber-attack"
+      ],
+      "entidades": [
+        "vodafone",
+        "reino",
+        "unido"
+      ],
+      "urls": [
+        "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+        "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers"
+      ]
+    },
     {
       "slug": "cingapura-processa-empresa-em-escandalo-envolvendo-chips-da-nvidia-20261228",
       "titulo": "Cingapura processa empresa em escândalo envolvendo chips da Nvidia",
