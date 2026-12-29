@@ -1,8 +1,68 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-29T13:15:17.671Z",
-  "proximaAtualizacao": "2026-12-29T17:05:00.000Z",
+  "atualizadoEm": "2026-12-29T17:08:04.722Z",
+  "proximaAtualizacao": "2026-12-29T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-confirma-invasao-e-furto-de-codigo-de-modelos-gemini-de-20261229",
+      "titulo": "Google confirma invasão e furto de código de modelos Gemini de inteligência artificial",
+      "subtitulo": "Invasor explorou credencial de funcionário para acessar ambiente de testes em nuvem durante o feriado de Natal",
+      "resumo": "O Google revelou que um invasor acessou um ambiente de testes em nuvem e furtou partes do código dos modelos de inteligência artificial Gemini 4 Hydrogen e Gemini 4 Carbon. A empresa informou que dados de usuários não foram comprometidos e que os serviços continuam funcionando normalmente.",
+      "categoria": "seguranca",
+      "tags": [
+        "google",
+        "gemini",
+        "inteligência artificial",
+        "segurança digital",
+        "ciberataque"
+      ],
+      "publicadoEm": "2026-12-29T17:08:04.722Z",
+      "tempoLeitura": 3,
+      "destaque": 14.87,
+      "imagem": {
+        "url": "https://media.guim.co.uk/62d2067f3b73d2faa6ae4e2941364d1e5d9fbb89/766_0_5001_4002/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models"
+        }
+      ],
+      "chave": [
+        "google",
+        "stole",
+        "code",
+        "gemini",
+        "ai",
+        "models",
+        "hackers",
+        "hacker",
+        "two",
+        "linked",
+        "christmas",
+        "confirms",
+        "model",
+        "breach"
+      ],
+      "entidades": [
+        "gemini",
+        "christmas"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+        "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach",
+        "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models"
+      ]
+    },
     {
       "slug": "ataque-militar-a-cuba-impulsiona-onda-de-videos-gerados-por-20261229",
       "titulo": "Ataque militar a Cuba impulsiona onda de vídeos gerados por inteligência artificial nas redes",
