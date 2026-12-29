@@ -1,8 +1,54 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-29T01:13:47.564Z",
-  "proximaAtualizacao": "2026-12-29T09:05:00.000Z",
+  "atualizadoEm": "2026-12-29T09:11:27.223Z",
+  "proximaAtualizacao": "2026-12-29T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "o-que-esperar-do-mercado-de-tecnologia-em-2027-com-novos-oculos-de-20261229",
+      "titulo": "O que esperar do mercado de tecnologia em 2027 com novos óculos de realidade virtual e inteligência artificial",
+      "subtitulo": "Especialistas apontam que o ano de 2027 trará lançamentos marcantes, incluindo óculos de realidade virtual da Meta, dispositivos inéditos da OpenAI e comemorações de duas décadas do iPhone.",
+      "resumo": "O ano de 2027 promete grandes novidades no setor de tecnologia, com apostas em óculos de realidade virtual mais leves, o primeiro dispositivo portátil da OpenAI, comemorações de 20 anos do iPhone e consoles de nova geração da Microsoft.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "ia",
+        "mobile",
+        "negocios"
+      ],
+      "publicadoEm": "2026-12-29T09:11:27.223Z",
+      "tempoLeitura": 2,
+      "destaque": 4.89,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/c733/live/7da8e1b0-0355-11f2-857b-116d6e26972c.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "vr",
+        "glasses",
+        "xbox",
+        "116-inch",
+        "tvs",
+        "five",
+        "gadgets",
+        "look",
+        "2027"
+      ],
+      "entidades": [
+        "vr",
+        "xbox",
+        "116-inch",
+        "tvs"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "microsoft-prepara-driver-nativo-para-acelerar-ssds-nvme-no-windows-11-20261228",
       "titulo": "Microsoft prepara driver nativo para acelerar SSDs NVMe no Windows 11",
