@@ -1,8 +1,79 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-29T17:08:04.722Z",
-  "proximaAtualizacao": "2026-12-29T21:05:00.000Z",
+  "atualizadoEm": "2026-12-29T21:08:47.649Z",
+  "proximaAtualizacao": "2026-12-30T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "gigantes-da-tecnologia-vao-depor-no-congresso-dos-eua-sobre-o-futuro-20261229",
+      "titulo": "Gigantes da tecnologia vão depor no Congresso dos EUA sobre o futuro regulatório da inteligência artificial",
+      "subtitulo": "Executivos como Elon Musk, Mark Zuckerberg e Sam Altman comparecerão a uma audiência em fevereiro para discutir regras rígidas e segurança para a inteligência artificial",
+      "resumo": "Cinco principais executivos do setor de tecnologia, incluindo Elon Musk, Mark Zuckerberg e Sam Altman, prestarão depoimento ao Congresso dos Estados Unidos em fevereiro de 2027.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "chatgpt",
+        "mercado de tecnologia",
+        "segurança digital"
+      ],
+      "publicadoEm": "2026-12-29T21:08:47.649Z",
+      "tempoLeitura": 2,
+      "destaque": 12.59,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/IwxB8OkQ9fwIdnP7SF68HqAOZGQ=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/P/w/SB6ZdSTwyMDZO4yehcaA/montagem-horizontal-1280x720px-47-.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/29/zuckerberg-altman-musk-e-outros-executivos-da-ia-prestarao-depoimento-ao-congresso-dos-eua.ghtml"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/29/pro/musk-altman-e-zuckerberg-vao-depor-no-congresso-dos-eua-sobre-seguranca-da-ia"
+        }
+      ],
+      "chave": [
+        "musk",
+        "zuckerberg",
+        "altman",
+        "congresso",
+        "eua",
+        "ia",
+        "elon",
+        "mark",
+        "sam",
+        "testify",
+        "congress",
+        "ai",
+        "safety",
+        "vao",
+        "depor",
+        "seguranca",
+        "outros",
+        "executivos",
+        "prestarao",
+        "depoimento"
+      ],
+      "entidades": [
+        "musk",
+        "mark",
+        "zuckerberg",
+        "sam",
+        "altman",
+        "congress",
+        "congresso",
+        "eua"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/29/zuckerberg-altman-musk-e-outros-executivos-da-ia-prestarao-depoimento-ao-congresso-dos-eua.ghtml",
+        "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety",
+        "https://olhardigital.com.br/2026/12/29/pro/musk-altman-e-zuckerberg-vao-depor-no-congresso-dos-eua-sobre-seguranca-da-ia"
+      ]
+    },
     {
       "slug": "google-confirma-invasao-e-furto-de-codigo-de-modelos-gemini-de-20261229",
       "titulo": "Google confirma invasão e furto de código de modelos Gemini de inteligência artificial",
