@@ -1,8 +1,63 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-28T21:13:43.229Z",
-  "proximaAtualizacao": "2026-12-29T01:05:00.000Z",
+  "atualizadoEm": "2026-12-29T01:13:47.564Z",
+  "proximaAtualizacao": "2026-12-29T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "microsoft-prepara-driver-nativo-para-acelerar-ssds-nvme-no-windows-11-20261228",
+      "titulo": "Microsoft prepara driver nativo para acelerar SSDs NVMe no Windows 11",
+      "subtitulo": "Nova tecnologia elimina herança da época dos HDs mecânicos, promete saltos de desempenho e reduz a carga de trabalho do processador.",
+      "resumo": "A Microsoft desenvolve um driver nativo para unidades de armazenamento SSD no Windows 11 que elimina etapas de tradução antigas, prometendo ganhos de velocidade de até 34 por cento e menor uso da CPU.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "windows",
+        "microsoft",
+        "ssd"
+      ],
+      "publicadoEm": "2026-12-29T01:13:47.564Z",
+      "tempoLeitura": 2,
+      "destaque": 9.68,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/03/ssd-m2-2280.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/hardware/microsoft-prepara-driver-nativo-para-deixar-ssds-ate-34-mais-rapidos-no-windows-11"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/microsoft-quer-deixar-seu-ssd-34-mais-rapido-no-windows"
+        }
+      ],
+      "chave": [
+        "microsoft",
+        "deixar",
+        "34",
+        "windows",
+        "quer",
+        "ssd",
+        "rapido",
+        "prepara",
+        "driver",
+        "nativo",
+        "ssds",
+        "rapidos",
+        "11"
+      ],
+      "entidades": [
+        "ssd",
+        "windows",
+        "ssds",
+        "nvme"
+      ],
+      "urls": [
+        "https://canaltech.com.br/hardware/microsoft-prepara-driver-nativo-para-deixar-ssds-ate-34-mais-rapidos-no-windows-11",
+        "https://tecnoblog.net/noticias/microsoft-quer-deixar-seu-ssd-34-mais-rapido-no-windows"
+      ]
+    },
     {
       "slug": "google-amplia-uso-de-inteligencia-artificial-nas-buscas-com-foco-em-20261228",
       "titulo": "Google amplia uso de inteligência artificial nas buscas com foco em planejamento pessoal e rotina",
