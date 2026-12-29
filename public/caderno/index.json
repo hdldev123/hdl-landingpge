@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-29T09:11:27.223Z",
-  "proximaAtualizacao": "2026-12-29T13:05:00.000Z",
+  "atualizadoEm": "2026-12-29T13:15:17.671Z",
+  "proximaAtualizacao": "2026-12-29T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "ataque-militar-a-cuba-impulsiona-onda-de-videos-gerados-por-20261229",
+      "titulo": "Ataque militar a Cuba impulsiona onda de vídeos gerados por inteligência artificial nas redes",
+      "subtitulo": "Após bombardeio norte-americano em Havana, materiais sintéticos e imagens descontextualizadas inundaram plataformas digitais para distorcer acontecimentos reais.",
+      "resumo": "Horas após a ação militar dos Estados Unidos contra instalações em Havana, redes sociais foram tomadas por vídeos gerados por inteligência artificial e gravações antigas fora de contexto, expondo a velocidade com que desinformação visual contamina o debate público em momentos de crise.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "desinformação",
+        "redes sociais",
+        "deepfake",
+        "grok"
+      ],
+      "publicadoEm": "2026-12-29T13:15:17.671Z",
+      "tempoLeitura": 3,
+      "destaque": 10.97,
+      "imagem": {
+        "url": "https://media.guim.co.uk/7ee09812e595f1ac5433d011bacb8ece6bd51b3f/171_0_2358_1887/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba"
+        }
+      ],
+      "chave": [
+        "us",
+        "attack",
+        "cuba",
+        "everything",
+        "know",
+        "misinformation",
+        "quickly",
+        "circulates",
+        "online",
+        "hours"
+      ],
+      "entidades": [
+        "know",
+        "attack",
+        "cuba"
+      ],
+      "urls": [
+        "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba",
+        "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba"
+      ]
+    },
     {
       "slug": "o-que-esperar-do-mercado-de-tecnologia-em-2027-com-novos-oculos-de-20261229",
       "titulo": "O que esperar do mercado de tecnologia em 2027 com novos óculos de realidade virtual e inteligência artificial",
