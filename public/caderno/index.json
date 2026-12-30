@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-30T19:17:29.345Z",
-  "proximaAtualizacao": "2026-12-30T23:05:00.000Z",
+  "atualizadoEm": "2026-12-30T22:10:55.138Z",
+  "proximaAtualizacao": "2026-12-31T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "estudantes-hackeiam-antena-da-starlink-e-faturam-alto-20261230",
+      "titulo": "Estudantes hackeiam antena da Starlink e faturam alto",
+      "subtitulo": "Pesquisadores da Áustria assumem controle remoto de terminal da SpaceX e recebem recompensa financeira",
+      "resumo": "Dois estudantes universitários da Áustria descobriram falhas de segurança em uma antena da Starlink e ganharam uma recompensa de cem mil dólares da SpaceX após demonstrarem invasão sem contato físico.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "starlink",
+        "spacex",
+        "vulnerabilidade",
+        "hacker"
+      ],
+      "publicadoEm": "2026-12-30T22:10:55.138Z",
+      "tempoLeitura": 3,
+      "destaque": 9.23,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2025/04/Capa-Starlink-Mini.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/estudantes-hackeiam-antena-da-starlink-e-ganham-r-568-mil"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/seguranca/tcc-de-milhoes-estudantes-hackeiam-antena-da-starlink-e-ganham-recompensa"
+        }
+      ],
+      "chave": [
+        "estudantes",
+        "hackeiam",
+        "antena",
+        "starlink",
+        "ganham",
+        "568",
+        "mil",
+        "tcc",
+        "milhoes",
+        "recompensa"
+      ],
+      "entidades": [
+        "starlink",
+        "r",
+        "tcc",
+        "estudantes"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/estudantes-hackeiam-antena-da-starlink-e-ganham-r-568-mil",
+        "https://canaltech.com.br/seguranca/tcc-de-milhoes-estudantes-hackeiam-antena-da-starlink-e-ganham-recompensa"
+      ]
+    },
     {
       "slug": "audio-vazado-expoe-falas-polemicas-do-chefe-de-ia-da-meta-sobre-o-20261230",
       "titulo": "Áudio vazado expõe falas polêmicas do chefe de IA da Meta sobre o futuro do trabalho",
