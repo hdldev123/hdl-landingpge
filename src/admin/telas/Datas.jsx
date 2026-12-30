@@ -326,6 +326,13 @@ function useImagemImportada() {
   };
 }
 
+/** Em janela baixa, o fim da prévia fixa fica atrás dos botões: quem chega pelo teclado precisa ver onde está. */
+function mostrarFocado({ target }) {
+  const janela = target.closest('dialog');
+  const botoes = janela.querySelector('.adm-modal-acoes');
+  if (target.matches(':focus-visible') && target.getBoundingClientRect().bottom > botoes.getBoundingClientRect().top) janela.scrollTop = janela.scrollHeight;
+}
+
 /** Prévia do story, com as duas saídas para quem não gostou: gerar de novo ou importar uma imagem. */
 function Previa({ form, mudar, imagem, gerador, erroImagem, travada }) {
   const {
@@ -338,7 +345,7 @@ function Previa({ form, mudar, imagem, gerador, erroImagem, travada }) {
   const temTexto = Boolean(nome.trim() && titulo.trim());
 
   return (
-    <div className="adm-data-previa" inert={travada ? '' : undefined}>
+    <div className="adm-data-previa" inert={travada ? '' : undefined} onFocus={mostrarFocado}>
       <p className="adm-rotulo">Prévia do story</p>
       {mostrar
         ? <img src={mostrar} width="1080" height="1920" alt={url ? `Imagem importada para o story de ${nome || 'uma nova data'}` : `Story de ${nome}: ${textoSimples(titulo)} ${textoSimples(texto)}`} />

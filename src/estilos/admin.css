@@ -1259,7 +1259,7 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
   background: var(--adm-cartao);
 }
 /* Quem navega pelo teclado não perde o campo atrás dos botões. */
-.adm-modal:has(.adm-data-editor) { scroll-padding-bottom: 84px; }
+.adm-data-colunas :is(input, select, button, [contenteditable]) { scroll-margin-bottom: 84px; }
 .adm-data-regra { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .adm-data-previa { display: grid; gap: 8px; justify-items: start; }
 .adm-data-previa img, .adm-data-previa-vazia { width: 100%; max-width: 270px; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--adm-borda); border-radius: 12px; }
