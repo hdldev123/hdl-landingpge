@@ -152,6 +152,9 @@ Datas comemorativas**, sem mexer em código.
 - **O que se define:** nome, quando acontece (todo ano no mesmo dia, em um dia da semana do mês, a
   partir da Páscoa ou uma vez só), horário, tema da arte, título e mensagem. A prévia mostra a arte
   que vai ao ar.
+- **Formatação do texto:** o título e a mensagem têm editor com botões. Também dá para digitar
+  `**negrito**` e `*cor de destaque*`, que viram formatação na hora. No título, que já é negrito, só há a
+  cor. Os sinais não contam no limite de caracteres (`src/cms/textoRico.js`).
 - **Não gostou da arte?** Há duas saídas, na própria prévia:
   - **Gerar novamente** sorteia outra versão (clima, logo, estilo do texto, estilo da imagem, símbolo
     e arrumação). Depois de duas gerações, o painel pergunta o que deve mudar, e o resto fica como

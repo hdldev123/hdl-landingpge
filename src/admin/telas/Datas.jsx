@@ -12,6 +12,8 @@ import { enviar, enviarArquivo, ler, mensagemDe } from '../api.js';
 import { useMensagens, useSessao } from '../Contexto.jsx';
 import { dataHoraBrasilia, horasDoDia, rotuloHora } from '../agendaLogica.js';
 import { ENQUADRAMENTOS, prepararImagemStory, problemaDoArquivo } from '../imagemStory.js';
+import { textoSimples } from '../../cms/textoRico.js';
+import { EditorRico } from '../EditorRico.jsx';
 import {
   Botao, Carregando, Mensagem, Modal, ModalConfirmar, Pagina, Selo,
 } from '../ui.jsx';
@@ -42,10 +44,11 @@ const agruparPorCampo = (erros) => {
   return m;
 };
 
-function Campo({ id, rotulo, ajuda, erros, children }) {
+function Campo({ id, rotulo, ajuda, erros, rico = false, children }) {
   return (
     <div className="adm-campo">
-      <label className="adm-rotulo" htmlFor={id}>{rotulo}</label>
+      {/* Rótulo não foca caixa de edição rica sozinho: ela não é um campo de formulário. */}
+      <label className="adm-rotulo" id={`${id}-rotulo`} htmlFor={id} onClick={rico ? () => document.getElementById(id)?.focus() : undefined}>{rotulo}</label>
       {children({
         id,
         className: 'adm-entrada',
@@ -324,7 +327,7 @@ function useImagemImportada() {
 }
 
 /** Prévia do story, com as duas saídas para quem não gostou: gerar de novo ou importar uma imagem. */
-function Previa({ form, mudar, imagem, gerador, erroImagem }) {
+function Previa({ form, mudar, imagem, gerador, erroImagem, travada }) {
   const {
     importada, preparando, erro, preparar, descartar,
   } = imagem;
@@ -335,10 +338,10 @@ function Previa({ form, mudar, imagem, gerador, erroImagem }) {
   const temTexto = Boolean(nome.trim() && titulo.trim());
 
   return (
-    <div className="adm-data-previa">
+    <div className="adm-data-previa" inert={travada ? '' : undefined}>
       <p className="adm-rotulo">Prévia do story</p>
       {mostrar
-        ? <img src={mostrar} width="1080" height="1920" alt={url ? `Imagem importada para o story de ${nome || 'uma nova data'}` : `Story de ${nome}: ${titulo.replace(/\*/g, '')} ${texto}`} />
+        ? <img src={mostrar} width="1080" height="1920" alt={url ? `Imagem importada para o story de ${nome || 'uma nova data'}` : `Story de ${nome}: ${textoSimples(titulo)} ${textoSimples(texto)}`} />
         : <div className="adm-data-previa-vazia">{gerada.carregando ? 'Gerando…' : 'Preencha o nome e o título para ver a arte.'}</div>}
       <div role="status">
         {!url && gerada.imagem && gerada.carregando && <p className="adm-ajuda">Atualizando…</p>}
@@ -356,7 +359,7 @@ function Previa({ form, mudar, imagem, gerador, erroImagem }) {
         </label>
       )}
       {!url && temTexto && <BotoesGerar form={form} gerador={gerador} carregando={gerada.carregando} />}
-      <BotaoImportar rotulo={url ? 'Trocar imagem' : 'Importar imagem'} ocupado={preparando} aoEscolher={(arquivo) => preparar(arquivo, importada?.modo || 'preencher')} />
+      <BotaoImportar rotulo={url ? 'Trocar imagem' : 'Importar imagem'} ocupado={preparando} aoEscolher={(arquivo) => { mudar('imagem')(form.imagem); preparar(arquivo, importada?.modo || 'preencher'); }} />
       {url && (
         <button type="button" className="adm-botao adm-botao--secundario" onClick={() => { descartar(); mudar('imagem')(''); }}>
           <Undo2 size={16} aria-hidden="true" /> Usar a arte gerada
@@ -366,11 +369,10 @@ function Previa({ form, mudar, imagem, gerador, erroImagem }) {
   );
 }
 
-function Editor({ inicial, aoSalvar, aoFechar }) {
+function Editor({ inicial, salvando, setSalvando, aoSalvar, aoFechar }) {
   const [form, setForm] = useState(inicial);
   const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
-  const [salvando, setSalvando] = useState(false);
   const imagem = useImagemImportada();
   const usaImagem = Boolean(imagem.importada || form.imagem);
   const enviada = useRef(null); // { arquivo, url }: se salvar falhar, não envia a mesma imagem de novo
@@ -424,7 +426,8 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
 
   return (
     <form className="adm-data-editor" onSubmit={submeter} noValidate>
-      <div className="adm-formulario">
+      {/* Durante o envio, o que mudasse aqui se perderia. */}
+      <div className="adm-formulario" inert={salvando ? '' : undefined}>
         {erroGeral && <Mensagem tipo="erro"><p>{erroGeral}</p></Mensagem>}
         <Campo id="adm-dt-nome" rotulo="Nome da data" ajuda="Aparece no selo, no alto da arte." erros={erros.nome}>{texto('nome')}</Campo>
         <CamposRegra regra={form.regra} onChange={mudar('regra')} erros={erros.regra} />
@@ -442,9 +445,11 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
             </select>
           )}
         </Campo>
-        <Campo id="adm-dt-titulo" rotulo="Título" ajuda={`Até ${LIMITES_DATAS.titulo} caracteres. O trecho entre *asteriscos* sai colorido.`} erros={erros.titulo}>{texto('titulo')}</Campo>
-        <Campo id="adm-dt-texto" rotulo="Mensagem" ajuda={`Até ${LIMITES_DATAS.texto} caracteres. Emojis não aparecem na arte.`} erros={erros.texto}>
-          {(props) => <textarea {...props} rows={3} maxLength={LIMITES_DATAS.texto} value={form.texto} onChange={(e) => mudar('texto')(e.target.value)} />}
+        <Campo id="adm-dt-titulo" rotulo="Título" rico ajuda="Editor com formatação: selecione um trecho e clique em Cor de destaque, ou digite *assim*. Sem cor marcada, a última palavra sai colorida." erros={erros.titulo}>
+          {(props) => <EditorRico {...props} valor={form.titulo} maximo={LIMITES_DATAS.titulo} onChange={mudar('titulo')} soCor />}
+        </Campo>
+        <Campo id="adm-dt-texto" rotulo="Mensagem" rico ajuda="Editor com formatação: selecione um trecho e use os botões, ou digite **negrito** e *cor de destaque*. Emojis não aparecem na arte." erros={erros.texto}>
+          {(props) => <EditorRico {...props} valor={form.texto} maximo={LIMITES_DATAS.texto} linhas={3} onChange={mudar('texto')} />}
         </Campo>
         <label className="adm-check" htmlFor="adm-dt-ativo">
           <input id="adm-dt-ativo" type="checkbox" checked={form.ativo} onChange={(e) => mudar('ativo')(e.target.checked)} />
@@ -453,9 +458,9 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
         </label>
         {gerador.escolhas && !usaImagem && <PerguntasArte tema={form.tema} escolhas={gerador.escolhas} erro={gerador.erro} onChange={gerador.escolher} />}
       </div>
-      <Previa form={form} mudar={mudar} imagem={imagem} gerador={gerador} erroImagem={[...(erros.imagem || []), ...(erros.arte || [])].join(' ')} />
+      <Previa form={form} mudar={mudar} imagem={imagem} gerador={gerador} travada={salvando} erroImagem={[...(erros.imagem || []), ...(erros.arte || [])].join(' ')} />
       <div className="adm-modal-acoes">
-        <button type="button" className="adm-botao adm-botao--secundario" onClick={aoFechar}>Cancelar</button>
+        <button type="button" className="adm-botao adm-botao--secundario" disabled={salvando} onClick={aoFechar}>Cancelar</button>
         <Botao type="submit" className="adm-botao adm-botao--primario" carregando={salvando} disabled={imagem.preparando}>Salvar data</Botao>
       </div>
     </form>
@@ -473,6 +478,7 @@ export default function Datas() {
   const podeEditar = pode('agenda.editar');
   const [estado, setEstado] = useState({ carregando: true, dados: null, erro: '' });
   const [editando, setEditando] = useState(null);
+  const [salvando, setSalvando] = useState(false);
   const [excluindo, setExcluindo] = useState(null);
   const [ocupado, setOcupado] = useState('');
 
@@ -577,10 +583,12 @@ export default function Datas() {
       )}
       {dados && !podeEditar && <p className="adm-ajuda">Só administradores e editores alteram as datas.</p>}
 
-      <Modal aberto={Boolean(editando)} onFechar={() => setEditando(null)} titulo={editando?.id ? `Editar ${editando.nome}` : 'Nova data comemorativa'} largo>
+      <Modal aberto={Boolean(editando)} onFechar={() => setEditando(null)} titulo={editando?.id ? `Editar ${editando.nome}` : 'Nova data comemorativa'} largo travado={salvando}>
         {editando && (
           <Editor
             inicial={editando}
+            salvando={salvando}
+            setSalvando={setSalvando}
             aoFechar={() => setEditando(null)}
             aoSalvar={(item) => { setEditando(null); relatarSalva(item); }}
           />

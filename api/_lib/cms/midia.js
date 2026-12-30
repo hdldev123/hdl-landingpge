@@ -157,6 +157,10 @@ export async function enviarMidia(redis, { req, quem, env, blob }, agora = Date.
   if (!TIPOS.has(tipo)) throw new ErroHttp(415, 'Tipo de imagem não permitido. Use PNG, JPEG, WebP, GIF ou AVIF.');
   const buf = await lerBinario(req);
   if (detectarTipo(buf) !== tipo) throw new ErroHttp(400, 'O conteúdo do arquivo não corresponde ao tipo informado.');
+  // Cheia, a lista descartaria a imagem mais antiga, que pode ser o story de uma data ou estar no site.
+  if (((await redis.lrange(CHAVE, 0, MAX_ITENS - 1)) || []).length >= MAX_ITENS) {
+    throw new ErroHttp(409, `A biblioteca de mídia está cheia (${MAX_ITENS} imagens). Remova as que não são mais usadas.`);
+  }
 
   const nome = higienizarNome(req.headers?.['x-nome-arquivo']);
   const { put } = await blob();

@@ -10,6 +10,7 @@ import {
 import { DESENHOS } from './instagram-simbolos.js';
 import { TEMAS } from '../../src/cms/datas.js';
 import { completarArte } from '../../src/cms/arteDatas.js';
+import { lerTexto, palavrasFormatadas, textoSimples } from '../../src/cms/textoRico.js';
 
 // O Instagram cobre o topo e o rodapé do story com a interface dele.
 const SEGURA_TOPO = 250;
@@ -103,12 +104,14 @@ export function contraste(a, b) {
 
 const CONTRASTE_DESENHO = 1.9;
 
-/** Cor do desenho que aparece no fundo: quase branco (ou quase preto) inverte; o resto escurece ou clareia. */
-function corVisivel(cor, fundo) {
+const AREIA = '#B0A48A';
+
+/** Cor do desenho que aparece no fundo: em fundo claro, o branco vira `neutra`; o resto escurece ou clareia. */
+function corVisivel(cor, fundo, neutra) {
   if (contraste(cor, fundo) >= CONTRASTE_DESENHO) return cor;
   const fundoClaro = luminancia(fundo) > 0.4;
   const rgb = canais(cor);
-  if (Math.max(...rgb) - Math.min(...rgb) < 60) return fundoClaro ? CORES.tinta : CORES.creme;
+  if (Math.max(...rgb) - Math.min(...rgb) < 60) return fundoClaro ? neutra : CORES.creme;
   const alvo = fundoClaro ? 0 : 255;
   for (let p = 0.1; p < 1; p += 0.1) {
     const nova = emHex(rgb.map((c) => c + (alvo - c) * p));
@@ -124,9 +127,11 @@ function ajustarCores({ cores, desenho }, fundo) {
   desenho.forEach((linha, l) => [...linha].forEach((letra, c) => {
     if (vazio(l - 1, c) || vazio(l + 1, c) || vazio(l, c - 1) || vazio(l, c + 1)) naBorda.add(letra);
   }));
+  // Silhueta de duas cores (a escadinha, o código) fica preta; nas outras, o preto apagaria os detalhes de dentro.
+  const neutra = Object.keys(cores).length > 2 ? AREIA : CORES.tinta;
   return {
     desenho,
-    cores: Object.fromEntries(Object.entries(cores).map(([k, cor]) => [k, naBorda.has(k) ? corVisivel(cor, fundo) : cor])),
+    cores: Object.fromEntries(Object.entries(cores).map(([k, cor]) => [k, naBorda.has(k) ? corVisivel(cor, fundo, neutra) : cor])),
   };
 }
 
@@ -148,7 +153,8 @@ function celulasDoDesenho({ desenho, cores }, caixa = AREA) {
 
 const PEQUENO = { largura: 190, altura: 190 };
 const ARRUMACOES = {
-  unico: ([principal]) => celulasDoDesenho(principal),
+  // Com o logo maior, o desenho desce um pouco para não encostar nele.
+  unico: ([principal], logoGrande) => celulasDoDesenho(principal, logoGrande ? { ...AREA, top: AREA.top + 30, altura: AREA.altura - 30 } : AREA),
   trio: ([principal, segundo]) => [
     ...celulasDoDesenho(principal, { left: 290, top: 470, largura: 500, altura: 540 }),
     ...celulasDoDesenho(segundo, { left: 80, top: 440, ...PEQUENO }),
@@ -285,7 +291,7 @@ export function medirTextos(titulo, texto, letra = 'impacto') {
   const l = LETRAS[letra];
   const semMarca = limpar(titulo).replace(/\*/g, '');
   const limpo = l.caixaAlta ? caixaAlta(semMarca) : semMarca;
-  const mensagem = limpar(texto);
+  const mensagem = textoSimples(limpar(texto));
   const tamanhoTexto = TAMANHOS_TEXTO.find((t) => contarLinhas(mensagem, t, 900) <= LINHAS_TEXTO) || TAMANHOS_TEXTO.at(-1);
   const linhasTexto = mensagem ? Math.min(LINHAS_TEXTO, contarLinhas(mensagem, tamanhoTexto, 900)) : 0;
   const livre = ALTURA_MENSAGEM - 28 - linhasTexto * tamanhoTexto * 1.34 - 80;
@@ -293,11 +299,31 @@ export function medirTextos(titulo, texto, letra = 'impacto') {
   return { titulo: tamanhoTitulo, texto: tamanhoTexto };
 }
 
+/** Mensagem na faixa. O satori não mistura estilos na mesma linha: com formatação, cada palavra é uma caixa. */
+function blocoMensagem(mensagem, tamanho, cores, centro) {
+  const estilo = {
+    fontFamily: 'Inter', fontWeight: 600, fontSize: tamanho, lineHeight: 1.34, color: cores.texto, marginTop: 28, maxWidth: 920,
+  };
+  const trechos = lerTexto(mensagem);
+  if (!trechos.some((t) => t.negrito || t.cor)) return div({ ...estilo, lineClamp: LINHAS_TEXTO, ...(centro ? { textAlign: 'center' } : {}) }, textoSimples(mensagem));
+  // O texto normal já é encorpado: fica mais leve para o negrito aparecer.
+  const peso = trechos.some((t) => t.negrito) ? 400 : 600;
+  return div(
+    {
+      ...estilo, flexWrap: 'wrap', columnGap: Math.round(tamanho * 0.26), maxHeight: Math.ceil(LINHAS_TEXTO * tamanho * 1.34), overflow: 'hidden', ...(centro ? { justifyContent: 'center' } : {}),
+    },
+    ...palavrasFormatadas(mensagem).map((palavra) => div({}, ...palavra.map((t) => div({
+      fontWeight: t.negrito ? 800 : peso, ...(t.cor ? { color: cores.destaque } : {}),
+    }, t.texto)))),
+  );
+}
+
 function mensagemDaFaixa(data, cores, arte) {
   const l = LETRAS[arte.letra];
   const mensagem = limpar(data.texto);
   const tamanhos = medirTextos(data.titulo, data.texto, arte.letra);
-  const partes = partesMarcadas(data.titulo).map((p) => (l.caixaAlta ? { ...p, texto: caixaAlta(p.texto) } : p));
+  // No título, **texto** vale como *texto*: ele já é negrito.
+  const partes = partesMarcadas(String(data.titulo).replace(/\*+/g, '*')).map((p) => (l.caixaAlta ? { ...p, texto: caixaAlta(p.texto) } : p));
   const alinhar = l.centro ? { alignItems: 'center' } : {};
   return div(
     {
@@ -316,9 +342,7 @@ function mensagemDaFaixa(data, cores, arte) {
         espacamento: `${l.espacamento}em`,
         centro: l.centro,
       }),
-      mensagem ? div({
-        fontFamily: 'Inter', fontWeight: 600, fontSize: tamanhos.texto, lineHeight: 1.34, color: cores.texto, marginTop: 28, maxWidth: 920, lineClamp: LINHAS_TEXTO, ...(l.centro ? { textAlign: 'center' } : {}),
-      }, mensagem) : null,
+      mensagem ? blocoMensagem(mensagem, tamanhos.texto, cores, l.centro) : null,
     ),
     div(
       { alignItems: 'center' },
@@ -366,7 +390,7 @@ export async function renderizarStoryData(data) {
   const tema = Object.hasOwn(TEMAS, String(data?.tema)) ? data.tema : 'hdl';
   const arte = completarArte(data?.arte, tema);
   const cores = coresDaArte(arte.clima, tema);
-  const celulas = ARRUMACOES[arte.arrumacao](desenhosDaArte(arte, tema, cores.fundo));
+  const celulas = ARRUMACOES[arte.arrumacao](desenhosDaArte(arte, tema, cores.fundo), arte.logo === 'grande');
   const { respingos, degraus } = cenario(arte.semente);
   // Respingo por cima do desenho, do selo ou do logo pareceria defeito: só entram os que não encostam neles.
   const ocupado = [...celulas.map((c) => [c.left, c.top, c.left + c.lado, c.top + c.lado]), ...(arte.semente ? [[0, SEGURA_TOPO, LARGURA, SEGURA_TOPO + 150]] : [])];

@@ -6,7 +6,8 @@ import { useDocumento, useMensagens } from './Contexto.jsx';
 
 /* ---------------- Modal (usa <dialog>: foco preso, Esc e ::backdrop nativos) ---------------- */
 
-export function Modal({ aberto, onFechar, titulo, children, largo = false }) {
+/** `travado` impede fechar enquanto algo está sendo salvo. */
+export function Modal({ aberto, onFechar, titulo, children, largo = false, travado = false }) {
   const ref = useRef(null);
   const cliqueNoFundo = useRef(false);
   const tituloId = useId();
@@ -23,16 +24,18 @@ export function Modal({ aberto, onFechar, titulo, children, largo = false }) {
       ref={ref}
       className={largo ? 'adm-modal adm-modal--largo' : 'adm-modal'}
       aria-labelledby={tituloId}
-      onClose={onFechar}
+      onCancel={(e) => { if (travado) e.preventDefault(); }}
+      // O Chrome fecha no segundo Esc mesmo com o cancelamento impedido: reabre.
+      onClose={() => { if (travado) ref.current.showModal(); else onFechar(); }}
       // Só fecha se o clique também começou no fundo: arrastar para selecionar texto pode terminar nele.
       onMouseDown={(e) => { cliqueNoFundo.current = e.target === ref.current; }}
-      onClick={(e) => { if (e.target === ref.current && cliqueNoFundo.current) onFechar(); }}
+      onClick={(e) => { if (e.target === ref.current && cliqueNoFundo.current && !travado) onFechar(); }}
     >
       {aberto && (
         <div className="adm-modal-conteudo">
           <header className="adm-modal-cabecalho">
             <h2 id={tituloId}>{titulo}</h2>
-            <button type="button" className="adm-icone-botao" onClick={onFechar} aria-label="Fechar">
+            <button type="button" className="adm-icone-botao" disabled={travado} onClick={onFechar} aria-label="Fechar">
               <X size={18} aria-hidden="true" />
             </button>
           </header>

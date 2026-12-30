@@ -9,6 +9,7 @@ import {
 import { CHAVE_DATAS, lerDatas } from '../_lib/caderno/datas.js';
 import { procDatasPost } from '../_lib/cms/datas.js';
 import { ROTAS } from '../_lib/cms/rotas.js';
+import { enviarMidia } from '../_lib/cms/midia.js';
 import { DESENHOS } from '../_lib/instagram-simbolos.js';
 import { contraste, coresDaArte, medirTextos, renderizarStoryData } from '../_lib/instagram-datas.js';
 import { processar } from '../caderno/ig/[arquivo].js';
@@ -175,4 +176,29 @@ test('mídia: imagem em uso por uma data não pode ser removida', async () => {
   });
   assert.equal(r.status, 409);
   assert.match(r.corpo.erro, /"Natal"/);
+});
+
+test('mídia: biblioteca cheia recusa o envio em vez de descartar a imagem de uma data', async () => {
+  const enviar = (midia) => enviarMidia(criarRedis({ midia }), {
+    req: { headers: { 'content-type': 'image/jpeg' }, body: BYTES }, quem: 'e@hdl.test', env: { BLOB_READ_WRITE_TOKEN: 't' }, blob: async () => ({ put: async (pathname) => ({ url: PUBLICA, pathname }) }),
+  });
+  await assert.rejects(enviar(Array(500).fill(publica)), (e) => e.status === 409 && /cheia/.test(e.message));
+  assert.equal((await enviar(Array(499).fill(publica))).url, PUBLICA);
+});
+
+/* ---------- Texto com formatação ---------- */
+
+test('mensagem com formatação: muda a arte, e os sinais não contam no limite', async () => {
+  const comTexto = (texto) => renderizarStoryData({ ...natal, texto });
+  const [lisa, negrito, cor, titulo] = await Promise.all([
+    comTexto('Um Natal de paz.'), comTexto('Um **Natal** de paz.'), comTexto('Um *Natal* de paz.'), renderizarStoryData({ ...natal, titulo: 'Feliz **Natal!**' }),
+  ]);
+  assert.equal(new Set([lisa, negrito, cor].map((a) => a.toString('base64'))).size, 3);
+  assert.ok(titulo.equals(await renderizarStoryData(natal))); // no título, ** vale como a cor
+  const erros = (extra) => validarData({ ...natal, ...extra }).erros.map((e) => e.campo);
+  const cheia = 'a'.repeat(LIMITES_DATAS.texto);
+  assert.deepEqual(erros({ texto: `**${cheia}**` }), []);
+  assert.deepEqual(erros({ texto: `**${cheia}b**` }), ['texto']);
+  assert.deepEqual(erros({ texto: '*'.repeat(2000) }), ['texto']);
+  assert.deepEqual(medirTextos(natal.titulo, 'Um **Natal** de paz.'), medirTextos(natal.titulo, 'Um Natal de paz.'));
 });

@@ -2,6 +2,7 @@
 // entre o painel (tela "Datas comemorativas") e a API. A gravação fica em api/_lib/caderno/datas.js e
 // as cores e os desenhos da arte, em api/_lib/instagram-datas.js.
 import { validarArte } from './arteDatas.js';
+import { textoSimples } from './textoRico.js';
 
 // deslocamento: 80 dias antes da Páscoa ainda caem no mesmo ano. hora: a última rodada do dia é a das
 // 23h, então 22h garante ao menos uma nova tentativa se o story falhar.
@@ -165,7 +166,8 @@ export function validarData(entrada) {
   const textoDe = (campo, rotulo, obrigatorio) => {
     const valor = typeof e[campo] === 'string' ? e[campo].replace(/\s+/g, ' ').trim() : '';
     if (obrigatorio && !TEM_LETRA.test(valor)) erros.push({ campo, mensagem: `Preencha ${rotulo}.` });
-    if (valor.length > LIMITES_DATAS[campo]) erros.push({ campo, mensagem: `Use até ${LIMITES_DATAS[campo]} caracteres.` });
+    // Os sinais de formatação não contam; o segundo limite só evita gravar um texto feito só deles.
+    if (textoSimples(valor).length > LIMITES_DATAS[campo] || valor.length > LIMITES_DATAS[campo] * 6) erros.push({ campo, mensagem: `Use até ${LIMITES_DATAS[campo]} caracteres.` });
     return valor;
   };
   if (typeof e.id !== 'string' || e.id.length > LIMITES_DATAS.id || !RE_ID.test(e.id)) erros.push({ campo: 'id', mensagem: 'Identificador inválido.' });

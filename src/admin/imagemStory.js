@@ -75,8 +75,8 @@ export async function prepararImagemStory(original, modo) {
     for (const qualidade of QUALIDADES) {
       const blob = await emJpeg(canvas, qualidade);
       if (blob && blob.size <= MAX_ENVIO) {
-        const nome = `story-${String(original.name || 'imagem').replace(/\.[^.]*$/, '')}.jpg`;
-        return { arquivo: new File([blob], nome, { type: 'image/jpeg' }), pequena: escala > 1.6 };
+        // Nome fixo: o original pode ter o nome de alguém e iria para o endereço público da imagem.
+        return { arquivo: new File([blob], 'story.jpg', { type: 'image/jpeg' }), pequena: escala > 1.6 };
       }
     }
     throw new Error('Não foi possível preparar esta imagem. Tente outro arquivo.');
