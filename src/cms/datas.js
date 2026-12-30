@@ -1,11 +1,13 @@
 // Datas comemorativas do Instagram: temas, sugestões, regras de calendário e validação. Compartilhado
 // entre o painel (tela "Datas comemorativas") e a API. A gravação fica em api/_lib/caderno/datas.js e
 // as cores e os desenhos da arte, em api/_lib/instagram-datas.js.
+import { validarArte } from './arteDatas.js';
+import { textoSimples } from './textoRico.js';
 
 // deslocamento: 80 dias antes da Páscoa ainda caem no mesmo ano. hora: a última rodada do dia é a das
 // 23h, então 22h garante ao menos uma nova tentativa se o story falhar.
 export const LIMITES_DATAS = Object.freeze({
-  itens: 60, id: 40, nome: 32, titulo: 36, texto: 140, deslocamento: 80, hora: 22,
+  itens: 60, id: 40, nome: 32, titulo: 36, texto: 140, deslocamento: 80, hora: 22, imagem: 500,
 });
 
 /** Temas da arte (as cores e os desenhos ficam em api/_lib/instagram-datas.js). */
@@ -117,6 +119,7 @@ export function proximaOcorrencia(regra, hoje) {
 /* ---------- Validação ---------- */
 
 const RE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const RE_IMAGEM = /^(?:https:\/\/|\/api\/cms\/midia-arquivo\?p=)[^\s"'<>]+$/;
 const TEM_LETRA = /[A-Za-z0-9À-ÖØ-öø-ÿ]/;
 const inteiro = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 
@@ -163,7 +166,8 @@ export function validarData(entrada) {
   const textoDe = (campo, rotulo, obrigatorio) => {
     const valor = typeof e[campo] === 'string' ? e[campo].replace(/\s+/g, ' ').trim() : '';
     if (obrigatorio && !TEM_LETRA.test(valor)) erros.push({ campo, mensagem: `Preencha ${rotulo}.` });
-    if (valor.length > LIMITES_DATAS[campo]) erros.push({ campo, mensagem: `Use até ${LIMITES_DATAS[campo]} caracteres.` });
+    // Os sinais de formatação não contam; o segundo limite só evita gravar um texto feito só deles.
+    if (textoSimples(valor).length > LIMITES_DATAS[campo] || valor.length > LIMITES_DATAS[campo] * 6) erros.push({ campo, mensagem: `Use até ${LIMITES_DATAS[campo]} caracteres.` });
     return valor;
   };
   if (typeof e.id !== 'string' || e.id.length > LIMITES_DATAS.id || !RE_ID.test(e.id)) erros.push({ campo: 'id', mensagem: 'Identificador inválido.' });
@@ -173,12 +177,17 @@ export function validarData(entrada) {
   const regra = validarRegra(e.regra, erros);
   if (typeof e.tema !== 'string' || !Object.hasOwn(TEMAS, e.tema)) erros.push({ campo: 'tema', mensagem: 'Escolha um tema.' });
   if (!inteiro(e.hora, 0, LIMITES_DATAS.hora)) erros.push({ campo: 'hora', mensagem: `Hora inválida (use de 0 a ${LIMITES_DATAS.hora}).` });
+  const arte = validarArte(e.arte, e.tema);
+  if (arte === null) erros.push({ campo: 'arte', mensagem: 'Versão da arte inválida. Gere a arte novamente.' });
+  // Imagem importada, no lugar da arte. Aqui só o formato; a API confere se ela está na biblioteca de mídia.
+  const imagem = e.imagem ?? '';
+  if (typeof imagem !== 'string' || imagem.length > LIMITES_DATAS.imagem || (imagem && !RE_IMAGEM.test(imagem))) erros.push({ campo: 'imagem', mensagem: 'Imagem inválida. Importe o arquivo de novo.' });
   if (typeof e.ativo !== 'boolean') erros.push({ campo: 'ativo', mensagem: 'Use verdadeiro ou falso.' });
   return {
     ok: erros.length === 0,
     erros,
     item: {
-      id: e.id, nome, regra, tema: e.tema, titulo, texto, hora: e.hora, ativo: e.ativo,
+      id: e.id, nome, regra, tema: e.tema, titulo, texto, hora: e.hora, ativo: e.ativo, ...(arte ? { arte } : {}), ...(imagem ? { imagem } : {}),
     },
   };
 }

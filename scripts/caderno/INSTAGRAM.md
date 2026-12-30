@@ -152,6 +152,18 @@ Datas comemorativas**, sem mexer em código.
 - **O que se define:** nome, quando acontece (todo ano no mesmo dia, em um dia da semana do mês, a
   partir da Páscoa ou uma vez só), horário, tema da arte, título e mensagem. A prévia mostra a arte
   que vai ao ar.
+- **Formatação do texto:** o título e a mensagem têm editor com botões. Também dá para digitar
+  `**negrito**` e `*cor de destaque*`, que viram formatação na hora. No título, que já é negrito, só há a
+  cor. Os sinais não contam no limite de caracteres (`src/cms/textoRico.js`).
+- **Não gostou da arte?** Há duas saídas, na própria prévia:
+  - **Gerar novamente** sorteia outra versão (clima, logo, estilo do texto, estilo da imagem, símbolo
+    e arrumação). Depois de duas gerações, o painel pergunta o que deve mudar, e o resto fica como
+    está. As versões saem do nosso gerador, sem IA e sem custo, e a escolhida é gravada com a data: o
+    story é idêntico à prévia.
+  - **Importar imagem** usa um arquivo no lugar da arte. O navegador o converte para JPEG de
+    1080 × 1920 (preenchendo a tela ou mostrando a imagem inteira) e só o envia ao salvar. Ele fica na
+    biblioteca de **Mídia** e não pode ser removido enquanto a data o usar. Se a imagem não responder no
+    dia, a rodada falha e tenta de novo na hora seguinte: a arte gerada nunca sai no lugar dela.
 - **Só sai o que está ligado.** A lista vem com sugestões prontas e, delas, só o Natal vem ligado:
   revise o texto e ligue as outras. Alterar exige a permissão de configurar os
   agendamentos do Caderno (administradores e editores); quem não a tem só vê a lista.
@@ -170,7 +182,10 @@ Datas comemorativas**, sem mexer em código.
   apague a trava.
 - **Testar sem publicar:** Actions > Run workflow com `formato=data` e `dry_run`. As artes das
   datas pendentes saem no artifact `instagram-preview`.
-- **Tema novo:** nome em `TEMAS` (`src/cms/datas.js`), cores e desenho em `api/_lib/instagram-datas.js`.
+- **Tema novo:** nome em `TEMAS` (`src/cms/datas.js`), símbolos em `SIMBOLOS` (`src/cms/arteDatas.js`), cores
+  em `api/_lib/instagram-datas.js` e desenhos em `api/_lib/instagram-simbolos.js`.
+- **Opção de arte já publicada não se apaga:** climas, estilos e símbolos ficam gravados nas datas. Sem a
+  opção, a data que a usa deixa de ser válida e o story não sai.
 
 ## Destaque Caderno HDL
 
