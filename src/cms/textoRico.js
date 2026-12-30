@@ -29,9 +29,39 @@ export function lerTexto(marcado) {
   })));
 }
 
+/**
+ * Formatos diferentes encostados ("**Boa***festa*") não teriam leitura única: a palavra inteira fica
+ * com o primeiro formato que aparece nela.
+ */
+function uniformizar(trechos) {
+  const letras = trechos.flatMap((t) => t.texto.split('').map((texto) => ({ ...t, texto })));
+  for (let i = 0; i < letras.length; i += 1) {
+    let fim = i;
+    while (fim < letras.length && !/\s/.test(letras[fim].texto)) fim += 1;
+    const formatadas = letras.slice(i, fim).filter((l) => l.negrito || l.cor);
+    if (formatadas.some((l) => !igual(l, formatadas[0]))) {
+      const { negrito, cor } = formatadas[0];
+      for (const l of letras.slice(i, fim)) Object.assign(l, { negrito, cor });
+    }
+    i = fim;
+  }
+  return letras;
+}
+
+/** Quantos sinais que viraram formatação há antes da posição, para o cursor do editor andar junto. */
+export function sinaisAntes(marcado, posicao) {
+  const dentro = (de, n) => Math.min(n, Math.max(0, posicao - de));
+  return [...marcado.matchAll(RE)].reduce((soma, m) => {
+    const miolo = m[1] ?? m[2] ?? m[3];
+    if (miolo === undefined) return soma;
+    const n = (m[0].length - miolo.length) / 2;
+    return soma + dentro(m.index, n) + dentro(m.index + n + miolo.length, n);
+  }, 0);
+}
+
 /** Contrário de lerTexto. Espaço na ponta de um trecho fica fora dos sinais. */
 export function escreverTexto(trechos) {
-  return juntar(trechos).map(({ texto, negrito, cor }) => {
+  return juntar(uniformizar(juntar(trechos))).map(({ texto, negrito, cor }) => {
     const sinal = '*'.repeat((negrito ? 2 : 0) + (cor ? 1 : 0));
     const [, antes, miolo, depois] = /^(\s*)([\s\S]*?)(\s*)$/.exec(texto);
     return miolo && sinal ? `${antes}${sinal}${miolo}${sinal}${depois}` : texto;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Baseline, Bold, RemoveFormatting } from 'lucide-react';
 import {
-  escreverTexto, formatar, lerTexto, textoSimples,
+  escreverTexto, formatar, lerTexto, sinaisAntes, textoSimples,
 } from '../cms/textoRico.js';
 
 const BOTOES = {
@@ -9,6 +9,8 @@ const BOTOES = {
   cor: { rotulo: 'Cor de destaque', Icone: Baseline, atalho: '' },
 };
 const MAX_HISTORICO = 100;
+/** Digitação seguida, sem pausa maior que esta, é desfeita de uma vez. */
+const PAUSA_MS = 800;
 
 /** Trechos com a formatação lida da caixa. */
 function lerCaixa(caixa) {
@@ -34,6 +36,24 @@ function desenhar(caixa, marcado) {
   }));
 }
 
+/** Junta vizinhos sem formatação: o navegador divide o texto em vários nós, e um par de sinais pode ficar entre eles. */
+function juntarSimples(trechos) {
+  const saida = [];
+  for (const trecho of trechos) {
+    const ultimo = saida.at(-1);
+    if (ultimo && !(ultimo.negrito || ultimo.cor || trecho.negrito || trecho.cor)) ultimo.texto += trecho.texto;
+    else saida.push({ ...trecho });
+  }
+  return saida;
+}
+
+/** A caixa mostra exatamente este texto? O navegador às vezes põe marcação própria nela. */
+function confere(caixa, marcado) {
+  const certa = document.createElement('div');
+  desenhar(certa, marcado);
+  return certa.innerHTML === caixa.innerHTML;
+}
+
 /** Seleção dentro da caixa, em posições do texto lido, ou null. */
 function lerSelecao(caixa) {
   const s = window.getSelection();
@@ -49,7 +69,7 @@ function lerSelecao(caixa) {
 function selecionar(caixa, inicio, fim = inicio) {
   const ponto = (posicao) => {
     const nos = document.createTreeWalker(caixa, NodeFilter.SHOW_TEXT);
-    let resto = posicao;
+    let resto = Math.max(0, posicao);
     let ultimo = null;
     while (nos.nextNode()) {
       ultimo = nos.currentNode;
@@ -71,8 +91,9 @@ export function EditorRico({
 }) {
   const caixa = useRef(null);
   const atual = useRef(null); // o que a caixa mostra
-  const selecao = useRef([0, 0]);
+  const selecao = useRef(null); // null: a pessoa ainda não tocou na caixa
   const historico = useRef({ antes: [], depois: [] });
+  const ultima = useRef({ tipo: '', quando: 0 });
   const [ativos, setAtivos] = useState({});
   const [aviso, setAviso] = useState('');
   const tamanho = textoSimples(valor).length;
@@ -88,6 +109,7 @@ export function EditorRico({
   }, [valor]);
 
   const mostrarAtivos = () => {
+    if (!selecao.current) return;
     const [a, b] = selecao.current;
     let posicao = 0;
     const tocados = lerTexto(atual.current).filter((t) => {
@@ -98,20 +120,21 @@ export function EditorRico({
     setAtivos(Object.fromEntries(campos.map((c) => [c, tocados.length > 0 && tocados.every((t) => t[c])])));
   };
 
-  /** Troca o conteúdo e a posição do cursor, guardando o anterior para o Ctrl+Z. */
-  const aplicar = (marcado, inicio, fim, { guardar = true, redesenhar = true } = {}) => {
-    if (guardar && marcado !== atual.current) {
+  /** Troca o conteúdo e a posição do cursor. `tipo` junta a digitação seguida em um passo só do Ctrl+Z. */
+  const aplicar = (marcado, inicio, fim = inicio, { guardar = true, tipo = '' } = {}) => {
+    const agora = Date.now();
+    const seguida = tipo && tipo === ultima.current.tipo && agora - ultima.current.quando < PAUSA_MS;
+    if (guardar && marcado !== atual.current && !seguida) {
       const h = historico.current;
-      h.antes = [...h.antes, atual.current].slice(-MAX_HISTORICO);
+      h.antes = [...h.antes, { marcado: atual.current, onde: selecao.current }].slice(-MAX_HISTORICO);
       h.depois = [];
     }
+    ultima.current = { tipo, quando: agora };
     atual.current = marcado;
-    if (redesenhar) {
-      desenhar(caixa.current, marcado);
-      caixa.current.focus();
-      selecionar(caixa.current, inicio, fim);
-    }
-    selecao.current = [inicio, fim ?? inicio];
+    if (!confere(caixa.current, marcado)) desenhar(caixa.current, marcado);
+    caixa.current.focus();
+    selecionar(caixa.current, inicio, fim);
+    selecao.current = [inicio, fim];
     setAviso('');
     mostrarAtivos();
     onChange(marcado);
@@ -121,44 +144,49 @@ export function EditorRico({
     // Acento em composição (´ + a): mexer na caixa agora perderia a letra.
     if (e.nativeEvent.isComposing) return;
     const lido = lerCaixa(caixa.current);
-    const [, cursor] = lerSelecao(caixa.current) || [0, lido.reduce((n, t) => n + t.texto.length, 0)];
-    // Espaço no fim de um trecho formatado encerra a formatação, em vez de levá-la para a palavra seguinte.
-    const letras = lido.flatMap((t) => t.texto.split('').map((texto) => ({ ...t, texto })));
-    const digitada = letras[cursor - 1];
-    const seguinte = letras[cursor];
+    const visivel = lido.map((x) => x.texto).join('');
+    const [, cursor] = lerSelecao(caixa.current) || [0, visivel.length];
     const recusar = (motivo) => {
-      const volta = Math.max(0, cursor - (letras.length - textoSimples(atual.current).length));
+      const volta = cursor - (visivel.length - textoSimples(atual.current).length);
       desenhar(caixa.current, atual.current);
       selecionar(caixa.current, volta);
       setAviso(motivo);
     };
-    if (letras.some((l) => l.texto === '*' && (l.negrito || l.cor))) {
+    // Sinal dentro ou encostado em trecho formatado não teria leitura única.
+    const formatado = (x) => Boolean(x && (x.negrito || x.cor));
+    const letras = lido.flatMap((x) => x.texto.split('').map((texto) => ({ ...x, texto })));
+    if (letras.some((l, i) => l.texto === '*' && [letras[i - 1], l, letras[i + 1]].some(formatado))) {
       recusar('Este trecho já tem formatação. Para mudar, selecione e use os botões.');
       return;
     }
-    const encerra = digitada?.texto === ' ' && (digitada.negrito || digitada.cor) && !(seguinte?.negrito === digitada.negrito && seguinte?.cor === digitada.cor);
-    if (encerra) Object.assign(digitada, { negrito: false, cor: false });
-    const visivel = letras.map((l) => l.texto).join('');
-    const marcado = normalizar(escreverTexto(letras));
-    const novo = textoSimples(marcado);
-    if (novo.length > maximo && novo.length > textoSimples(atual.current).length) {
+    // Só o texto sem formatação pode ter sinais: eles saem da caixa, e o cursor anda junto.
+    let inicio = 0;
+    let retirados = 0;
+    const trechos = juntarSimples(lido).flatMap((x) => {
+      const de = inicio;
+      inicio += x.texto.length;
+      if (formatado(x)) return [x];
+      retirados += sinaisAntes(x.texto, cursor - de);
+      return lerTexto(x.texto);
+    });
+    const marcado = normalizar(escreverTexto(trechos));
+    const novo = textoSimples(marcado).length;
+    if (novo > maximo && novo > textoSimples(atual.current).length) {
       recusar(`Limite de ${maximo} caracteres atingido.`);
       return;
     }
-    // Os sinais digitados viraram formatação: saem da caixa, e o cursor anda junto.
-    const formatou = novo !== visivel;
-    aplicar(marcado, formatou ? novo.length - (visivel.length - cursor) : cursor, undefined, { redesenhar: formatou || encerra });
+    aplicar(marcado, cursor - retirados, undefined, { tipo: retirados ? '' : e.nativeEvent.inputType });
   };
 
   const alternar = (campo) => {
-    const [a, b] = selecao.current;
-    const marcado = formatar(atual.current, a, b, campo);
+    const [a, b] = selecao.current || [];
+    const marcado = selecao.current ? formatar(atual.current, a, b, campo) : null;
     if (marcado === null) setAviso('Selecione na caixa o trecho que deve mudar.');
     else aplicar(marcado, a, b);
   };
 
   const inserir = (texto) => {
-    const [a, b] = lerSelecao(caixa.current) || selecao.current;
+    const [a, b] = lerSelecao(caixa.current) || selecao.current || [0, 0];
     const letras = lerTexto(atual.current).flatMap((t) => t.texto.split('').map((l) => ({ ...t, texto: l })));
     const cabe = maximo - (letras.length - (b - a));
     const limpo = textoSimples(texto).replace(/\s+/g, ' ').slice(0, Math.max(0, cabe));
@@ -170,9 +198,10 @@ export function EditorRico({
   const desfazer = (de, para) => {
     const h = historico.current;
     if (!h[de].length) return;
-    h[para].push(atual.current);
-    const marcado = h[de].pop();
-    aplicar(marcado, textoSimples(marcado).length, undefined, { guardar: false });
+    h[para].push({ marcado: atual.current, onde: selecao.current });
+    const { marcado, onde } = h[de].pop();
+    const fim = textoSimples(marcado).length;
+    aplicar(marcado, ...(onde || [fim, fim]), { guardar: false });
   };
 
   // O navegador tem formatação e desfazer próprios, que não conhecem os sinais. React não expõe o

@@ -10,7 +10,9 @@ import {
 import { DESENHOS } from './instagram-simbolos.js';
 import { TEMAS } from '../../src/cms/datas.js';
 import { completarArte } from '../../src/cms/arteDatas.js';
-import { lerTexto, palavrasFormatadas, textoSimples } from '../../src/cms/textoRico.js';
+import {
+  escreverTexto, lerTexto, palavrasFormatadas, textoSimples,
+} from '../../src/cms/textoRico.js';
 
 // O Instagram cobre o topo e o rodapé do story com a interface dele.
 const SEGURA_TOPO = 250;
@@ -245,6 +247,32 @@ function faixa(cor, degraus) {
 
 /* ---------- Texto ---------- */
 
+/** `limpar` por trecho: um emoji retirado de dentro dos sinais deixaria um espaço, e eles perderiam o efeito. */
+function limparMarcado(marcado) {
+  const trechos = lerTexto(marcado).map((t) => ({
+    ...t, texto: `${/^\s/.test(t.texto) ? ' ' : ''}${limpar(t.texto)}${/\s$/.test(t.texto) ? ' ' : ''}`,
+  }));
+  return escreverTexto(trechos).replace(/\s+/g, ' ').trim();
+}
+
+/** Título em palavras para a manchete. Cor em parte da palavra não abre espaço nela. */
+function partesDoTitulo(titulo) {
+  if (!titulo.includes('*')) return partesMarcadas(titulo);
+  const palavras = [];
+  let colar = false;
+  titulo.split('*').forEach((trecho, i) => trecho.split(/(\s+)/).filter(Boolean).forEach((texto) => {
+    if (!texto.trim()) {
+      colar = false;
+      return;
+    }
+    const parte = { texto, destaque: i % 2 === 1 };
+    if (colar) palavras.at(-1).push(parte);
+    else palavras.push([parte]);
+    colar = true;
+  }));
+  return palavras.map((p) => (p.length > 1 ? { trechos: p } : p[0]));
+}
+
 /** Estilos do título e da mensagem. `folga`: largura extra de cada palavra, em frações do tamanho. */
 const LETRAS = {
   impacto: { peso: 800, espacamento: -0.03, altura: 1.04 },
@@ -289,9 +317,9 @@ const ALTURA_MENSAGEM = FIM_TEXTO - TOPO_FAIXA - 50;
 /** Maiores tamanhos de título e mensagem que cabem na faixa, com a assinatura e sem cortar palavra. */
 export function medirTextos(titulo, texto, letra = 'impacto') {
   const l = LETRAS[letra];
-  const semMarca = limpar(titulo).replace(/\*/g, '');
+  const semMarca = limparMarcado(titulo).replace(/\*/g, '');
   const limpo = l.caixaAlta ? caixaAlta(semMarca) : semMarca;
-  const mensagem = textoSimples(limpar(texto));
+  const mensagem = textoSimples(limparMarcado(texto));
   const tamanhoTexto = TAMANHOS_TEXTO.find((t) => contarLinhas(mensagem, t, 900) <= LINHAS_TEXTO) || TAMANHOS_TEXTO.at(-1);
   const linhasTexto = mensagem ? Math.min(LINHAS_TEXTO, contarLinhas(mensagem, tamanhoTexto, 900)) : 0;
   const livre = ALTURA_MENSAGEM - 28 - linhasTexto * tamanhoTexto * 1.34 - 80;
@@ -320,10 +348,11 @@ function blocoMensagem(mensagem, tamanho, cores, centro) {
 
 function mensagemDaFaixa(data, cores, arte) {
   const l = LETRAS[arte.letra];
-  const mensagem = limpar(data.texto);
+  const mensagem = limparMarcado(data.texto);
   const tamanhos = medirTextos(data.titulo, data.texto, arte.letra);
   // No título, **texto** vale como *texto*: ele já é negrito.
-  const partes = partesMarcadas(String(data.titulo).replace(/\*+/g, '*')).map((p) => (l.caixaAlta ? { ...p, texto: caixaAlta(p.texto) } : p));
+  const titulo = limparMarcado(data.titulo).replace(/\*+/g, '*');
+  const partes = partesDoTitulo(l.caixaAlta ? caixaAlta(titulo) : titulo);
   const alinhar = l.centro ? { alignItems: 'center' } : {};
   return div(
     {

@@ -195,6 +195,10 @@ test('mensagem com formatação: muda a arte, e os sinais não contam no limite'
   ]);
   assert.equal(new Set([lisa, negrito, cor].map((a) => a.toString('base64'))).size, 3);
   assert.ok(titulo.equals(await renderizarStoryData(natal))); // no título, ** vale como a cor
+  // Emoji sai da arte sem levar junto a formatação; cor em parte da palavra não a separa.
+  assert.ok((await comTexto('Um **Natal 🎄** de paz.')).equals(negrito));
+  const [junto, separado] = await Promise.all(['Feliz *Natal*!', 'Feliz *Natal* !'].map((x) => renderizarStoryData({ ...natal, titulo: x })));
+  assert.ok(!junto.equals(separado));
   const erros = (extra) => validarData({ ...natal, ...extra }).erros.map((e) => e.campo);
   const cheia = 'a'.repeat(LIMITES_DATAS.texto);
   assert.deepEqual(erros({ texto: `**${cheia}**` }), []);

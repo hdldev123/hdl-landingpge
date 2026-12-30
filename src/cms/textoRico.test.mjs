@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  escreverTexto, formatar, lerTexto, palavrasFormatadas, textoSimples,
+  escreverTexto, formatar, lerTexto, palavrasFormatadas, sinaisAntes, textoSimples,
 } from './textoRico.js';
 
 const t = (texto, negrito = false, cor = false) => ({ texto, negrito, cor });
@@ -33,4 +33,25 @@ test('formatar: palavras inteiras, liga, soma, desliga e limpa', () => {
 
 test('palavrasFormatadas: uma palavra pode ter trechos diferentes', () => {
   assert.deepEqual(palavrasFormatadas('Boa **fes**ta *a todos*'), [[t('Boa')], [t('fes', true), t('ta')], [t('a', false, true)], [t('todos', false, true)]]);
+});
+
+test('gravar e reler: trechos vizinhos sem espaço nunca viram asteriscos no texto', () => {
+  assert.equal(escreverTexto([t('Boa', true), t('festa', false, true), t(' junina', false, true)]), '**Boafesta** *junina*');
+  assert.equal(formatar('**fes**ta', 0, 5, 'cor'), '***festa***');
+  let n = 5;
+  const sorteio = (max) => { n = (n * 16807) % 2147483647; return n % max; };
+  for (let i = 0; i < 3000; i += 1) {
+    const trechos = Array.from({ length: 1 + sorteio(5) }, () => t(['a', 'bc', ' ', 'd e', ' f', 'g '][sorteio(6)], !sorteio(2), !sorteio(2)));
+    const marcado = escreverTexto(trechos);
+    assert.equal(textoSimples(marcado), trechos.map((x) => x.texto).join(''));
+    assert.equal(escreverTexto(lerTexto(marcado)), marcado);
+  }
+});
+
+test('sinaisAntes: o cursor desconta só os sinais que ficaram para trás', () => {
+  assert.equal(sinaisAntes('*Natal*', 1), 1); // o * da frente foi digitado por último
+  assert.equal(sinaisAntes('*Natal*', 7), 2);
+  assert.equal(sinaisAntes('Um **Natal** de', 5), 2);
+  assert.equal(sinaisAntes('Um **Natal** de', 2), 0);
+  assert.equal(sinaisAntes('**aberto', 4), 0);
 });
