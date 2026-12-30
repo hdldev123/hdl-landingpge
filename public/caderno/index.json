@@ -1,8 +1,61 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-30T01:04:59.768Z",
-  "proximaAtualizacao": "2026-12-30T09:05:00.000Z",
+  "atualizadoEm": "2026-12-30T09:09:27.647Z",
+  "proximaAtualizacao": "2026-12-30T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "audio-vazado-expoe-falas-polemicas-do-chefe-de-ia-da-meta-sobre-o-20261230",
+      "titulo": "Áudio vazado expõe falas polêmicas do chefe de IA da Meta sobre o futuro do trabalho",
+      "subtitulo": "Em evento privado, Alexandr Wang chamou a humanidade de estúpida, criticou modelos anteriores da big tech e previu substituição de trabalhadores.",
+      "resumo": "Gravações obtidas pelo The New York Times revelam declarações contundentes de Alexandr Wang, chefe de IA da Meta, afirmando que a inteligência artificial superará humanos nos negócios e prevendo profundas rupturas no mercado de trabalho.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "meta",
+        "alexandr wang",
+        "mercado de tecnologia",
+        "llama"
+      ],
+      "publicadoEm": "2026-12-30T09:09:27.647Z",
+      "tempoLeitura": 3,
+      "destaque": 7.45,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments"
+        }
+      ],
+      "chave": [
+        "meta",
+        "ai",
+        "chief",
+        "humans",
+        "stupid",
+        "called",
+        "predicted",
+        "post-ai",
+        "society",
+        "don",
+        "work",
+        "leaked",
+        "comments"
+      ],
+      "entidades": [
+        "meta"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments"
+      ]
+    },
     {
       "slug": "tcl-apresenta-televisor-de-115-polegadas-com-brilho-de-10-mil-nits-e-20261229",
       "titulo": "TCL apresenta televisor de 115 polegadas com brilho de 10 mil nits e tela SQD-Mini LED",
