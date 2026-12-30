@@ -1,13 +1,14 @@
 // Slides JPEG do carrossel do Instagram, servidos por URL pública:
 //   /api/caderno/ig/{slug}.{n}.jpg      (n = 1..9, 1-based: slides do carrossel, 1080x1350)
 //   /api/caderno/ig/{slug}.story.jpg    (arte vertical do story, 1080x1920)
-//   /api/caderno/ig/{id}.data.jpg       (story da data comemorativa de hoje, 1080x1920)
+//   /api/caderno/ig/{id}.data.jpg       (story da data comemorativa de hoje, 1080x1920: arte ou imagem importada)
 // O JPEG é gerado sob demanda a partir de public/caderno/posts/{slug}.json; o CDN guarda por 1 ano.
 import {
   renderizarSlide, renderizarStory, contarSlides, carregarFotoPost,
 } from '../../_lib/instagram-slides.js';
 import { renderizarStoryData } from '../../_lib/instagram-datas.js';
 import { datasDoMomento, lerDatas } from '../../_lib/caderno/datas.js';
+import { baixarMidia } from '../../_lib/cms/midia.js';
 import { obterRedis } from '../../_lib/redis.js';
 import { reportarErro } from '../../_lib/monitoramento.js';
 
@@ -34,15 +35,17 @@ const texto = (status, mensagem) => ({
 /**
  * Arte de uma data comemorativa. Só é pública no dia, a partir do horário e com a data ligada: antes
  * disso, a mensagem ainda é rascunho da equipe. O texto muda no CMS, então o cache é curto.
+ * Com imagem importada, sai a imagem; se ela falhar, dá erro (e a próxima hora tenta de novo) em vez
+ * de publicar a arte que a equipe trocou.
  */
-async function processarData(id, redis, agora) {
+async function processarData(id, { redis, agora, env, blob, fetchFn }) {
   try {
     const item = redis ? datasDoMomento(await lerDatas(redis), agora).find((d) => d.id === id) : null;
     if (!item) return texto(404, 'Data não encontrada.');
     return {
       status: 200,
       headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': CACHE_CURTO },
-      corpo: await renderizarStoryData(item),
+      corpo: item.imagem ? await baixarMidia(redis, item.imagem, { env, blob, fetchFn }) : await renderizarStoryData(item),
     };
   } catch (erro) {
     console.error('[caderno/ig] erro ao gerar a arte da data:', erro);
@@ -54,9 +57,14 @@ async function processarData(id, redis, agora) {
 /** Lógica pura (testável): resolve o nome do arquivo em { status, headers, corpo }. */
 export async function processar({
   arquivo, fetchFn = fetch, fetchFoto = fetch, env = process.env, redis, agora = new Date(),
+  blob = () => import('@vercel/blob'),
 }) {
   const data = PADRAO_DATA.exec(String(arquivo ?? ''));
-  if (data) return processarData(data[1], redis === undefined ? obterRedis(env) : redis, agora);
+  if (data) {
+    return processarData(data[1], {
+      redis: redis === undefined ? obterRedis(env) : redis, agora, env, blob, fetchFn,
+    });
+  }
   const m = PADRAO_ARQUIVO.exec(String(arquivo ?? ''));
   if (!m) return texto(400, 'Nome de arquivo inválido.');
   const [, slug, nTexto] = m;

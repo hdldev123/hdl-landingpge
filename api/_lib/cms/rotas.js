@@ -25,6 +25,7 @@ import { lerJson } from './registro.js';
 import { salvarConfig } from '../caderno/agenda.js';
 import { montarPainelAgenda } from './agendamentos.js';
 import { procDatasGet, procDatasPost, procDatasPrevia } from './datas.js';
+import { lerDatas } from '../caderno/datas.js';
 import { procRadarGet, procRadarKit, procRadarKitGet } from './radar.js';
 import { reportarErro } from '../monitoramento.js';
 
@@ -281,6 +282,9 @@ async function procMidiaArquivo({ redis, env, blob, query }) {
 }
 
 async function procMidiaRemover({ redis, corpo, usuario, ipHash, agora, env, blob }) {
+  // Sem a imagem, o story da data não sairia no dia.
+  const emUso = corpo.url && (await lerDatas(redis)).find((d) => d.imagem === corpo.url);
+  if (emUso) return { status: 409, corpo: { erro: `Esta imagem é o story da data "${emUso.nome}". Troque a imagem em Datas comemorativas antes de remover.` } };
   const item = await removerMidia(redis, { url: corpo.url, env, blob });
   if (!item) return { status: 404, corpo: { erro: 'Imagem não encontrada na biblioteca.' } };
   await registrar(redis, { quem: usuario.email, acao: 'midia-remover', detalhe: item.pathname, ipHash }, agora);

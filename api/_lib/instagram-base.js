@@ -280,20 +280,21 @@ export function rodape({
 
 /**
  * Manchete com palavras de destaque. `partes` = [{ texto, destaque }]; cada palavra vira uma div
- * (flex-wrap) para colorir só os trechos marcados.
+ * (flex-wrap) para colorir só os trechos marcados. `fundoDestaque` pinta um fundo atrás deles.
  */
 export function manchete(partes, {
-  tamanho, cor, corDestaque, peso = 800, altura = 1.06, espacamento = '-0.02em',
+  tamanho, cor, corDestaque, peso = 800, pesoDestaque = peso, fundoDestaque, centro = false, altura = 1.06, espacamento = '-0.02em',
 }) {
   return div(
-    { flexWrap: 'wrap', columnGap: Math.round(tamanho * 0.26) },
+    { flexWrap: 'wrap', columnGap: Math.round(tamanho * 0.26), ...(centro ? { justifyContent: 'center' } : {}) },
     ...partes.map((p) => div({
       fontFamily: 'Inter',
-      fontWeight: peso,
+      fontWeight: p.destaque ? pesoDestaque : peso,
       fontSize: tamanho,
       lineHeight: altura,
       letterSpacing: espacamento,
       color: p.destaque ? corDestaque : cor,
+      ...(p.destaque && fundoDestaque ? { backgroundColor: fundoDestaque, paddingLeft: tamanho * 0.12, paddingRight: tamanho * 0.12 } : {}),
     }, p.texto)),
   );
 }

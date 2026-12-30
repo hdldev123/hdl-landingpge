@@ -119,6 +119,29 @@ export async function lerArquivoMidia(redis, { pathname, env, blob }) {
   return { bytes, tipo: TIPOS.has(item.tipo) ? item.tipo : 'application/octet-stream' };
 }
 
+/** Item da biblioteca com esta URL, ou null. */
+export async function acharMidia(redis, url) {
+  const itens = (await redis.lrange(CHAVE, 0, MAX_ITENS - 1)) || [];
+  return itens.map(lerJson).find((i) => i && i.url === url) || null;
+}
+
+/**
+ * Bytes de uma imagem da biblioteca, pela URL gravada no conteúdo. Só lê o que está na biblioteca:
+ * nenhum outro endereço é buscado. Lança Error se a imagem não existe mais ou não respondeu.
+ */
+export async function baixarMidia(redis, url, { env, blob, fetchFn = fetch }) {
+  const item = await acharMidia(redis, url);
+  if (!item) throw new Error('A imagem não está mais na biblioteca de mídia.');
+  if (item.acesso === 'privado') {
+    const arquivo = await lerArquivoMidia(redis, { pathname: item.pathname, env, blob });
+    if (!arquivo) throw new Error('A imagem da biblioteca de mídia não respondeu.');
+    return arquivo.bytes;
+  }
+  const r = await fetchFn(item.url, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`A imagem da biblioteca de mídia não respondeu (${r.status}).`);
+  return Buffer.from(await r.arrayBuffer());
+}
+
 export async function listarMidia(redis, env) {
   const itens = ((await redis.lrange(CHAVE, 0, MAX_ITENS - 1)) || []).map(lerJson).filter(Boolean);
   return { disponivel: midiaDisponivel(env), itens };

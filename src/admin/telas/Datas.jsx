@@ -1,18 +1,24 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  CalendarPlus, Pencil, Power, Trash2,
+  CalendarPlus, ImageUp, Pencil, Power, RefreshCw, Trash2, Undo2,
 } from 'lucide-react';
 import {
   DIAS_SEMANA, LIMITES_DATAS, MESES, SEMANAS, TEMAS, descreverRegra, validarData,
 } from '../../cms/datas.js';
-import { enviar, ler, mensagemDe } from '../api.js';
+import {
+  ASPECTOS, chaveArte, completarArte, descreverArte, gerarArte, opcoesDe,
+} from '../../cms/arteDatas.js';
+import { enviar, enviarArquivo, ler, mensagemDe } from '../api.js';
 import { useMensagens, useSessao } from '../Contexto.jsx';
 import { dataHoraBrasilia, horasDoDia, rotuloHora } from '../agendaLogica.js';
+import { ENQUADRAMENTOS, prepararImagemStory, problemaDoArquivo } from '../imagemStory.js';
 import {
   Botao, Carregando, Mensagem, Modal, ModalConfirmar, Pagina, Selo,
 } from '../ui.jsx';
 
 const ESPERA_PREVIA_MS = 700;
+/** Depois de tantas gerações livres, o painel pergunta o que deve mudar. */
+const GERACOES_LIVRES = 2;
 
 const REGRAS = {
   fixa: { rotulo: 'Todo ano, no mesmo dia', inicial: { tipo: 'fixa', dia: 1, mes: 1 } },
@@ -110,38 +116,252 @@ function CamposRegra({ regra, onChange, erros }) {
   );
 }
 
-/** Prévia da arte, atualizada sozinha pouco depois da última mudança. */
-function Previa({ form }) {
+/** Arte gerada pelo servidor, atualizada sozinha pouco depois da última mudança. */
+function useArteGerada(form, ativa) {
   const [estado, setEstado] = useState({ imagem: '', erro: '', carregando: false });
-  const { nome, tema, titulo, texto } = form;
+  const { nome, tema, titulo, texto, arte } = form;
+  const ultimaArte = useRef(arte);
 
   useEffect(() => {
-    if (!nome.trim() || !titulo.trim()) {
+    if (!ativa || !nome.trim() || !titulo.trim()) {
       setEstado((e) => ({ ...e, carregando: false }));
       return undefined;
     }
     let vivo = true;
+    // A espera é para quem está digitando; "Gerar novamente" responde na hora.
+    const espera = ultimaArte.current === arte ? ESPERA_PREVIA_MS : 0;
     const timer = setTimeout(async () => {
+      ultimaArte.current = arte;
       setEstado((e) => ({ ...e, carregando: true }));
       // A arte não depende de quando a data acontece: a prévia sai mesmo com esses campos incompletos.
-      const r = await enviar('datas-previa', { item: { ...NOVA, nome, tema, titulo, texto } });
+      const r = await enviar('datas-previa', { item: { ...NOVA, nome, tema, titulo, texto, arte } });
       if (!vivo) return;
       if (r.ok) setEstado({ imagem: r.dados.imagem, erro: '', carregando: false });
       else setEstado({ imagem: '', erro: r.dados?.erros?.map((e) => e.mensagem).join(' ') || mensagemDe(r, 'Não foi possível gerar a prévia.'), carregando: false });
-    }, ESPERA_PREVIA_MS);
+    }, espera);
     return () => { vivo = false; clearTimeout(timer); };
-  }, [nome, tema, titulo, texto]);
+  }, [nome, tema, titulo, texto, arte, ativa]);
+
+  return estado;
+}
+
+/** Caixas "O que deve mudar?": o que não estiver marcado fica como está nas próximas gerações. */
+function PerguntasArte({ tema, escolhas, onChange, erro }) {
+  const primeira = useRef(null);
+  useEffect(() => { primeira.current?.focus(); }, []);
+  return (
+    <fieldset className="adm-data-mudar" aria-describedby={erro ? 'adm-dt-mudar-ajuda adm-dt-mudar-erro' : 'adm-dt-mudar-ajuda'}>
+      <legend className="adm-rotulo">O que deve mudar nas próximas gerações?</legend>
+      <p className="adm-ajuda" id="adm-dt-mudar-ajuda">O que não for marcado continua igual.</p>
+      <div className="adm-data-mudar-itens">{Object.entries(ASPECTOS).map(([aspecto, rotulo], i) => {
+        const marcado = aspecto in escolhas;
+        return (
+          <div key={aspecto} className="adm-data-mudar-item">
+            <label className="adm-check">
+              <input
+                ref={i === 0 ? primeira : undefined}
+                type="checkbox"
+                checked={marcado}
+                onChange={(e) => {
+                  const { [aspecto]: _, ...resto } = escolhas;
+                  onChange(e.target.checked ? { ...escolhas, [aspecto]: '' } : resto);
+                }}
+              />
+              <span className="adm-check-caixa" aria-hidden="true" />
+              <span>{rotulo}</span>
+            </label>
+            {marcado && (
+              <select className="adm-entrada" aria-label={`${rotulo}: como deve ficar`} value={escolhas[aspecto]} onChange={(e) => onChange({ ...escolhas, [aspecto]: e.target.value })}>
+                <option value="">Surpreenda-me</option>
+                {Object.entries(opcoesDe(aspecto, tema)).map(([v, texto]) => <option key={v} value={v}>{texto}</option>)}
+              </select>
+            )}
+          </div>
+        );
+      })}
+      </div>
+      {erro && <p className="adm-campo-erro" id="adm-dt-mudar-erro" role="alert">{erro}</p>}
+    </fieldset>
+  );
+}
+
+/** "Gerar novamente": as primeiras vezes mudam tudo; depois, o painel pergunta o que deve mudar. */
+function useGerador(form, onArte) {
+  const { tema, arte } = form;
+  const [historico, setHistorico] = useState([]);
+  const [vistas, setVistas] = useState([]);
+  const [geracoes, setGeracoes] = useState(0);
+  const [escolhas, setEscolhas] = useState(null); // null: as perguntas ainda não abriram
+  const [erro, setErro] = useState('');
+
+  // Os símbolos mudam com o tema: voltar a uma versão de outro tema não faria sentido.
+  useEffect(() => {
+    setHistorico([]);
+    setVistas([]);
+    setEscolhas((e) => (e?.simbolo ? { ...e, simbolo: '' } : e));
+  }, [tema]);
+
+  const gerar = () => {
+    if (!escolhas && geracoes >= GERACOES_LIVRES) {
+      setEscolhas({});
+      return;
+    }
+    if (escolhas && !Object.keys(escolhas).length) {
+      setErro('Marque pelo menos um item para mudar.');
+      return;
+    }
+    const atual = completarArte(arte, tema);
+    const jaVistas = [...vistas, chaveArte(atual)];
+    const nova = gerarArte(atual, tema, { ...(escolhas ? { mudar: Object.keys(escolhas), escolhas } : {}), vistas: jaVistas });
+    if (!nova) {
+      setErro('A arte já está assim. Escolha outra opção ou marque mais itens.');
+      return;
+    }
+    setErro('');
+    setVistas(jaVistas);
+    setHistorico((h) => [...h, arte]);
+    setGeracoes((n) => n + 1);
+    onArte(nova);
+  };
+
+  const voltar = () => {
+    setErro('');
+    onArte(historico.at(-1));
+    setHistorico((h) => h.slice(0, -1));
+  };
+
+  const escolher = (e) => {
+    setEscolhas(e);
+    setErro('');
+  };
+
+  return {
+    escolhas, erro, escolher, gerar, voltar: historico.length ? voltar : null,
+  };
+}
+
+function BotoesGerar({ form, gerador, carregando }) {
+  const { gerar, voltar } = gerador;
+  return (
+    <>
+      <p className="adm-sr" aria-live="polite">{descreverArte(form.arte, form.tema)}</p>
+      <Botao className="adm-botao adm-botao--secundario" carregando={carregando} onClick={gerar}>
+        {!carregando && <RefreshCw size={16} aria-hidden="true" />} Gerar novamente
+      </Botao>
+      {voltar && (
+        <button type="button" className="adm-botao adm-botao--secundario" disabled={carregando} onClick={voltar}>
+          <Undo2 size={16} aria-hidden="true" /> Voltar à versão anterior
+        </button>
+      )}
+    </>
+  );
+}
+
+function BotaoImportar({ rotulo, ocupado, aoEscolher }) {
+  const entrada = useRef(null);
+  return (
+    <>
+      <Botao className="adm-botao adm-botao--secundario" carregando={ocupado} onClick={() => entrada.current?.click()}>
+        {!ocupado && <ImageUp size={16} aria-hidden="true" />} {rotulo}
+      </Botao>
+      <input
+        ref={entrada}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          const [arquivo] = e.target.files;
+          e.target.value = ''; // permite escolher o mesmo arquivo de novo
+          if (arquivo) aoEscolher(arquivo);
+        }}
+      />
+    </>
+  );
+}
+
+/** Imagem escolhida e ainda não enviada: só vai para a biblioteca de mídia ao salvar a data. */
+function useImagemImportada() {
+  const [importada, setImportada] = useState(null); // { original, modo, arquivo, url, pequena }
+  const [preparando, setPreparando] = useState(false);
+  const [erro, setErro] = useState('');
+  const pedido = useRef(0);
+
+  // Libera a memória da prévia quando ela é trocada e quando o editor fecha.
+  const url = importada?.url;
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
+
+  const preparar = async (original, modo) => {
+    const problema = problemaDoArquivo(original);
+    setErro(problema || '');
+    if (problema) return;
+    pedido.current += 1;
+    const este = pedido.current;
+    setPreparando(true);
+    try {
+      const { arquivo, pequena } = await prepararImagemStory(original, modo);
+      if (este === pedido.current) {
+        setImportada({
+          original, modo, arquivo, pequena, url: URL.createObjectURL(arquivo),
+        });
+      }
+    } catch (e) {
+      if (este === pedido.current) setErro(e.message);
+    } finally {
+      if (este === pedido.current) setPreparando(false);
+    }
+  };
+
+  const descartar = () => {
+    pedido.current += 1;
+    setPreparando(false);
+    setImportada(null);
+    setErro('');
+  };
+
+  return {
+    importada, preparando, erro, preparar, descartar,
+  };
+}
+
+/** Prévia do story, com as duas saídas para quem não gostou: gerar de novo ou importar uma imagem. */
+function Previa({ form, mudar, imagem, gerador, erroImagem }) {
+  const {
+    importada, preparando, erro, preparar, descartar,
+  } = imagem;
+  const { nome, titulo, texto } = form;
+  const url = importada?.url || form.imagem || '';
+  const gerada = useArteGerada(form, !url);
+  const mostrar = url || gerada.imagem;
+  const temTexto = Boolean(nome.trim() && titulo.trim());
 
   return (
     <div className="adm-data-previa">
       <p className="adm-rotulo">Prévia do story</p>
-      {estado.imagem
-        ? <img src={estado.imagem} width="1080" height="1920" alt={`Story de ${nome}: ${titulo.replace(/\*/g, '')} ${texto}`} />
-        : <div className="adm-data-previa-vazia">{estado.carregando ? 'Gerando…' : 'Preencha o nome e o título para ver a arte.'}</div>}
+      {mostrar
+        ? <img src={mostrar} width="1080" height="1920" alt={url ? `Imagem importada para o story de ${nome || 'uma nova data'}` : `Story de ${nome}: ${titulo.replace(/\*/g, '')} ${texto}`} />
+        : <div className="adm-data-previa-vazia">{gerada.carregando ? 'Gerando…' : 'Preencha o nome e o título para ver a arte.'}</div>}
       <div role="status">
-        {estado.imagem && estado.carregando && <p className="adm-ajuda">Atualizando…</p>}
-        {estado.erro && <p className="adm-campo-erro">{estado.erro}</p>}
+        {!url && gerada.imagem && gerada.carregando && <p className="adm-ajuda">Atualizando…</p>}
+        {!url && gerada.erro && <p className="adm-campo-erro">{gerada.erro}</p>}
+        {(erro || erroImagem) && <p className="adm-campo-erro">{erro || erroImagem}</p>}
+        {url && <p className="adm-ajuda">O story sai com esta imagem. O título, a mensagem e o tema não aparecem nela.</p>}
+        {importada?.pequena && <p className="adm-ajuda">Atenção: a imagem é pequena e pode sair borrada. O ideal é 1080 × 1920.</p>}
       </div>
+      {importada && (
+        <label className="adm-data-enquadrar">
+          <span className="adm-rotulo">Enquadramento</span>
+          <select className="adm-entrada" value={importada.modo} disabled={preparando} onChange={(e) => preparar(importada.original, e.target.value)}>
+            {Object.entries(ENQUADRAMENTOS).map(([v, rotulo]) => <option key={v} value={v}>{rotulo}</option>)}
+          </select>
+        </label>
+      )}
+      {!url && temTexto && <BotoesGerar form={form} gerador={gerador} carregando={gerada.carregando} />}
+      <BotaoImportar rotulo={url ? 'Trocar imagem' : 'Importar imagem'} ocupado={preparando} aoEscolher={(arquivo) => preparar(arquivo, importada?.modo || 'preencher')} />
+      {url && (
+        <button type="button" className="adm-botao adm-botao--secundario" onClick={() => { descartar(); mudar('imagem')(''); }}>
+          <Undo2 size={16} aria-hidden="true" /> Usar a arte gerada
+        </button>
+      )}
     </div>
   );
 }
@@ -151,11 +371,22 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
   const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
   const [salvando, setSalvando] = useState(false);
+  const imagem = useImagemImportada();
+  const usaImagem = Boolean(imagem.importada || form.imagem);
+  const enviada = useRef(null); // { arquivo, url }: se salvar falhar, não envia a mesma imagem de novo
   // O erro some assim que o campo muda; ao salvar, tudo é conferido de novo.
   const mudar = (campo) => (valor) => {
     setForm((f) => ({ ...f, [campo]: valor }));
     setErros((e) => ({ ...e, [campo]: undefined }));
     setErroGeral('');
+  };
+
+  const gerador = useGerador(form, mudar('arte'));
+
+  // Cada tema tem os próprios símbolos: a versão da arte precisa valer para o tema novo.
+  const mudarTema = (tema) => {
+    mudar('tema')(tema);
+    setForm((f) => (f.arte ? { ...f, arte: completarArte(f.arte, tema) } : f));
   };
 
   const submeter = async (e) => {
@@ -165,7 +396,18 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
     setErroGeral(ok ? '' : 'Corrija os campos destacados.');
     if (!ok) return;
     setSalvando(true);
-    const r = await enviar('datas', { acao: 'salvar', item: form });
+    const arquivo = imagem.importada?.arquivo;
+    if (arquivo && enviada.current?.arquivo !== arquivo) {
+      const envio = await enviarArquivo(arquivo);
+      if (!envio.ok) {
+        setSalvando(false);
+        setErroGeral(`A imagem não foi enviada, e a data não foi salva. ${mensagemDe(envio)}`);
+        return;
+      }
+      enviada.current = { arquivo, url: envio.dados.item.url };
+    }
+    const item = arquivo ? { ...form, imagem: enviada.current.url } : form;
+    const r = await enviar('datas', { acao: 'salvar', item });
     setSalvando(false);
     if (r.ok) {
       aoSalvar(r.dados.item);
@@ -195,7 +437,7 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
         </Campo>
         <Campo id="adm-dt-tema" rotulo="Tema da arte" erros={erros.tema}>
           {(props) => (
-            <select {...props} value={form.tema} onChange={(e) => mudar('tema')(e.target.value)}>
+            <select {...props} value={form.tema} onChange={(e) => mudarTema(e.target.value)}>
               {Object.entries(TEMAS).map(([v, rotulo]) => <option key={v} value={v}>{rotulo}</option>)}
             </select>
           )}
@@ -209,11 +451,12 @@ function Editor({ inicial, aoSalvar, aoFechar }) {
           <span className="adm-check-caixa" aria-hidden="true" />
           <span>Publicar o story automaticamente nesta data</span>
         </label>
+        {gerador.escolhas && !usaImagem && <PerguntasArte tema={form.tema} escolhas={gerador.escolhas} erro={gerador.erro} onChange={gerador.escolher} />}
       </div>
-      <Previa form={form} />
+      <Previa form={form} mudar={mudar} imagem={imagem} gerador={gerador} erroImagem={[...(erros.imagem || []), ...(erros.arte || [])].join(' ')} />
       <div className="adm-modal-acoes">
         <button type="button" className="adm-botao adm-botao--secundario" onClick={aoFechar}>Cancelar</button>
-        <Botao type="submit" className="adm-botao adm-botao--primario" carregando={salvando}>Salvar data</Botao>
+        <Botao type="submit" className="adm-botao adm-botao--primario" carregando={salvando} disabled={imagem.preparando}>Salvar data</Botao>
       </div>
     </form>
   );

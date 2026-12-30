@@ -93,7 +93,11 @@ export async function executarDatas({
   if (dryRun) {
     const { renderizarStoryData } = await import('../../api/_lib/instagram-datas.js');
     await mkdir(SAIDA_DRY_RUN, { recursive: true });
-    for (const i of pendentes) await writeFile(path.join(SAIDA_DRY_RUN, `${i.id}.jpg`), await renderizarStoryData(i));
+    for (const i of pendentes) {
+      // Imagem importada vai ao ar como está: não há arte para gerar.
+      if (i.imagem) await aviso(`Instagram (dry-run): "${i.nome}" usa a imagem importada no CMS (${i.imagem}).`, env);
+      else await writeFile(path.join(SAIDA_DRY_RUN, `${i.id}.jpg`), await renderizarStoryData(i));
+    }
     await aviso(`Instagram (dry-run): datas que sairiam agora, com a arte em ${SAIDA_DRY_RUN}:\n${nomes}`, env);
     return 0;
   }
