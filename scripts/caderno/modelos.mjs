@@ -14,8 +14,8 @@ export const TIMEOUT_MS = 120_000;
 export const modeloPadrao = (env = process.env) => env.CADERNO_MODELO || 'gemini-3.8-flash';
 export const modeloReserva = (env = process.env) => env.CADERNO_MODELO_RESERVA || 'gemini-3.5-flash-lite';
 
-/** Entram quando o principal e o reserva falham, do mais rápido ao mais lento. O último é de outra empresa, para o caso de o Google inteiro cair. */
-const EXTRAS = ['gemini-4-hydrogen', 'gemini-helium', 'openrouter:z-ai/glm-5.3:free'];
+/** Entram quando o principal e o reserva falham, na ordem aprovada em 27/12/2026. O último é de outra empresa, para o caso de o Google inteiro cair. */
+const EXTRAS = ['gemini-helium', 'gemini-4-hydrogen', 'openrouter:z-ai/glm-5.3:free'];
 
 /** CADERNO_MODELOS_EXTRAS: nomes separados por vírgula; "nenhum" desliga os extras. */
 export function modelosExtras(env = process.env) {

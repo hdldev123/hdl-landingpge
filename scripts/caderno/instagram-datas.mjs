@@ -55,7 +55,7 @@ async function publicarData(ctx, ig, item) {
       await cliente.aguardarContainer(container, { esperar });
       await redis.set(trava, 'publicando', { ex: TRAVA_INCERTA_SEGUNDOS });
       enviando = true;
-      return cliente.publicar(container);
+      return cliente.publicar(container, { esperar });
     });
     publicado = true;
     await redis.set(marca, JSON.stringify({ mediaId, publicadoEm: new Date(agora).toISOString() }));

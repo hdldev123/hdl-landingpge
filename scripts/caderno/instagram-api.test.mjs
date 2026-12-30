@@ -124,3 +124,34 @@ test('listarMidias: erro sem vazar o token', async () => {
   const f = fetchFalso({ ok: false, status: 400, corpo: { error: { code: 100, message: `token ${TOKEN} inválido` } } });
   await assert.rejects(cliente(f).listarMidias({ desde: new Date() }), (e) => e instanceof ErroInstagram && e.codigo === 100 && !e.message.includes(TOKEN));
 });
+
+const naoLiberada = { ok: false, status: 400, corpo: { error: { code: 9007, message: 'Media ID is not available' } } };
+
+test('publicar: espera e repete quando a mídia ainda não foi liberada (9007)', async () => {
+  const respostas = [naoLiberada, naoLiberada, { corpo: { id: 'm1' } }];
+  const f = fetchFalso(() => respostas.shift());
+  const esperas = [];
+  assert.equal(await cliente(f).publicar('c1', { esperar: async (ms) => { esperas.push(ms); } }), 'm1');
+  assert.deepEqual(esperas, [10_000, 20_000]);
+  assert.ok(f.chamadas.every(({ init }) => new URLSearchParams(init.body).get('creation_id') === 'c1'));
+});
+
+test('publicar: desiste do 9007 depois de 2 minutos e não repete outros erros', async () => {
+  let total = 0;
+  const f = fetchFalso(naoLiberada);
+  await assert.rejects(cliente(f).publicar('c1', { esperar: async (ms) => { total += ms; } }), (e) => e.codigo === 9007);
+  assert.deepEqual([f.chamadas.length, total], [5, 120_000]);
+  // Sem resposta, o post pode ter saído: repetir duplicaria.
+  let quedas = 0;
+  const semRede = async () => { quedas++; throw new Error('rede'); };
+  await assert.rejects(cliente(semRede).publicar('c1', { esperar: async () => {} }), ErroInstagram);
+  const g = fetchFalso({ ok: false, status: 500, corpo: { error: { code: 2, message: 'x' } } });
+  await assert.rejects(cliente(g).publicar('c1', { esperar: async () => {} }), ErroInstagram);
+  assert.deepEqual([quedas, g.chamadas.length], [1, 1]);
+});
+
+test('publicar: resposta 200 sem corpo legível não é repetida e fica como incerta', async () => {
+  const f = fetchFalso({ corpo: null });
+  await assert.rejects(cliente(f).publicar('c1', { esperar: async () => {} }), (e) => e instanceof ErroInstagram && e.status === 0);
+  assert.equal(f.chamadas.length, 1);
+});
