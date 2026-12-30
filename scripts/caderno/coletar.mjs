@@ -16,6 +16,7 @@ import { obterRedis } from '../../api/_lib/redis.js';
 import { dentroDaJanela as naJanelaDaColeta, lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
 import { montarRadar, gravarRadar } from '../../api/_lib/caderno/radar.js';
 import { avisarAssuntosQuentes } from './radar-aviso.mjs';
+import { avisosDeFontesFora, ordenarPorReprovacao, registrarReprovados } from './memoria.mjs';
 import { acompanharLog, encerrar } from './encerrar.mjs';
 
 export { INTERVALO_MIN_MS };
@@ -124,14 +125,17 @@ function resumoDaRodada(linhas) {
   }
 }
 
-export async function coletarFontes() {
+/** Itens de todas as fontes. As que falharam entram em `falhas`, se informado. */
+export async function coletarFontes(falhas = []) {
   const resultados = await Promise.allSettled(FONTES.map((f) => buscarFonte(f)));
   const itens = [];
   for (const r of resultados) {
     if (r.status !== 'fulfilled') continue;
     const { fonte, itens: its, erro } = r.value;
-    if (erro) console.warn(`  [falha] ${fonte.nome}: ${erro}`);
-    else console.log(`  [ok] ${fonte.nome}: ${its.length} itens`);
+    if (erro) {
+      console.warn(`  [falha] ${fonte.nome}: ${erro}`);
+      falhas.push({ fonte, erro });
+    } else console.log(`  [ok] ${fonte.nome}: ${its.length} itens`);
     itens.push(...its);
   }
   return itens;
@@ -170,21 +174,23 @@ async function main() {
   const index = await lerIndex(RAIZ);
 
   console.log(`Buscando ${FONTES.length} fontes...`);
-  const todos = await coletarFontes();
+  const falhas = [];
+  const todos = await coletarFontes(falhas);
   const recentes = dentroDaJanela(todos, args.janelaHoras).filter((it) => !ehOferta(it.titulo));
   console.log(`${todos.length} itens coletados, ${recentes.length} dentro da janela de ${args.janelaHoras}h.`);
 
   const clusters = agrupar(recentes);
-  const candidatos = clusters.filter((c) => !jaPublicado(c, index.posts));
+  let candidatos = clusters.filter((c) => !jaPublicado(c, index.posts));
   console.log(`${clusters.length} clusters, ${candidatos.length} ainda não publicados.`);
 
+  let redis = null;
   if (!args.dryRun) {
-    let redis = null;
     try {
       redis = obterRedis();
     } catch (e) {
       console.warn(`AVISO: Redis indisponível para o radar: ${e?.message || e}`);
     }
+    for (const texto of await avisosDeFontesFora(redis, falhas)) console.warn(`AVISO: ${texto}`);
     await atualizarRadar({ clusters, index, config, redis });
   }
 
@@ -222,7 +228,9 @@ async function main() {
     return 0;
   }
 
+  candidatos = await ordenarPorReprovacao(redis, candidatos);
   const publicados = [];
+  const reprovados = [];
   // No máximo 3 textos por rodada, para não queimar a cota diária gratuita (a fila de modelos pode chamar mais de um por texto).
   const maxTentativas = Math.min(maxRodada * 3, MAX_CHAMADAS_IA);
   let tentativas = 0;
@@ -261,6 +269,7 @@ async function main() {
         if (r.dados.pular === true) {
           console.log(`  IA pediu para pular: ${r.dados.motivoPular || '(sem motivo)'}`);
           motivoSemNoticia = 'a IA recusou os assuntos';
+          reprovados.push(cluster);
           abortar = true;
           break;
         }
@@ -278,6 +287,7 @@ async function main() {
           console.log(`  [${tentativas}/${maxTentativas}] Nova tentativa no mesmo assunto, ${foco}.`);
           continue;
         }
+        reprovados.push(cluster);
         abortar = true;
         break;
       }
@@ -326,6 +336,7 @@ async function main() {
     motivoSemNoticia = e.message;
   }
 
+  await registrarReprovados(redis, reprovados);
   if (!publicados.length) {
     console.log(`Nada publicado nesta rodada: ${motivoSemNoticia || 'sem motivo registrado'}.`);
     const aviso = avisoSemNoticia(index.posts[0]?.publicadoEm, { config, motivo: motivoSemNoticia });

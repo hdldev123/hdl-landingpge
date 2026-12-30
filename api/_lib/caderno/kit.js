@@ -1,5 +1,6 @@
 // Kit de produção de Reel autoral: roteiro, ganchos, legenda e dicas de imagem oficial, gerados com a API Gemini.
 import { randomBytes } from 'node:crypto';
+import { ehOpenRouter, modelosExtras } from '../../../scripts/caderno/modelos.mjs';
 
 export const FORMATOS_KIT = ['recorte-quente', 'testei', 'explica-60s', 'opiniao-dev', 'humor-dev'];
 export const ROTULOS_FORMATO = {
@@ -22,6 +23,11 @@ const ESPERA_RETRY_MS = 3_000;
 const MIN_ACENTUADOS_POR_100 = 2;
 const RE_ACENTUADO = /[áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ]/g;
 const RE_CONVITE = /\?|\b(manda|envia|compartilha|comenta)\b/;
+const CONVITE = 'Manda este Reel para quem precisa saber disso.';
+const SEGUNDOS_DO_CONVITE = 3;
+const MAX_FALA = 220;
+const MAX_SEGUNDOS = 12;
+const MAX_TENTATIVAS = 3;
 const MODELO_RE = /^[a-z0-9][a-z0-9.\-]{2,60}$/;
 
 export const chaveKit = (chave) => `caderno:radar:kit:${chave}`;
@@ -101,6 +107,30 @@ function acentuadosPor100(textos) {
 const neutralizar = (s) => String(s ?? '').replace(/</g, '‹').replace(/>/g, '›');
 const limpar = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
+/** Texto acima do limite termina na última frase que couber, se sobrar mais da metade; senão fica como está e a validação reprova. */
+function aparar(texto, max) {
+  if (texto.length <= max) return texto;
+  const fim = Math.max(...['. ', '! ', '? '].map((p) => texto.lastIndexOf(p, max - 1)));
+  return fim + 1 > max / 2 ? texto.slice(0, fim + 1) : texto;
+}
+
+const temConvite = (fala) => RE_CONVITE.test(semAcentos(fala.toLowerCase()));
+
+/** Última cena: sem a pergunta ou o convite, ou se ele cairia no corte, termina com o convite padrão. */
+function fecharUltimaCena(cena) {
+  if (!cena?.fala) return;
+  const curta = aparar(cena.fala, MAX_FALA);
+  if (curta.length <= MAX_FALA && temConvite(curta)) {
+    cena.fala = curta;
+    return;
+  }
+  const base = aparar(cena.fala, MAX_FALA - CONVITE.length - 2).replace(/[\s,;:]+$/, '');
+  const fala = `${base}${/[.!?…]$/.test(base) ? '' : '.'} ${CONVITE}`;
+  if (fala.length > MAX_FALA) return; // sem frase inteira que caiba: a validação reprova
+  cena.fala = fala;
+  if (Number.isInteger(cena.segundos)) cena.segundos = Math.max(cena.segundos, Math.min(MAX_SEGUNDOS, cena.segundos + SEGUNDOS_DO_CONVITE));
+}
+
 /** Valida e limpa os campos gerados pela IA. Retorna { ok, erros, kit } (kit parcial com o que passou). */
 export function validarKit(dados) {
   const erros = [];
@@ -108,7 +138,7 @@ export function validarKit(dados) {
   const kit = {};
 
   const texto = (campo, valor, { min = 1, max }) => {
-    const t = limpar(valor);
+    const t = aparar(limpar(valor), max);
     if (t.length < min) erros.push(`${campo} é obrigatório${min > 1 ? ` (mínimo de ${min} caracteres)` : ''}`);
     else if (t.length > max) erros.push(`${campo} passa de ${max} caracteres (tem ${t.length})`);
     return t;
@@ -128,23 +158,22 @@ export function validarKit(dados) {
 
   const cenas = Array.isArray(d.roteiro) ? d.roteiro : [];
   if (cenas.length < 4 || cenas.length > 7) erros.push(`o roteiro precisa de 4 a 7 cenas (recebidas ${cenas.length})`);
-  kit.roteiro = cenas.slice(0, 7).map((c, i) => {
-    const fala = limpar(c?.fala);
-    const tela = limpar(c?.tela);
-    const segundos = Number(c?.segundos);
-    if (!fala) erros.push(`cena ${i + 1}: fala é obrigatória`);
-    else if (fala.length > 220) erros.push(`cena ${i + 1}: fala passa de 220 caracteres (tem ${fala.length})`);
-    if (!tela) erros.push(`cena ${i + 1}: tela é obrigatória`);
-    if (!Number.isInteger(segundos) || segundos < 2 || segundos > 12) erros.push(`cena ${i + 1}: segundos deve ser inteiro de 2 a 12`);
-    return { cena: i + 1, fala, tela, segundos };
-  });
+  kit.roteiro = cenas.slice(0, 7).map((c, i) => ({ cena: i + 1, fala: limpar(c?.fala), tela: limpar(c?.tela), segundos: Number(c?.segundos) }));
+  kit.roteiro.slice(0, -1).forEach((c) => { c.fala = aparar(c.fala, MAX_FALA); });
+  fecharUltimaCena(kit.roteiro.at(-1));
+  for (const { cena, fala, tela, segundos } of kit.roteiro) {
+    if (!fala) erros.push(`cena ${cena}: fala é obrigatória`);
+    else if (fala.length > MAX_FALA) erros.push(`cena ${cena}: fala passa de ${MAX_FALA} caracteres (tem ${fala.length})`);
+    if (!tela) erros.push(`cena ${cena}: tela é obrigatória`);
+    if (!Number.isInteger(segundos) || segundos < 2 || segundos > MAX_SEGUNDOS) erros.push(`cena ${cena}: segundos deve ser inteiro de 2 a ${MAX_SEGUNDOS}`);
+  }
   kit.duracaoSegundos = kit.roteiro.reduce((t, c) => t + (Number.isInteger(c.segundos) ? c.segundos : 0), 0);
   if (cenas.length && (kit.duracaoSegundos < 25 || kit.duracaoSegundos > 60)) {
     erros.push(`a duração total do roteiro deve ficar entre 25 e 60 segundos (o ideal é de 30 a 45) (soma atual ${kit.duracaoSegundos})`);
   }
 
-  const ultima = kit.roteiro[kit.roteiro.length - 1];
-  if (ultima?.fala && !RE_CONVITE.test(semAcentos(ultima.fala.toLowerCase()))) {
+  const ultima = kit.roteiro.at(-1);
+  if (ultima?.fala && !temConvite(ultima.fala)) {
     erros.push('a última cena deve trazer a opinião da HDL ou uma pergunta e o convite para mandar o Reel');
   }
 
@@ -226,14 +255,19 @@ async function chamar(fetchFn, modelo, chave, corpo, timeoutMs) {
 
 /**
  * Chama o Gemini alternando principal e reserva enquanto houver orçamento (sobrecarga é passageira),
- * com pausas crescentes. Devolve { dados, modelo }.
+ * com pausas crescentes. Os modelos de `evitar` (que já responderam mal) ficam por último e os extras entram na fila.
+ * Devolve { dados, modelo, escritor }: a versão informada pela API e o nome na fila. Resposta que não dá para ler
+ * vira ErroKit com o `escritor`, para o chamador poder tentar outro modelo.
  */
-async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera, limitePorChamada }) {
+async function pedirJson({ fetchFn, chave, modelo, reserva, extras, evitar, corpo, prazo, espera, limitePorChamada }) {
   const restante = () => Math.max(1, prazo - Date.now());
   // Um modelo que trava (sem responder 503) não pode consumir o orçamento inteiro: sobra tempo para o reserva.
   const tempoDaChamada = () => Math.min(restante(), limitePorChamada);
   const indisponivel = (x) => x.status === 429 || x.status === 500 || x.status === 503 || !!x.erroRede;
-  const sequencia = modelo === reserva ? [modelo, modelo, modelo] : [modelo, modelo, reserva, reserva, modelo, reserva];
+  const outros = [...new Set([modelo, ...extras, reserva])].filter((m) => !evitar.includes(m));
+  const insistencia = modelo === reserva ? [modelo, modelo, modelo] : [modelo, modelo, reserva, reserva, modelo, reserva];
+  const sequencia = evitar.length ? [...outros, ...evitar, ...outros] : insistencia;
+  const extraRecusado = (x, m) => m !== modelo && m !== reserva && x.status >= 400;
 
   const inicio = Date.now();
   const segundos = () => Math.round((Date.now() - inicio) / 1000);
@@ -242,7 +276,7 @@ async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera
   for (let i = 0; i < sequencia.length; i++) {
     const m = sequencia[i];
     if (r) {
-      const cotaDoReserva = r.status === 429 && usado === reserva;
+      const cotaDoReserva = !evitar.length && r.status === 429 && usado === reserva;
       if (cotaDoReserva || restante() < 5000) break;
       // Depois de travar ou de estourar a cota, não insiste no mesmo modelo.
       if (m === usado && (r.erroRede === 'timeout' || r.status === 429)) continue;
@@ -251,7 +285,7 @@ async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera
     }
     usado = m;
     r = await chamar(fetchFn, m, chave, corpo, tempoDaChamada());
-    if (!indisponivel(r)) break;
+    if (!indisponivel(r) && !extraRecusado(r, m)) break;
   }
   if (r.status === 429) throw new ErroKit('A cota gratuita da IA esgotou. Tente de novo mais tarde.', 429);
   if (r.erroRede) throw new ErroKit(`Não foi possível falar com a IA (${r.erroRede}). Tente novamente.`, 504);
@@ -260,18 +294,19 @@ async function pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo, espera
     if ([400, 401, 403, 404].includes(r.status)) throw new ErroKit(`Configuração da IA inválida (${r.status}): ${msg}`, 502);
     throw new ErroKit(`A IA devolveu um erro (${r.status}). Tente novamente.`, 502);
   }
+  const ilegivel = (motivo) => Object.assign(new ErroKit(`Resposta inválida da IA${motivo}.`, 502), { escritor: usado });
   const cand = r.json?.candidates?.[0];
-  if (!cand) throw new ErroKit('Resposta inválida da IA: sem candidatos (o conteúdo pode ter sido bloqueado).', 502);
-  if (cand.finishReason && cand.finishReason !== 'STOP') throw new ErroKit(`Resposta inválida da IA (${cand.finishReason}).`, 502);
+  if (!cand) throw ilegivel(': sem candidatos (o conteúdo pode ter sido bloqueado)');
+  if (cand.finishReason && cand.finishReason !== 'STOP') throw ilegivel(` (${cand.finishReason})`);
   const texto = (cand.content?.parts || []).filter((p) => typeof p.text === 'string' && p.thought !== true).map((p) => p.text).join('');
   let dados;
-  try { dados = JSON.parse(texto); } catch { throw new ErroKit('Resposta inválida da IA: o texto não é JSON válido.', 502); }
+  try { dados = JSON.parse(texto); } catch { throw ilegivel(': o texto não é JSON válido'); }
   const versao = r.json?.modelVersion;
-  return { dados, modelo: typeof versao === 'string' && versao ? versao : usado };
+  return { dados, modelo: typeof versao === 'string' && versao ? versao : usado, escritor: usado };
 }
 
 /** Pede JSON ao Gemini (principal/reserva, com orçamento). `prazo` (ms epoch) tem prioridade sobre `orcamentoMs`. */
-export async function pedirJsonGemini({ sistema, prompt, schema, env = process.env, fetchFn = globalThis.fetch, orcamentoMs = ORCAMENTO_MS, limitePorChamadaMs, espera = ESPERA_RETRY_MS, prazo, maxTokens = 8192 }) {
+export async function pedirJsonGemini({ sistema, prompt, schema, env = process.env, fetchFn = globalThis.fetch, orcamentoMs = ORCAMENTO_MS, limitePorChamadaMs, espera = ESPERA_RETRY_MS, prazo, maxTokens = 8192, evitar = [] }) {
   const chave = env.GEMINI_API_KEY;
   if (!chave) throw new ErroKit('A chave da IA (GEMINI_API_KEY) não está configurada.', 500);
   const modelo = env.CADERNO_MODELO || 'gemini-3.8-flash';
@@ -283,7 +318,8 @@ export async function pedirJsonGemini({ sistema, prompt, schema, env = process.e
     generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: maxTokens },
   };
   const limitePorChamada = limitePorChamadaMs ?? Math.max(15_000, Math.floor(orcamentoMs * 0.45));
-  return pedirJson({ fetchFn, chave, modelo, reserva, corpo, prazo: prazo ?? Date.now() + orcamentoMs, espera, limitePorChamada });
+  const extras = modelosExtras(env).filter((m) => !ehOpenRouter(m) && MODELO_RE.test(m));
+  return pedirJson({ fetchFn, chave, modelo, reserva, extras, evitar, corpo, prazo: prazo ?? Date.now() + orcamentoMs, espera, limitePorChamada });
 }
 
 const encurtar = (t, max) => (t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}…` : t);
@@ -296,15 +332,29 @@ export async function gerarKit(assunto, { post = null, textos = [], env = proces
   let erros = [];
   let validado = null;
   let modeloUsado = env.CADERNO_MODELO || 'gemini-3.8-flash';
-  for (let tentativa = 0; tentativa < 2 && !validado; tentativa++) {
+  let falha = null;
+  const evitar = []; // quem já respondeu mal: a tentativa seguinte começa por outro modelo
+  for (let tentativa = 0; tentativa < MAX_TENTATIVAS && !validado; tentativa++) {
     if (tentativa > 0 && prazo - Date.now() < RESERVA_RETRY_MS) break;
     const prompt = montarPrompt(assunto, { post, textos, nonce, erros });
-    const { dados, modelo: m } = await pedirJsonGemini({ sistema: SISTEMA_KIT, prompt, schema: SCHEMA_KIT, env, fetchFn, orcamentoMs, limitePorChamadaMs, espera, prazo });
+    let resposta;
+    try {
+      resposta = await pedirJsonGemini({ sistema: SISTEMA_KIT, prompt, schema: SCHEMA_KIT, env, fetchFn, orcamentoMs, limitePorChamadaMs, espera, prazo, evitar });
+    } catch (e) {
+      falha = e;
+      if (!e.escritor) break;
+      evitar.push(e.escritor);
+      continue;
+    }
+    const { dados, modelo: m, escritor } = resposta;
     modeloUsado = m;
+    evitar.push(escritor);
     const v = validarKit(dados);
     if (v.ok) validado = v.kit;
     else erros = v.erros;
   }
+  // Com um kit já reprovado, o motivo que interessa é o dele.
+  if (!validado && !erros.length) throw falha;
   if (!validado) throw new ErroKit(`A IA devolveu um kit inválido: ${erros.slice(0, 3).join('; ')}.`, 502);
 
   const { montarHashtags, escolherPedido } = await import('../../../scripts/caderno/instagram.mjs');

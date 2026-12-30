@@ -77,7 +77,7 @@ test('validarKit rejeita cada violação', () => {
       d.contexto = 'A empresa apresentou o modelo em evento transmitido ao vivo e afirma ganho de velocidade.';
       d.porQueImporta = 'Equipes brasileiras podem reduzir custos de infraestrutura ao testar o modelo.';
     }, /sem acentua/],
-    ['última cena só resume', (d) => { d.roteiro[4].fala = 'Fim do resumo da notícia.'; }, /última cena/],
+    ['última cena longa sem frase que caiba', (d) => { d.roteiro[4].fala = 'x'.repeat(200); }, /última cena/],
     ['gancho com exclamação', (d) => { d.ganchos[1] = 'A Acme lançou um modelo novo!'; }, /exclamação/],
   ];
   for (const [nome, mexer, padrao] of casos) {
@@ -95,6 +95,30 @@ test('validarKit aceita a última cena com pergunta ou convite sem acento', () =
     const d = dadosValidos();
     d.roteiro[4].fala = fala;
     assert.equal(validarKit(d).ok, true, fala);
+  }
+});
+
+test('validarKit apara no fim da frase o texto que passa um pouco do limite', () => {
+  const d = dadosValidos();
+  const frase = 'A empresa afirma que o modelo roda em computadores comuns e que os testes mostram ganho de velocidade em várias tarefas.';
+  d.roteiro[1].fala = `${frase} ${frase}`;
+  d.contexto = `${frase} ${frase} ${frase}`;
+  const r = validarKit(d);
+  assert.deepEqual(r.erros, []);
+  assert.equal(r.kit.roteiro[1].fala, frase);
+  assert.equal(r.kit.contexto, `${frase} ${frase}`);
+});
+
+test('validarKit completa a última cena com o convite, sem passar dos limites', () => {
+  const opiniao = 'Na HDL, achamos que a segurança precisa vir antes da pressa, principalmente quando o código guarda dados de clientes.';
+  for (const fala of ['Fim do resumo da notícia', opiniao, `${opiniao} ${opiniao}`, `${opiniao} ${opiniao} E você, concorda?`]) {
+    const d = dadosValidos();
+    d.roteiro[4].fala = fala;
+    const r = validarKit(d);
+    assert.deepEqual(r.erros, [], fala);
+    const ultima = r.kit.roteiro[4];
+    assert.match(ultima.fala, /[.] Manda este Reel para quem precisa saber disso\.$/);
+    assert.ok(ultima.fala.length <= 220 && ultima.segundos === 8);
   }
 });
 
@@ -279,4 +303,38 @@ test('gerarKit: sobrecarga em todas as tentativas vira erro claro', async () => 
   const fetchFn = async () => { n++; return resposta(null, 503); };
   await assert.rejects(gerarKit(assunto(), { env, fetchFn, espera: 0, orcamentoMs: 30_000, limitePorChamadaMs: 1_000 }), (e) => e instanceof ErroKit && /503/.test(e.mensagem));
   assert.equal(n, 6);
+});
+
+const semAcento = () => JSON.parse(JSON.stringify(dadosValidos()).normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+const modeloDaUrl = (url) => url.match(/models\/(.+):/)[1];
+
+test('gerarKit: kit sem acentos é refeito por outro modelo, e extra recusado não derruba', async () => {
+  const chamados = [];
+  const respostas = { 'gemini-3.8-flash': () => resposta({}, 429), 'gemini-3.5-flash-lite': () => resposta(semAcento()), 'extra-a': () => resposta({}, 404), 'extra-b': () => resposta(dadosValidos()) };
+  const fetchFn = async (url) => {
+    chamados.push(modeloDaUrl(url));
+    return respostas[chamados.at(-1)]();
+  };
+  const kit = await gerarKit(assunto(), { env: { ...env, CADERNO_MODELOS_EXTRAS: 'extra-a,openrouter:x/y:free,extra-b' }, fetchFn, espera: 0 });
+  assert.equal(kit.formato, 'recorte-quente');
+  assert.deepEqual(chamados, ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'extra-a', 'extra-b']);
+});
+
+test('gerarKit: se a IA cai na nova tentativa, o erro mostra por que o kit foi reprovado', async () => {
+  let n = 0;
+  const fetchFn = async () => (++n === 1 ? resposta(semAcento()) : resposta(null, 503));
+  await assert.rejects(gerarKit(assunto(), { env, fetchFn, espera: 0 }), (e) => e instanceof ErroKit && /kit inválido.*sem acentuação/.test(e.mensagem));
+});
+
+test('gerarKit: resposta cortada passa a vez para o próximo modelo', async () => {
+  const chamados = [];
+  const cortada = { status: 200, json: async () => ({ candidates: [{ finishReason: 'MAX_TOKENS' }] }) };
+  const respostas = { 'gemini-3.8-flash': () => resposta(semAcento()), 'extra-a': () => cortada, 'gemini-3.5-flash-lite': () => resposta(dadosValidos()) };
+  const fetchFn = async (url) => {
+    chamados.push(modeloDaUrl(url));
+    return respostas[chamados.at(-1)]();
+  };
+  await gerarKit(assunto(), { env: { ...env, CADERNO_MODELOS_EXTRAS: 'extra-a' }, fetchFn, espera: 0 });
+  assert.deepEqual(chamados, ['gemini-3.8-flash', 'extra-a', 'gemini-3.5-flash-lite']);
+  await assert.rejects(gerarKit(assunto(), { env, fetchFn: async () => cortada, espera: 0 }), (e) => e instanceof ErroKit && /MAX_TOKENS/.test(e.mensagem));
 });

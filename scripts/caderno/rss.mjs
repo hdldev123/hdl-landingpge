@@ -163,10 +163,15 @@ export async function baixarFeed(fonte, { timeoutMs = 15000, fetchImpl = fetch }
   return res.text();
 }
 
-/** Busca uma fonte; nunca lança. Retorna { fonte, itens, erro }. */
-export async function buscarFonte(fonte, opts) {
+const ESPERA_NOVA_TENTATIVA_MS = 3000;
+
+/** Busca uma fonte, com uma nova tentativa se ela falhar; nunca lança. Retorna { fonte, itens, erro }. */
+export async function buscarFonte(fonte, { esperaMs = ESPERA_NOVA_TENTATIVA_MS, ...opts } = {}) {
   try {
-    const xml = await baixarFeed(fonte, opts);
+    const xml = await baixarFeed(fonte, opts).catch(async () => {
+      await new Promise((r) => setTimeout(r, esperaMs));
+      return baixarFeed(fonte, opts);
+    });
     const itens = filtrarPorDominio(parseFeed(xml, fonte), fonte);
     return { fonte, itens, erro: null };
   } catch (e) {

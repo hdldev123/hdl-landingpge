@@ -3,6 +3,10 @@ import { CATEGORIAS } from './redigir.mjs';
 import { semAcento } from './agrupar.mjs';
 
 export const JANELA_PLAGIO = 10;
+// Nomes, datas e números não têm como ser reescritos: o trecho igual só conta como cópia com este mínimo de
+// palavras próprias do texto. Conferido com 2.443 frases já publicadas (12 palavras ou mais): copiadas inteiras, só 1 passaria.
+const MIN_PALAVRAS_PROPRIAS = 4;
+const JANELA_SEMPRE_COPIA = 14; // deste tamanho em diante, qualquer trecho igual reprova
 
 export function palavrasNormalizadas(texto) {
   return semAcento(String(texto).toLowerCase())
@@ -21,15 +25,47 @@ function ngramas(palavras, n) {
   return out;
 }
 
-/** Retorna o primeiro trecho de `n` palavras idênticas entre `gerado` e qualquer texto de `fontes`, ou null. */
+const PALAVRAS_DE_LIGACAO = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem sob sobre ' +
+  'ate entre ao aos e ou que se como mais menos ja nao foi ser sao era esta seu sua seus suas ' +
+  'the of and to in on at for with from by as is are was were be an it its that this or').split(' '));
+const MESES = new Set('janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '));
+
+/** Palavras normalizadas do texto e, para cada uma, se é própria dele (nem nome, nem data, nem número, nem ligação). */
+function marcarPalavras(texto) {
+  const palavras = [];
+  const proprias = [];
+  let inicioDeFrase = true;
+  for (const [trecho] of String(texto).matchAll(/[\p{L}\p{M}\p{N}]+|[.!?:\n]/gu)) {
+    if (/^[.!?:\n]$/.test(trecho)) {
+      inicioDeFrase = true;
+      continue;
+    }
+    const nome = !inicioDeFrase && /^\p{Lu}/u.test(trecho);
+    for (const p of palavrasNormalizadas(trecho)) {
+      palavras.push(p);
+      proprias.push(!nome && p.length > 1 && !/\d/.test(p) && !PALAVRAS_DE_LIGACAO.has(p) && !MESES.has(p));
+    }
+    inicioDeFrase = false;
+  }
+  return { palavras, proprias };
+}
+
+/**
+ * Retorna o primeiro trecho de `n` palavras idênticas entre `gerado` e qualquer texto de `fontes`, ou null.
+ * Trecho feito quase só de nomes, datas e números não conta, a menos que chegue a JANELA_SEMPRE_COPIA palavras.
+ */
 export function acharTrechoCopiado(gerado, fontes, n = JANELA_PLAGIO) {
   const base = new Set();
   for (const f of fontes) for (const g of ngramas(palavrasNormalizadas(f), n)) base.add(g);
   for (const campo of gerado) {
-    const p = palavrasNormalizadas(campo);
+    const { palavras: p, proprias } = marcarPalavras(campo);
+    let seguidos = 0;
     for (let i = 0; i + n <= p.length; i++) {
       const g = p.slice(i, i + n).join(' ');
-      if (base.has(g)) return g;
+      seguidos = base.has(g) ? seguidos + 1 : 0;
+      if (!seguidos) continue;
+      if (seguidos + n - 1 >= JANELA_SEMPRE_COPIA) return p.slice(i - seguidos + 1, i + n).join(' ');
+      if (proprias.slice(i, i + n).filter(Boolean).length >= MIN_PALAVRAS_PROPRIAS) return g;
     }
   }
   return null;

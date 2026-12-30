@@ -474,7 +474,7 @@ async function publicarStory({ ig, redis, env, agora, site, fetchFn, esperar, sl
     const storyId = await ig.executar(async (cliente) => {
       const container = await cliente.criarStory(`${site}/api/caderno/ig/${slug}.story.jpg`);
       await cliente.aguardarContainer(container, { esperar });
-      return cliente.publicar(container);
+      return cliente.publicar(container, { esperar });
     });
     publicado = true; // daqui em diante a trava fica até expirar: o story já está no ar
     const quando = new Date(agora).toISOString();
@@ -553,7 +553,7 @@ async function publicarNoticiaCarrossel(ctx, slug, { storyJaFeito = false } = {}
       for (const id of filhos) await cliente.aguardarContainer(id, { esperar });
       const carrossel = await cliente.criarCarrossel(filhos, legenda);
       await cliente.aguardarContainer(carrossel, { esperar });
-      return cliente.publicar(carrossel);
+      return cliente.publicar(carrossel, { esperar });
     });
 
     // Marca imediatamente após publicar, para nunca duplicar. Com story a fazer, ele fica
@@ -788,7 +788,7 @@ async function fluxoReel(ctx) {
       const { id, uri } = await cliente.criarReel({ legenda, trial });
       await cliente.enviarVideo(id, await readFile(video.arquivo), uri);
       await cliente.aguardarContainer(id, { esperar, tentativas: 60, intervaloMs: 5000 });
-      return cliente.publicar(id);
+      return cliente.publicar(id, { esperar });
     });
     publicado = true;
     await redis.set(chaveReel(slug), JSON.stringify({
