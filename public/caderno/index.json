@@ -1,8 +1,81 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-30T09:09:27.647Z",
-  "proximaAtualizacao": "2026-12-30T13:05:00.000Z",
+  "atualizadoEm": "2026-12-30T19:17:29.345Z",
+  "proximaAtualizacao": "2026-12-30T23:05:00.000Z",
   "posts": [
+    {
+      "slug": "google-sofre-invasao-no-natal-e-tem-codigos-do-gemini-roubados-20261230",
+      "titulo": "Google sofre invasão no Natal e tem códigos do Gemini roubados",
+      "subtitulo": "Hacker aproveitou falha em credencial de funcionário para copiar arquivos de inteligência artificial durante as festividades",
+      "resumo": "O Google confirmou que um invasor acessou um ambiente isolado de testes na nuvem entre os dias 24 e 25 de dezembro e copiou códigos dos modelos Gemini 4 Hydrogen e Carbon.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "inteligência artificial",
+        "segurança digital",
+        "gemini",
+        "hacker"
+      ],
+      "publicadoEm": "2026-12-30T19:17:29.345Z",
+      "tempoLeitura": 3,
+      "destaque": 13.5,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/06/capas-google-gemini-2026-4-1536x864.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/inteligencia-artificial/hackers-invadem-google-no-natal-e-roubam-codigo-de-modelos-do-gemini"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/surpresa-natalina-hacker-invade-google-e-rouba-codigo-do-gemini"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/30/pro/retrospectiva-google-2026"
+        }
+      ],
+      "chave": [
+        "google",
+        "gemini",
+        "codigo",
+        "surpresa",
+        "natalina",
+        "hacker",
+        "invade",
+        "rouba",
+        "hackers",
+        "invadem",
+        "natal",
+        "roubam",
+        "modelos",
+        "pelo",
+        "retrovisor",
+        "2026",
+        "amplia",
+        "evita",
+        "venda",
+        "negocio",
+        "anuncios",
+        "muda",
+        "comando",
+        "deepmind"
+      ],
+      "entidades": [
+        "google",
+        "gemini",
+        "natal",
+        "retrovisor",
+        "deepmind"
+      ],
+      "urls": [
+        "https://canaltech.com.br/inteligencia-artificial/hackers-invadem-google-no-natal-e-roubam-codigo-de-modelos-do-gemini",
+        "https://tecnoblog.net/noticias/surpresa-natalina-hacker-invade-google-e-rouba-codigo-do-gemini",
+        "https://olhardigital.com.br/2026/12/30/pro/retrospectiva-google-2026"
+      ]
+    },
     {
       "slug": "audio-vazado-expoe-falas-polemicas-do-chefe-de-ia-da-meta-sobre-o-20261230",
       "titulo": "Áudio vazado expõe falas polêmicas do chefe de IA da Meta sobre o futuro do trabalho",
