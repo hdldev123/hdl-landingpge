@@ -19,7 +19,7 @@ export const TEMAS = Object.freeze({
   brasil: 'Brasil (bandeira)',
   junina: 'Festa junina (fogueira)',
   festa: 'Comemoração (presente)',
-  hdl: 'HDL (escadinha do logo)',
+  hdl: 'HDL (tecnologia)',
 });
 
 const fixa = (dia, mes) => ({ tipo: 'fixa', dia, mes });
