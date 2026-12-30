@@ -5,6 +5,11 @@ import { TIMEOUT_MS, chamar, ehOpenRouter, modeloPadrao, modeloReserva, modelosE
 
 export const CATEGORIAS = ['ia', 'seguranca', 'desenvolvimento', 'nuvem', 'hardware', 'mobile', 'negocios', 'ciencia'];
 
+// O tamanho vem da quantidade de parágrafos (todos os modelos escrevem perto de 60 palavras em cada um). O modelo
+// reserva fazia 6 e ficava abaixo do mínimo, mesmo com o tamanho pedido no texto; aqui o formato obriga.
+const MIN_SECOES = 4;
+const MIN_PARAGRAFOS = 2;
+
 export const SCHEMA = {
   type: 'object',
   properties: {
@@ -18,11 +23,12 @@ export const SCHEMA = {
     pontosChave: { type: 'array', items: { type: 'string' } },
     secoes: {
       type: 'array',
+      minItems: MIN_SECOES,
       items: {
         type: 'object',
         properties: {
           titulo: { type: 'string' },
-          paragrafos: { type: 'array', items: { type: 'string' } },
+          paragrafos: { type: 'array', minItems: MIN_PARAGRAFOS, items: { type: 'string' } },
         },
         required: ['titulo', 'paragrafos'],
         additionalProperties: false,
@@ -46,8 +52,8 @@ Regras obrigatórias:
 3. Quando as fontes divergirem em algum ponto, diga isso de forma explícita no texto.
 4. Citação direta: no máximo uma, curta, sempre atribuída a quem falou. Prefira paráfrase.
 5. Tom jornalístico claro e direto, sem sensacionalismo, sem clickbait, sem emojis, sem Markdown e sem HTML. Texto puro.
-6. Estrutura: a primeira seção é o lide, com titulo vazio (""). Depois, de 2 a 4 seções com intertítulos curtos e informativos. Cada seção tem de 1 a 4 parágrafos. Termine com o campo porQueImporta: um parágrafo sobre o impacto prático para empresas, desenvolvedores e usuários no Brasil, sem prometer nada que as fontes não sustentem.
-7. Tamanho: entre 450 e 1100 palavras no total (seções + porQueImporta); texto curto é reprovado. Para chegar lá, escreva de 7 a 10 parágrafos de 60 a 90 palavras (3 a 5 frases cada), desenvolvendo os fatos, números e contexto que estão nas fontes, sem repetir ideias.
+6. Estrutura: a primeira seção é o lide, com titulo vazio (""). Depois, 3 ou 4 seções com intertítulos curtos e informativos. Cada seção, inclusive o lide, tem de 2 a 4 parágrafos. Termine com o campo porQueImporta: um parágrafo sobre o impacto prático para empresas, desenvolvedores e usuários no Brasil, sem prometer nada que as fontes não sustentem.
+7. Tamanho: entre 450 e 1100 palavras no total (seções + porQueImporta); texto curto é reprovado. Para chegar lá, escreva de 8 a 10 parágrafos de 60 a 90 palavras (3 a 5 frases cada), desenvolvendo os fatos, números e contexto que estão nas fontes, sem repetir ideias.
 8. Limites de campo: titulo de 20 a 120 caracteres; subtitulo de 40 a 220; resumo de 80 a 320 (usado em cards e meta description); de 3 a 5 pontosChave (frases curtas); de 2 a 6 tags curtas em minúsculas.
 9. Não mencione links nem URLs no texto. As fontes serão listadas pelo sistema. Em fontesUsadas, informe os índices das fontes que de fato embasaram o texto.
 10. ACENTUAÇÃO OBRIGATÓRIA: escreva em português do Brasil com ortografia completa e correta, incluindo TODOS os acentos (á, à, â, ã, é, ê, í, ó, ô, õ, ú) e a cedilha (ç), em todos os campos: titulo, subtitulo, resumo, pontosChave, intertítulos, parágrafos, porQueImporta e tags. Nunca remova acentos e nunca use escapes \\uXXXX no lugar das letras. Exemplo: escreva "após", "pressão", "política", "liderança" — e NÃO "apos", "pressao", "politica", "lideranca".
