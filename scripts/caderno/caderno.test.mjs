@@ -8,7 +8,7 @@ import { tokens, entidades, jaccard, agrupar, scoreCluster, jaPublicado, chaveDo
 import { gerarSlug, proximaAtualizacao, publicarPost, SLUG_RE } from './publicar.mjs';
 import { validar, limparTextoInstagram, acharTrechoCopiado, acentuadosPor100, apararResumo, MAX_RESUMO, MOTIVO_SEM_ACENTO, MOTIVO_MOJIBAKE } from './validar.mjs';
 import { repararMojibake, repararMojibakeProfundo } from './texto.mjs';
-import { redigir, ErroRodada, montarConteudoUsuario, SISTEMA, SCHEMA } from './redigir.mjs';
+import { avisoReforco, redigir, ErroRodada, montarConteudoUsuario, SISTEMA, SCHEMA } from './redigir.mjs';
 import { avisoSemNoticia, lerArgs, portaoDeRitmo, maximoDaRodada, INTERVALO_MIN_MS } from './coletar.mjs';
 import { modelosExtras, nomeValido } from './modelos.mjs';
 import { FONTES } from './fontes.mjs';
@@ -287,6 +287,27 @@ test('validar: texto sem acentos é rejeitado com o motivo certo', () => {
   const v = validar(d, []);
   assert.equal(v.ok, false);
   assert.deepEqual(v.erros, [MOTIVO_SEM_ACENTO]);
+});
+
+test('anti-plágio: nomes, datas e números iguais aos da fonte não são cópia', () => {
+  const fonte = 'A invasão ocorreu nos dias 24 e 25 de dezembro em um servidor. O grupo levou parte de códigos do Gemini 4 Hydrogen e do Gemini 4 Carbon. '
+    + 'O celular caiu de R$ 6.499 para R$ 5.549 no Magalu. Estudantes da Universidade Técnica de Viena (TU Wien), na Áustria, conseguiram invadir a antena da empresa sem abrir o aparelho.';
+  for (const livre of [
+    'Segundo a empresa, a invasão ocorreu nos dias 24 e 25 de dezembro em um sistema interno.',
+    'Entre os arquivos há trechos de códigos do Gemini 4 Hydrogen e do Gemini 4 Carbon.',
+    'O preço foi de R$ 6.499 para R$ 5.549 no Magalu.',
+    'Pesquisadores da Universidade Técnica de Viena (TU Wien), na Áustria, conseguiram o acesso.',
+  ]) assert.equal(acharTrechoCopiado([livre], [fonte]), null, livre);
+  assert.ok(acharTrechoCopiado(['Eles conseguiram invadir a antena da empresa sem abrir o aparelho'], [fonte]));
+  // 14 palavras iguais reprovam, mesmo só com nomes e números.
+  const longa = 'O grupo levou códigos do Gemini 4 Hydrogen e do Gemini 4 Carbon e do Gemini 3 Pro em 24 de dezembro';
+  assert.match(acharTrechoCopiado([longa], [longa]) || '', /^\S+( \S+){9,}$/);
+});
+
+test('avisoReforco: texto curto e cópia ganham a instrução do que fazer', () => {
+  assert.match(avisoReforco(['texto: 309 palavras (esperado 350–1500)']), /ficou curto/);
+  assert.doesNotMatch(avisoReforco(['texto: 1600 palavras (esperado 350–1500)']), /ficou curto/);
+  assert.match(avisoReforco(['anti-plágio: sequência de 10+ palavras idênticas a uma fonte ("x")']), /mude a ordem da frase/);
 });
 
 test('anti-plágio: 10+ palavras idênticas reprovam; 9 passam', () => {

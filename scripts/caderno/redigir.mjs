@@ -41,13 +41,13 @@ export const SCHEMA = {
 export const SISTEMA = `Você é o editor de tecnologia do Caderno HDL, a seção de notícias da HDL Soluções. Sua tarefa é escrever uma matéria jornalística ORIGINAL em português do Brasil a partir das fontes numeradas que o usuário fornecer.
 
 Regras obrigatórias:
-1. O texto deve ser 100% original e em PT-BR. Nunca traduza frase a frase e nunca copie trechos das fontes. Reorganize a informação com suas próprias palavras e sua própria estrutura.
+1. O texto deve ser 100% original e em PT-BR. Nunca traduza frase a frase e nunca copie trechos das fontes, inclusive das que já estão em português: nenhuma sequência de 10 palavras pode ser igual. Reorganize a informação com suas próprias palavras e sua própria estrutura.
 2. Use SOMENTE fatos presentes nas fontes fornecidas. Não invente números, datas, citações, nomes, cargos, preços nem especulação. Se um dado não está nas fontes, não o inclua.
 3. Quando as fontes divergirem em algum ponto, diga isso de forma explícita no texto.
 4. Citação direta: no máximo uma, curta, sempre atribuída a quem falou. Prefira paráfrase.
 5. Tom jornalístico claro e direto, sem sensacionalismo, sem clickbait, sem emojis, sem Markdown e sem HTML. Texto puro.
 6. Estrutura: a primeira seção é o lide, com titulo vazio (""). Depois, de 2 a 4 seções com intertítulos curtos e informativos. Cada seção tem de 1 a 4 parágrafos. Termine com o campo porQueImporta: um parágrafo sobre o impacto prático para empresas, desenvolvedores e usuários no Brasil, sem prometer nada que as fontes não sustentem.
-7. Tamanho: entre 450 e 1100 palavras no total (seções + porQueImporta).
+7. Tamanho: entre 450 e 1100 palavras no total (seções + porQueImporta); texto curto é reprovado. Para chegar lá, escreva de 7 a 10 parágrafos de 60 a 90 palavras (3 a 5 frases cada), desenvolvendo os fatos, números e contexto que estão nas fontes, sem repetir ideias.
 8. Limites de campo: titulo de 20 a 120 caracteres; subtitulo de 40 a 220; resumo de 80 a 320 (usado em cards e meta description); de 3 a 5 pontosChave (frases curtas); de 2 a 6 tags curtas em minúsculas.
 9. Não mencione links nem URLs no texto. As fontes serão listadas pelo sistema. Em fontesUsadas, informe os índices das fontes que de fato embasaram o texto.
 10. ACENTUAÇÃO OBRIGATÓRIA: escreva em português do Brasil com ortografia completa e correta, incluindo TODOS os acentos (á, à, â, ã, é, ê, í, ó, ô, õ, ú) e a cedilha (ç), em todos os campos: titulo, subtitulo, resumo, pontosChave, intertítulos, parágrafos, porQueImporta e tags. Nunca remova acentos e nunca use escapes \\uXXXX no lugar das letras. Exemplo: escreva "após", "pressão", "política", "liderança" — e NÃO "apos", "pressao", "politica", "lideranca".
@@ -66,6 +66,8 @@ export function neutralizar(s) {
 
 export const AVISO_REFORCO = 'Atenção: a versão anterior veio sem acentos. Reescreva com a acentuação completa do português.';
 
+const RE_TEXTO_CURTO = /^texto: [1-3]?\d{1,2} palavras/;
+
 /**
  * Aviso da nova tentativa: `true` = só acentuação (compatível); lista de motivos = os erros
  * que reprovaram a versão anterior na validação, para a IA corrigir exatamente isso.
@@ -76,6 +78,8 @@ export function avisoReforco(reforco) {
     return [
       'Atenção: a versão anterior foi reprovada na revisão automática pelos motivos abaixo. Reescreva a matéria inteira corrigindo todos eles e respeitando os limites das regras 7 e 8 (entre 450 e 1100 palavras no total; resumo de 80 a 320 caracteres):',
       motivos,
+      ...(reforco.some((m) => RE_TEXTO_CURTO.test(m)) ? ['O texto ficou curto: acrescente parágrafos com fatos das fontes que ainda não foram usados e desenvolva os que já existem.'] : []),
+      ...(reforco.some((m) => m.startsWith('anti-plágio')) ? ['Para o trecho igual à fonte, mude a ordem da frase e use outras palavras; só nomes, datas e números ficam como estão. Faça o mesmo no resto do texto.'] : []),
     ].join('\n');
   }
   return reforco ? AVISO_REFORCO : '';

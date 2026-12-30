@@ -15,7 +15,11 @@ trecho do Deezer) ou uma ressalva do robô.
 
 **Coleta de notícias:** uma rodada sem notícia não avisa, porque a seguinte costuma resolver. O aviso sai quando o
 site passa 6 horas do horário de coleta sem notícia nova (com intervalo longo no CMS, 2h30 depois do intervalo), com
-o último motivo. Chave ou configuração recusada avisa na hora.
+o último motivo. Chave ou configuração recusada avisa na hora. Fonte de notícias que falha é tentada de novo na mesma
+rodada e só avisa se ficar 24 horas seguidas sem responder. Assunto reprovado em 2 rodadas vai para o fim da fila por
+6 horas (`scripts/caderno/memoria.mjs`).
+
+**Instagram:** quando a Meta ainda não liberou a mídia (código 9007), o robô espera e repete por até 2 minutos antes de avisar.
 
 Não avisam: dado inválido, limite de tentativas, página que não existe, internet do visitante (só o formulário de
 contato avisa, como alerta), extensões do
@@ -82,14 +86,15 @@ A coleta tenta, nesta ordem, até um texto passar na revisão automática (`scri
 |---|---|---|
 | Principal | `gemini-3.8-flash` | `CADERNO_MODELO` |
 | Reserva | `gemini-3.5-flash-lite` | `CADERNO_MODELO_RESERVA` |
-| Extras | `gemini-4-hydrogen`, `gemini-helium`, `openrouter:z-ai/glm-5.3:free` | `CADERNO_MODELOS_EXTRAS` (separados por vírgula; `nenhum` desliga) |
+| Extras | `gemini-helium`, `gemini-4-hydrogen`, `openrouter:z-ai/glm-5.3:free` | `CADERNO_MODELOS_EXTRAS` (separados por vírgula; `nenhum` desliga) |
 
 - Todos têm plano gratuito. Do OpenRouter, só nomes terminados em `:free` são aceitos.
 - O modelo do OpenRouter precisa do secret `OPENROUTER_API_KEY`; sem ele, fica fora da fila. Ele cobre uma queda
   geral do Google.
 - Modelo sem resposta em 2 minutos ou sem cota sai da fila até o fim da rodada. Texto reprovado é reescrito
   por outro modelo; só o principal ganha uma segunda chance, porque costuma corrigir bem.
-- A revisão automática confere tamanho, acentos, cópia das fontes, parágrafo cortado, frase repetida e idioma. Ela não
+- A revisão automática confere tamanho, acentos, cópia das fontes, parágrafo cortado, frase repetida e idioma. Na cópia, trecho igual
+  feito quase só de nomes, datas e números não conta, a menos que tenha 14 palavras ou mais. Ela não
   confere se os fatos estão certos.
 - Antes de trocar um modelo, compare os textos: *Actions › Caderno HDL — coleta de notícias › Run workflow*, com
   **modelos_previa** marcado. Nada é publicado; os textos ficam no arquivo da execução.

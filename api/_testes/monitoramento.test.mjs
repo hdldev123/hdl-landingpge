@@ -112,8 +112,9 @@ test('robô com falha avisa o motivo do log, com o link da execução, antes de 
 
 test('rodada boa não avisa; com ressalva gera alerta; exceção que sai com 0 é erro', async () => {
   assert.deepEqual(await rodada({ log: ['tudo certo'] }), [0]);
-  const [alerta] = await rodada({ log: ['[falha] The Register: HTTP 403', 'fim'] });
-  assert.deepEqual([alerta.motivo, alerta.nivel], ['A fonte de notícias The Register não respondeu (HTTP 403).', 'warning']);
+  assert.deepEqual(await rodada({ log: ['[falha] The Register: HTTP 403', 'fim'] }), [0]); // falha passageira de fonte
+  const [alerta] = await rodada({ log: ['AVISO: radar não atualizado: x', 'fim'] });
+  assert.deepEqual([alerta.motivo, alerta.nivel], ['radar não atualizado: x', 'warning']);
   const [queda] = await rodada({ erro: new Error('caiu') });
   assert.deepEqual([queda.motivo.message, queda.nivel], ['caiu', 'error']);
   const [calado] = await rodada({ codigo: 2 });
@@ -121,9 +122,12 @@ test('rodada boa não avisa; com ressalva gera alerta; exceção que sai com 0 �
 });
 
 test('cada ressalva diferente vira um alerta, e as fontes vêm por último', async () => {
-  const log = ['[falha] G1: timeout', 'AVISO: radar não atualizado: x', 'AVISO: radar não atualizado: x'];
+  const fontes = ['Wired', 'Verge', 'BBC'].map((f) => `AVISO: a fonte de notícias ${f} não responde há 30 h (HTTP 403).`);
+  const cheio = await rodada({ log: [...fontes, 'AVISO: radar não atualizado: x', 'AVISO: o Caderno está há 9 h sem notícia nova.'] });
+  assert.deepEqual(cheio.slice(0, 2).map((r) => r.motivo), ['radar não atualizado: x', 'o Caderno está há 9 h sem notícia nova.']);
+  const log = ['AVISO: a fonte de notícias G1 não responde há 25 h (timeout).', 'AVISO: radar não atualizado: x', 'AVISO: radar não atualizado: x'];
   const [a, b, saida] = await rodada({ log });
-  assert.deepEqual([a.motivo, b.motivo, saida], ['radar não atualizado: x', 'A fonte de notícias G1 não respondeu (timeout).', 0]);
+  assert.deepEqual([a.motivo, b.motivo, saida], ['radar não atualizado: x', 'a fonte de notícias G1 não responde há 25 h (timeout).', 0]);
 });
 
 test('a mesma ressalva em outra notícia cai no mesmo item', async () => {

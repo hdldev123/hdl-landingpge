@@ -6,7 +6,7 @@ import { reportarErro } from '../../api/_lib/monitoramento.js';
 const MAX_LINHAS = 500; // a coleta escreve muito; o aviso leva só as últimas (ver avisos.js)
 const GRAVE = /^(?:ERRO\b|Falha inesperada)/;
 const RESSALVA = /^AVISO:/;
-const FONTE_FORA = /^\[falha\] (.+?): (.+)$/; // escrita pela coleta
+const FONTE_FORA = /^AVISO: a fonte de notícias /; // escrita por memoria.mjs
 const MAX_RESSALVAS = 3;
 const NOME_DE_SEGREDO = /KEY|TOKEN|SECRET|SENHA|SALT/;
 const linhas = [];
@@ -38,12 +38,10 @@ function linkDaExecucao(env) {
 // O mesmo problema em outra notícia ou outro horário cai no mesmo item do Sentry.
 const semVariacao = (texto) => texto.replace(/"[^"]*"/g, '""').replace(/\([^)]*\)/g, '()').replace(/\d+/g, '0');
 
-// Uma por problema diferente; fonte fora do ar vem por último, porque é a mais comum e a menos grave.
+// Uma por problema diferente; fonte fora do ar vem por último, porque é a menos grave.
 function listarRessalvas(registro) {
-  const textos = [
-    ...registro.filter((l) => RESSALVA.test(l)),
-    ...registro.flatMap((l) => { const m = l.match(FONTE_FORA); return m ? [`A fonte de notícias ${m[1]} não respondeu (${m[2]}).`] : []; }),
-  ];
+  const todas = registro.filter((l) => RESSALVA.test(l));
+  const textos = [...todas.filter((l) => !FONTE_FORA.test(l)), ...todas.filter((l) => FONTE_FORA.test(l))];
   return [...new Map(textos.map((t) => [semVariacao(t), t])).values()].slice(0, MAX_RESSALVAS);
 }
 

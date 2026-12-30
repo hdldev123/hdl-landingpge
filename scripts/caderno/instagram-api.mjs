@@ -11,6 +11,9 @@ const TIMEOUT_MS = 30000;
 const TIMEOUT_UPLOAD_MS = 120000;
 const HOST_UPLOAD = 'https://rupload.facebook.com';
 const LIMITE_ALT_TEXT = 1000;
+// 9007: a mídia ainda não foi liberada, mesmo com o container FINISHED. Nada foi publicado, então repetir é seguro.
+const MIDIA_NAO_LIBERADA = 9007;
+const ESPERAS_LIBERACAO_MS = [10_000, 20_000, 30_000, 60_000];
 
 export class ErroInstagram extends Error {
   constructor({ status = 0, codigo = null, mensagem = 'Erro desconhecido' } = {}) {
@@ -210,10 +213,23 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
       throw new ErroInstagram({ status: 0, mensagem: `Container ${containerId} não ficou pronto a tempo (último estado: ${ultimo?.status_code || 'desconhecido'}).` });
     },
 
-    async publicar(creationId) {
+    /** Publica o container. Se o Instagram ainda não liberou a mídia (9007), espera e repete por até 2 minutos. */
+    async publicar(creationId, { esperar = dormir } = {}) {
       const id = await resolverUserId();
-      const r = await chamar('POST', `${base}/${id}/media_publish`, { params: { creation_id: creationId } });
-      if (r?.config_issue) {
+      let r;
+      for (let i = 0; ; i++) {
+        try {
+          r = await chamar('POST', `${base}/${id}/media_publish`, { params: { creation_id: creationId } });
+          break;
+        } catch (e) {
+          if (e.codigo !== MIDIA_NAO_LIBERADA || i >= ESPERAS_LIBERACAO_MS.length) throw e;
+          console.warn(`  Instagram ainda não liberou a mídia (9007); nova tentativa em ${ESPERAS_LIBERACAO_MS[i] / 1000} s.`);
+          await esperar(ESPERAS_LIBERACAO_MS[i]);
+        }
+      }
+      // Status 0, como nas falhas de rede: o post pode ter saído, então ninguém deve repetir sozinho.
+      if (!r?.id) throw new ErroInstagram({ status: 0, mensagem: 'O Instagram aceitou a publicação, mas não devolveu o número do post. Confira no app.' });
+      if (r.config_issue) {
         // Sucesso parcial: a mídia está publicada, então o aviso nunca pode quebrar o fluxo.
         let texto = `AVISO: o Instagram publicou a mídia ${r.id}, mas respondeu config_issue=${r.config_issue}.`;
         if (r.config_issue === 'CAPTION_NOT_ATTACHED') texto += ' O post saiu sem legenda: edite a legenda pelo app.';
