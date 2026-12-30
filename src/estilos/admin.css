@@ -1247,8 +1247,19 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 .adm-data-acoes { flex-wrap: nowrap; }
 .adm-data-acoes .adm-botao { flex: none; white-space: nowrap; }
 .adm-tabela th.adm-data-quebra { min-width: 100px; white-space: normal; }
-.adm-data-editor { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
-.adm-data-editor > .adm-modal-acoes { grid-column: 1 / -1; }
+/* Os botões ficam fora das colunas: a prévia fixa não pode descer até eles. */
+.adm-data-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
+.adm-data-editor > .adm-modal-acoes {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 20px -20px -20px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--adm-borda);
+  background: var(--adm-cartao);
+}
+/* Quem navega pelo teclado não perde o campo atrás dos botões. */
+.adm-modal:has(.adm-data-editor) { scroll-padding-bottom: 84px; }
 .adm-data-regra { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .adm-data-previa { display: grid; gap: 8px; justify-items: start; }
 .adm-data-previa img, .adm-data-previa-vazia { width: 100%; max-width: 270px; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--adm-borda); border-radius: 12px; }
@@ -1261,4 +1272,7 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 .adm-data-mudar-itens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px 16px; align-items: start; }
 .adm-data-mudar-item { display: grid; gap: 4px; }
 .adm-data-enquadrar { display: grid; gap: 4px; width: 100%; max-width: 270px; }
-@media (max-width: 760px) { .adm-data-editor { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .adm-data-colunas { grid-template-columns: minmax(0, 1fr); }
+  .adm-data-editor > .adm-modal-acoes .adm-botao { flex: 1 1 0; }
+}

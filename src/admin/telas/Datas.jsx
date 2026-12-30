@@ -426,39 +426,41 @@ function Editor({ inicial, salvando, setSalvando, aoSalvar, aoFechar }) {
 
   return (
     <form className="adm-data-editor" onSubmit={submeter} noValidate>
-      {/* Durante o envio, o que mudasse aqui se perderia. */}
-      <div className="adm-formulario" inert={salvando ? '' : undefined}>
-        {erroGeral && <Mensagem tipo="erro"><p>{erroGeral}</p></Mensagem>}
-        <Campo id="adm-dt-nome" rotulo="Nome da data" ajuda="Aparece no selo, no alto da arte." erros={erros.nome}>{texto('nome')}</Campo>
-        <CamposRegra regra={form.regra} onChange={mudar('regra')} erros={erros.regra} />
-        <Campo id="adm-dt-hora" rotulo="Horário do story (Brasília)" erros={erros.hora}>
-          {(props) => (
-            <select {...props} value={form.hora} onChange={(e) => mudar('hora')(Number(e.target.value))}>
-              {horasDoDia().slice(0, LIMITES_DATAS.hora + 1).map((h) => <option key={h} value={h}>{rotuloHora(h)}</option>)}
-            </select>
-          )}
-        </Campo>
-        <Campo id="adm-dt-tema" rotulo="Tema da arte" erros={erros.tema}>
-          {(props) => (
-            <select {...props} value={form.tema} onChange={(e) => mudarTema(e.target.value)}>
-              {Object.entries(TEMAS).map(([v, rotulo]) => <option key={v} value={v}>{rotulo}</option>)}
-            </select>
-          )}
-        </Campo>
-        <Campo id="adm-dt-titulo" rotulo="Título" rico ajuda="Editor com formatação: selecione um trecho e clique em Cor de destaque, ou digite *assim*. Sem cor marcada, a última palavra sai colorida." erros={erros.titulo}>
-          {(props) => <EditorRico {...props} valor={form.titulo} maximo={LIMITES_DATAS.titulo} onChange={mudar('titulo')} soCor />}
-        </Campo>
-        <Campo id="adm-dt-texto" rotulo="Mensagem" rico ajuda="Editor com formatação: selecione um trecho e use os botões, ou digite **negrito** e *cor de destaque*. Emojis não aparecem na arte." erros={erros.texto}>
-          {(props) => <EditorRico {...props} valor={form.texto} maximo={LIMITES_DATAS.texto} linhas={3} onChange={mudar('texto')} />}
-        </Campo>
-        <label className="adm-check" htmlFor="adm-dt-ativo">
-          <input id="adm-dt-ativo" type="checkbox" checked={form.ativo} onChange={(e) => mudar('ativo')(e.target.checked)} />
-          <span className="adm-check-caixa" aria-hidden="true" />
-          <span>Publicar o story automaticamente nesta data</span>
-        </label>
-        {gerador.escolhas && !usaImagem && <PerguntasArte tema={form.tema} escolhas={gerador.escolhas} erro={gerador.erro} onChange={gerador.escolher} />}
+      <div className="adm-data-colunas">
+        {/* Durante o envio, o que mudasse aqui se perderia. */}
+        <div className="adm-formulario" inert={salvando ? '' : undefined}>
+          {erroGeral && <Mensagem tipo="erro"><p>{erroGeral}</p></Mensagem>}
+          <Campo id="adm-dt-nome" rotulo="Nome da data" ajuda="Aparece no selo, no alto da arte." erros={erros.nome}>{texto('nome')}</Campo>
+          <CamposRegra regra={form.regra} onChange={mudar('regra')} erros={erros.regra} />
+          <Campo id="adm-dt-hora" rotulo="Horário do story (Brasília)" erros={erros.hora}>
+            {(props) => (
+              <select {...props} value={form.hora} onChange={(e) => mudar('hora')(Number(e.target.value))}>
+                {horasDoDia().slice(0, LIMITES_DATAS.hora + 1).map((h) => <option key={h} value={h}>{rotuloHora(h)}</option>)}
+              </select>
+            )}
+          </Campo>
+          <Campo id="adm-dt-tema" rotulo="Tema da arte" erros={erros.tema}>
+            {(props) => (
+              <select {...props} value={form.tema} onChange={(e) => mudarTema(e.target.value)}>
+                {Object.entries(TEMAS).map(([v, rotulo]) => <option key={v} value={v}>{rotulo}</option>)}
+              </select>
+            )}
+          </Campo>
+          <Campo id="adm-dt-titulo" rotulo="Título" rico ajuda="Editor com formatação: selecione um trecho e clique em Cor de destaque, ou digite *assim*. Sem cor marcada, a última palavra sai colorida." erros={erros.titulo}>
+            {(props) => <EditorRico {...props} valor={form.titulo} maximo={LIMITES_DATAS.titulo} onChange={mudar('titulo')} soCor />}
+          </Campo>
+          <Campo id="adm-dt-texto" rotulo="Mensagem" rico ajuda="Editor com formatação: selecione um trecho e use os botões, ou digite **negrito** e *cor de destaque*. Emojis não aparecem na arte." erros={erros.texto}>
+            {(props) => <EditorRico {...props} valor={form.texto} maximo={LIMITES_DATAS.texto} linhas={3} onChange={mudar('texto')} />}
+          </Campo>
+          <label className="adm-check" htmlFor="adm-dt-ativo">
+            <input id="adm-dt-ativo" type="checkbox" checked={form.ativo} onChange={(e) => mudar('ativo')(e.target.checked)} />
+            <span className="adm-check-caixa" aria-hidden="true" />
+            <span>Publicar o story automaticamente nesta data</span>
+          </label>
+          {gerador.escolhas && !usaImagem && <PerguntasArte tema={form.tema} escolhas={gerador.escolhas} erro={gerador.erro} onChange={gerador.escolher} />}
+        </div>
+        <Previa form={form} mudar={mudar} imagem={imagem} gerador={gerador} travada={salvando} erroImagem={[...(erros.imagem || []), ...(erros.arte || [])].join(' ')} />
       </div>
-      <Previa form={form} mudar={mudar} imagem={imagem} gerador={gerador} travada={salvando} erroImagem={[...(erros.imagem || []), ...(erros.arte || [])].join(' ')} />
       <div className="adm-modal-acoes">
         <button type="button" className="adm-botao adm-botao--secundario" disabled={salvando} onClick={aoFechar}>Cancelar</button>
         <Botao type="submit" className="adm-botao adm-botao--primario" carregando={salvando} disabled={imagem.preparando}>Salvar data</Botao>
