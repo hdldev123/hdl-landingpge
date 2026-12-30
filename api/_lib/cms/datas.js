@@ -7,6 +7,7 @@ import {
 import { horaBrt, lerConfig } from '../caderno/agenda.js';
 import { ErroHttp } from '../http.js';
 import { lerChaves } from './agendamentos.js';
+import { acharMidia } from './midia.js';
 import { lerJson, registrar } from './registro.js';
 
 const MSG_INVALIDA = 'A data tem campos inválidos.';
@@ -33,6 +34,14 @@ export async function procDatasGet({ redis, agora }) {
   return { status: 200, corpo: { hoje, instagramAtivo: config.instagram.ativo, datas } };
 }
 
+/** O story publica a imagem como ela está: precisa ser JPEG (exigência do Instagram) e da biblioteca. */
+async function conferirImagem(redis, url) {
+  if (typeof url !== 'string' || !url) return;
+  if ((await acharMidia(redis, url))?.tipo !== 'image/jpeg') {
+    throw Object.assign(new Error('Imagem inválida.'), { erros: [{ campo: 'imagem', mensagem: 'A imagem não está na biblioteca de mídia. Importe o arquivo de novo.' }] });
+  }
+}
+
 export async function procDatasPost({ redis, corpo, usuario, ipHash, agora }) {
   const log = (acao, item) => registrar(redis, {
     quem: usuario.email, acao, detalhe: `${item.nome} (${item.ativo ? 'ligada' : 'desligada'}): ${item.titulo}`, ipHash,
@@ -45,6 +54,7 @@ export async function procDatasPost({ redis, corpo, usuario, ipHash, agora }) {
   }
   if (!['salvar', 'ligar'].includes(corpo.acao)) throw new ErroHttp(400, 'Ação inválida.');
   try {
+    if (corpo.acao === 'salvar') await conferirImagem(redis, corpo.item?.imagem);
     const item = corpo.acao === 'ligar' ? await ligarData(redis, corpo.id, corpo.ativo) : await salvarData(redis, corpo.item);
     await log(corpo.acao === 'ligar' || corpo.item.id ? 'data-salvar' : 'data-criar', item);
     const marca = await redis.get(chaveDataPublicada(item.id, hojeBrt(agora).slice(0, 4)));

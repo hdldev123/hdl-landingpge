@@ -280,21 +280,24 @@ export function rodape({
 
 /**
  * Manchete com palavras de destaque. `partes` = [{ texto, destaque }]; cada palavra vira uma div
- * (flex-wrap) para colorir só os trechos marcados.
+ * (flex-wrap) para colorir só os trechos marcados. `fundoDestaque` pinta um fundo atrás deles.
+ * Palavra com só uma parte em destaque vem como { trechos: [{ texto, destaque }] }.
  */
 export function manchete(partes, {
-  tamanho, cor, corDestaque, peso = 800, altura = 1.06, espacamento = '-0.02em',
+  tamanho, cor, corDestaque, peso = 800, pesoDestaque = peso, fundoDestaque, centro = false, altura = 1.06, espacamento = '-0.02em',
 }) {
+  const trecho = (p) => div({
+    fontFamily: 'Inter',
+    fontWeight: p.destaque ? pesoDestaque : peso,
+    fontSize: tamanho,
+    lineHeight: altura,
+    letterSpacing: espacamento,
+    color: p.destaque ? corDestaque : cor,
+    ...(p.destaque && fundoDestaque ? { backgroundColor: fundoDestaque, paddingLeft: tamanho * 0.12, paddingRight: tamanho * 0.12 } : {}),
+  }, p.texto);
   return div(
-    { flexWrap: 'wrap', columnGap: Math.round(tamanho * 0.26) },
-    ...partes.map((p) => div({
-      fontFamily: 'Inter',
-      fontWeight: peso,
-      fontSize: tamanho,
-      lineHeight: altura,
-      letterSpacing: espacamento,
-      color: p.destaque ? corDestaque : cor,
-    }, p.texto)),
+    { flexWrap: 'wrap', columnGap: Math.round(tamanho * 0.26), ...(centro ? { justifyContent: 'center' } : {}) },
+    ...partes.map((p) => (p.trechos ? div({}, ...p.trechos.map(trecho)) : trecho(p))),
   );
 }
 

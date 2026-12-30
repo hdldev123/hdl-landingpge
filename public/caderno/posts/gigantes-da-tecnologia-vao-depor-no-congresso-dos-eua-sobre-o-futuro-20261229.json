@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "gigantes-da-tecnologia-vao-depor-no-congresso-dos-eua-sobre-o-futuro-20261229",
+  "titulo": "Gigantes da tecnologia vão depor no Congresso dos EUA sobre o futuro regulatório da inteligência artificial",
+  "subtitulo": "Executivos como Elon Musk, Mark Zuckerberg e Sam Altman comparecerão a uma audiência em fevereiro para discutir regras rígidas e segurança para a inteligência artificial",
+  "resumo": "Cinco principais executivos do setor de tecnologia, incluindo Elon Musk, Mark Zuckerberg e Sam Altman, prestarão depoimento ao Congresso dos Estados Unidos em fevereiro de 2027.",
+  "categoria": "ia",
+  "tags": [
+    "inteligência artificial",
+    "chatgpt",
+    "mercado de tecnologia",
+    "segurança digital"
+  ],
+  "publicadoEm": "2026-12-29T21:08:47.649Z",
+  "atualizadoEm": "2026-12-29T21:08:47.649Z",
+  "tempoLeitura": 2,
+  "palavras": 376,
+  "pontosChave": [
+    "Cinco executivos de tecnologia convocados para depor em fevereiro",
+    "Democratas assumem controle e buscam impor regras rígidas à IA",
+    "Debate envolverá segurança, impactos no emprego e custos de energia"
+  ],
+  "secoes": [
+    {
+      "titulo": "Convocação de peso no Congresso",
+      "paragrafos": [
+        "Cinco dos principais líderes da indústria global de tecnologia deverão comparecer ao Congresso dos Estados Unidos no dia 9 de fevereiro. A lista de convocados inclui Elon Musk, dono da xAI e da SpaceX, Mark Zuckerberg, da Meta, Sam Altman, CEO da OpenAI, Sundar Pichai, do Google e da Alphabet, e Dario Amodei, comandante da Anthropic.",
+        "A sessão ocorrerá na Câmara dos Representantes e será um dos primeiros grandes testes políticos após a mudança de controle nas duas casas legislativas americanas. A audiência foi anunciada por parlamentares que assumem posições de destaque com a nova composição do Congresso, trazendo para o centro do debate a necessidade de estabelecer marcos legais para o setor."
+      ]
+    },
+    {
+      "titulo": "Foco em regulamentação e segurança",
+      "paragrafos": [
+        "O principal objetivo da audiência é pressionar as empresas por salvaguardas rigorosas e discutir os riscos associados ao avanço rápido dos modelos computacionais. Parlamentares pretendem questionar os executivos sobre testes de segurança independentes, prevenção de ataques cibernéticos e proteção de dados, além de avaliar como as companhias encaram propostas de diretrizes federais.",
+        "Enquanto legisladores defendem a urgência de regras com força de lei para proteger o consumidor e a segurança nacional, as empresas do setor apresentam visões distintas sobre como essa supervisão deve ocorrer. Há divergências evidentes entre as companhias sobre o nível de abertura de modelos tecnológicos e a extensão das normas que devem ser aplicadas pelo governo."
+      ]
+    },
+    {
+      "titulo": "Impactos sociais e econômicos na mesa",
+      "paragrafos": [
+        "Além dos riscos técnicos inerentes aos sistemas avançados, a pauta da audiência incluirá discussões sobre os reflexos socioeconômicos da expansão tecnológica. Entre os pontos levantados pelos parlamentares estão a possível substituição de trabalhadores por ferramentas automatizadas, a alta concentração de mercado e a pressão exercida por grandes centros de dados sobre as redes elétricas e as comunidades vizinhas.",
+        "As preocupações com a infraestrutura física de inteligência artificial ganharam força nas eleições recentes, alimentando promessas de restrições adicionais a essas instalações. O debate sobre a infraestrutura e os custos energéticos soma-se às demandas por maior transparência e controle sobre o ritmo de inovação do mercado."
+      ]
+    }
+  ],
+  "porQueImporta": "A discussão sobre a regulação da inteligência artificial nos Estados Unidos serve de termômetro para normas globais que impactam diretamente o ecossistema de desenvolvimento, fornecedores de infraestrutura e empresas que utilizam soluções tecnológicas no Brasil, moldando os padrões de segurança e conformidade exigidos de grandes e pequenas companhias do setor.",
+  "chamada": "Executivos da IA vão depor no Congresso dos EUA",
+  "assuntosImagem": [
+    "Sam Altman",
+    "Mark Zuckerberg",
+    "Elon Musk"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/IwxB8OkQ9fwIdnP7SF68HqAOZGQ=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/P/w/SB6ZdSTwyMDZO4yehcaA/montagem-horizontal-1280x720px-47-.jpg",
+    "largura": 1280,
+    "altura": 720,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/mundo/noticia/2026/12/29/zuckerberg-altman-musk-e-outros-executivos-da-ia-prestarao-depoimento-ao-congresso-dos-eua.ghtml",
+      "titulo": "Zuckerberg, Altman, Musk e outros executivos da IA prestarão depoimento ao Congresso dos EUA",
+      "publicadoEm": "2026-12-29T17:36:00.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety",
+      "titulo": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+      "publicadoEm": "2026-12-29T18:23:59.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/29/pro/musk-altman-e-zuckerberg-vao-depor-no-congresso-dos-eua-sobre-seguranca-da-ia",
+      "titulo": "Musk, Altman e Zuckerberg vão depor no Congresso dos EUA sobre segurança da IA",
+      "publicadoEm": "2026-12-29T17:14:28.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-29T21:08:47.649Z"
+  }
+}

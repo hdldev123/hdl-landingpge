@@ -1,8 +1,592 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-27T23:03:19.878Z",
-  "proximaAtualizacao": "2026-12-28T09:05:00.000Z",
+  "atualizadoEm": "2026-12-30T09:09:27.647Z",
+  "proximaAtualizacao": "2026-12-30T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "audio-vazado-expoe-falas-polemicas-do-chefe-de-ia-da-meta-sobre-o-20261230",
+      "titulo": "Áudio vazado expõe falas polêmicas do chefe de IA da Meta sobre o futuro do trabalho",
+      "subtitulo": "Em evento privado, Alexandr Wang chamou a humanidade de estúpida, criticou modelos anteriores da big tech e previu substituição de trabalhadores.",
+      "resumo": "Gravações obtidas pelo The New York Times revelam declarações contundentes de Alexandr Wang, chefe de IA da Meta, afirmando que a inteligência artificial superará humanos nos negócios e prevendo profundas rupturas no mercado de trabalho.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "meta",
+        "alexandr wang",
+        "mercado de tecnologia",
+        "llama"
+      ],
+      "publicadoEm": "2026-12-30T09:09:27.647Z",
+      "tempoLeitura": 3,
+      "destaque": 7.45,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments"
+        }
+      ],
+      "chave": [
+        "meta",
+        "ai",
+        "chief",
+        "humans",
+        "stupid",
+        "called",
+        "predicted",
+        "post-ai",
+        "society",
+        "don",
+        "work",
+        "leaked",
+        "comments"
+      ],
+      "entidades": [
+        "meta"
+      ],
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments"
+      ]
+    },
+    {
+      "slug": "tcl-apresenta-televisor-de-115-polegadas-com-brilho-de-10-mil-nits-e-20261229",
+      "titulo": "TCL apresenta televisor de 115 polegadas com brilho de 10 mil nits e tela SQD-Mini LED",
+      "subtitulo": "Modelo topo de linha X11M traz mais de 20 mil zonas de controle de iluminação, inteligência artificial integrada e perfil fino de 32 milímetros.",
+      "resumo": "A fabricante TCL oficializou o lançamento da TV X11M na China. Com impressionantes 115 polegadas e brilho máximo de 10.000 nits, o modelo estreia a tecnologia SQD-Mini LED com controle preciso de iluminação, processamento inteligente de imagem e sistema de som ajustado pela Bang & Olufsen.",
+      "categoria": "hardware",
+      "tags": [
+        "tcl",
+        "smart tv",
+        "mini led",
+        "hardware",
+        "telas"
+      ],
+      "publicadoEm": "2026-12-30T01:04:59.768Z",
+      "tempoLeitura": 3,
+      "destaque": 9.29,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Logo_of_the_TCL_Corporation.svg/1280px-Logo_of_the_TCL_Corporation.svg.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "logo"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/eletro/tcl-lanca-tv-gigante-de-115-polegadas-com-brilho-de-10000-nits"
+        }
+      ],
+      "chave": [
+        "tv",
+        "tcl",
+        "custo-beneficio",
+        "smart",
+        "qled",
+        "55",
+        "registra",
+        "queda",
+        "superior",
+        "30",
+        "lanca",
+        "gigante",
+        "115",
+        "polegadas",
+        "brilho",
+        "10.000",
+        "nits"
+      ],
+      "entidades": [
+        "smart",
+        "tv",
+        "tcl",
+        "qled",
+        "10.000",
+        "sqd-mini",
+        "led"
+      ],
+      "urls": [
+        "https://canaltech.com.br/eletro/tcl-lanca-tv-gigante-de-115-polegadas-com-brilho-de-10000-nits",
+        "https://tecnoblog.net/achados/custo-beneficio-smart-tv-tcl-qled-55-registra-queda-superior-a-30"
+      ]
+    },
+    {
+      "slug": "gigantes-da-tecnologia-vao-depor-no-congresso-dos-eua-sobre-o-futuro-20261229",
+      "titulo": "Gigantes da tecnologia vão depor no Congresso dos EUA sobre o futuro regulatório da inteligência artificial",
+      "subtitulo": "Executivos como Elon Musk, Mark Zuckerberg e Sam Altman comparecerão a uma audiência em fevereiro para discutir regras rígidas e segurança para a inteligência artificial",
+      "resumo": "Cinco principais executivos do setor de tecnologia, incluindo Elon Musk, Mark Zuckerberg e Sam Altman, prestarão depoimento ao Congresso dos Estados Unidos em fevereiro de 2027.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "chatgpt",
+        "mercado de tecnologia",
+        "segurança digital"
+      ],
+      "publicadoEm": "2026-12-29T21:08:47.649Z",
+      "tempoLeitura": 2,
+      "destaque": 12.59,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/IwxB8OkQ9fwIdnP7SF68HqAOZGQ=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/P/w/SB6ZdSTwyMDZO4yehcaA/montagem-horizontal-1280x720px-47-.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/29/zuckerberg-altman-musk-e-outros-executivos-da-ia-prestarao-depoimento-ao-congresso-dos-eua.ghtml"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/29/pro/musk-altman-e-zuckerberg-vao-depor-no-congresso-dos-eua-sobre-seguranca-da-ia"
+        }
+      ],
+      "chave": [
+        "musk",
+        "zuckerberg",
+        "altman",
+        "congresso",
+        "eua",
+        "ia",
+        "elon",
+        "mark",
+        "sam",
+        "testify",
+        "congress",
+        "ai",
+        "safety",
+        "vao",
+        "depor",
+        "seguranca",
+        "outros",
+        "executivos",
+        "prestarao",
+        "depoimento"
+      ],
+      "entidades": [
+        "musk",
+        "mark",
+        "zuckerberg",
+        "sam",
+        "altman",
+        "congress",
+        "congresso",
+        "eua"
+      ],
+      "urls": [
+        "https://g1.globo.com/mundo/noticia/2026/12/29/zuckerberg-altman-musk-e-outros-executivos-da-ia-prestarao-depoimento-ao-congresso-dos-eua.ghtml",
+        "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety",
+        "https://olhardigital.com.br/2026/12/29/pro/musk-altman-e-zuckerberg-vao-depor-no-congresso-dos-eua-sobre-seguranca-da-ia"
+      ]
+    },
+    {
+      "slug": "google-confirma-invasao-e-furto-de-codigo-de-modelos-gemini-de-20261229",
+      "titulo": "Google confirma invasão e furto de código de modelos Gemini de inteligência artificial",
+      "subtitulo": "Invasor explorou credencial de funcionário para acessar ambiente de testes em nuvem durante o feriado de Natal",
+      "resumo": "O Google revelou que um invasor acessou um ambiente de testes em nuvem e furtou partes do código dos modelos de inteligência artificial Gemini 4 Hydrogen e Gemini 4 Carbon. A empresa informou que dados de usuários não foram comprometidos e que os serviços continuam funcionando normalmente.",
+      "categoria": "seguranca",
+      "tags": [
+        "google",
+        "gemini",
+        "inteligência artificial",
+        "segurança digital",
+        "ciberataque"
+      ],
+      "publicadoEm": "2026-12-29T17:08:04.722Z",
+      "tempoLeitura": 3,
+      "destaque": 14.87,
+      "imagem": {
+        "url": "https://media.guim.co.uk/62d2067f3b73d2faa6ae4e2941364d1e5d9fbb89/766_0_5001_4002/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models"
+        }
+      ],
+      "chave": [
+        "google",
+        "stole",
+        "code",
+        "gemini",
+        "ai",
+        "models",
+        "hackers",
+        "hacker",
+        "two",
+        "linked",
+        "christmas",
+        "confirms",
+        "model",
+        "breach"
+      ],
+      "entidades": [
+        "gemini",
+        "christmas"
+      ],
+      "urls": [
+        "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+        "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach",
+        "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models"
+      ]
+    },
+    {
+      "slug": "ataque-militar-a-cuba-impulsiona-onda-de-videos-gerados-por-20261229",
+      "titulo": "Ataque militar a Cuba impulsiona onda de vídeos gerados por inteligência artificial nas redes",
+      "subtitulo": "Após bombardeio norte-americano em Havana, materiais sintéticos e imagens descontextualizadas inundaram plataformas digitais para distorcer acontecimentos reais.",
+      "resumo": "Horas após a ação militar dos Estados Unidos contra instalações em Havana, redes sociais foram tomadas por vídeos gerados por inteligência artificial e gravações antigas fora de contexto, expondo a velocidade com que desinformação visual contamina o debate público em momentos de crise.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "desinformação",
+        "redes sociais",
+        "deepfake",
+        "grok"
+      ],
+      "publicadoEm": "2026-12-29T13:15:17.671Z",
+      "tempoLeitura": 3,
+      "destaque": 10.97,
+      "imagem": {
+        "url": "https://media.guim.co.uk/7ee09812e595f1ac5433d011bacb8ece6bd51b3f/171_0_2358_1887/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba"
+        },
+        {
+          "nome": "Wired",
+          "url": "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba"
+        }
+      ],
+      "chave": [
+        "us",
+        "attack",
+        "cuba",
+        "everything",
+        "know",
+        "misinformation",
+        "quickly",
+        "circulates",
+        "online",
+        "hours"
+      ],
+      "entidades": [
+        "know",
+        "attack",
+        "cuba"
+      ],
+      "urls": [
+        "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba",
+        "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba"
+      ]
+    },
+    {
+      "slug": "o-que-esperar-do-mercado-de-tecnologia-em-2027-com-novos-oculos-de-20261229",
+      "titulo": "O que esperar do mercado de tecnologia em 2027 com novos óculos de realidade virtual e inteligência artificial",
+      "subtitulo": "Especialistas apontam que o ano de 2027 trará lançamentos marcantes, incluindo óculos de realidade virtual da Meta, dispositivos inéditos da OpenAI e comemorações de duas décadas do iPhone.",
+      "resumo": "O ano de 2027 promete grandes novidades no setor de tecnologia, com apostas em óculos de realidade virtual mais leves, o primeiro dispositivo portátil da OpenAI, comemorações de 20 anos do iPhone e consoles de nova geração da Microsoft.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "ia",
+        "mobile",
+        "negocios"
+      ],
+      "publicadoEm": "2026-12-29T09:11:27.223Z",
+      "tempoLeitura": 2,
+      "destaque": 4.89,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/c733/live/7da8e1b0-0355-11f2-857b-116d6e26972c.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "vr",
+        "glasses",
+        "xbox",
+        "116-inch",
+        "tvs",
+        "five",
+        "gadgets",
+        "look",
+        "2027"
+      ],
+      "entidades": [
+        "vr",
+        "xbox",
+        "116-inch",
+        "tvs"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "slug": "microsoft-prepara-driver-nativo-para-acelerar-ssds-nvme-no-windows-11-20261228",
+      "titulo": "Microsoft prepara driver nativo para acelerar SSDs NVMe no Windows 11",
+      "subtitulo": "Nova tecnologia elimina herança da época dos HDs mecânicos, promete saltos de desempenho e reduz a carga de trabalho do processador.",
+      "resumo": "A Microsoft desenvolve um driver nativo para unidades de armazenamento SSD no Windows 11 que elimina etapas de tradução antigas, prometendo ganhos de velocidade de até 34 por cento e menor uso da CPU.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "windows",
+        "microsoft",
+        "ssd"
+      ],
+      "publicadoEm": "2026-12-29T01:13:47.564Z",
+      "tempoLeitura": 2,
+      "destaque": 9.68,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/03/ssd-m2-2280.jpg",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/hardware/microsoft-prepara-driver-nativo-para-deixar-ssds-ate-34-mais-rapidos-no-windows-11"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/microsoft-quer-deixar-seu-ssd-34-mais-rapido-no-windows"
+        }
+      ],
+      "chave": [
+        "microsoft",
+        "deixar",
+        "34",
+        "windows",
+        "quer",
+        "ssd",
+        "rapido",
+        "prepara",
+        "driver",
+        "nativo",
+        "ssds",
+        "rapidos",
+        "11"
+      ],
+      "entidades": [
+        "ssd",
+        "windows",
+        "ssds",
+        "nvme"
+      ],
+      "urls": [
+        "https://canaltech.com.br/hardware/microsoft-prepara-driver-nativo-para-deixar-ssds-ate-34-mais-rapidos-no-windows-11",
+        "https://tecnoblog.net/noticias/microsoft-quer-deixar-seu-ssd-34-mais-rapido-no-windows"
+      ]
+    },
+    {
+      "slug": "google-amplia-uso-de-inteligencia-artificial-nas-buscas-com-foco-em-20261228",
+      "titulo": "Google amplia uso de inteligência artificial nas buscas com foco em planejamento pessoal e rotina",
+      "subtitulo": "Ferramentas no buscador conectam serviços como Carteira e Agenda para auxiliar no controle de gastos, organização de viagens e hábitos diários.",
+      "resumo": "O Google detalhou como recursos de inteligência artificial na Busca auxiliam usuários no planejamento de rotinas, controle financeiro pessoal e organização de viagens por meio de novas integrações de serviços.",
+      "categoria": "ia",
+      "tags": [
+        "google",
+        "busca",
+        "inteligência artificial",
+        "google wallet",
+        "tecnologia"
+      ],
+      "publicadoEm": "2026-12-28T21:13:43.229Z",
+      "tempoLeitura": 4,
+      "destaque": 6.22,
+      "imagem": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.width-1300.png",
+        "fonte": "Google Blog"
+      },
+      "fontes": [
+        {
+          "nome": "Google Blog",
+          "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027"
+        }
+      ],
+      "chave": [
+        "ways",
+        "stick",
+        "2027",
+        "resolutions",
+        "search"
+      ],
+      "entidades": [
+        "search"
+      ],
+      "urls": [
+        "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027"
+      ]
+    },
+    {
+      "slug": "ciberataque-tira-do-ar-sites-da-springer-nature-e-da-revista-nature-20261228",
+      "titulo": "Ciberataque tira do ar sites da Springer Nature e da revista Nature",
+      "subtitulo": "Editora científica suspendeu plataformas como Nature, BioMed Central e SNAPP após detectar incidente em 24 de dezembro; retorno será em etapas",
+      "resumo": "A Springer Nature desligou sistemas após um ciberataque detectado em 24 de dezembro, deixando fora do ar portais como Nature e BioMed Central. A empresa afirma não haver indícios de impacto a dados de clientes ou registros científicos.",
+      "categoria": "seguranca",
+      "tags": [
+        "ciberataque",
+        "segurança digital",
+        "springer nature",
+        "nature"
+      ],
+      "publicadoEm": "2026-12-28T17:13:55.764Z",
+      "tempoLeitura": 3,
+      "destaque": 9.8,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack"
+        }
+      ],
+      "chave": [
+        "springer",
+        "nature",
+        "cyberattack",
+        "websites",
+        "offline",
+        "days",
+        "academic",
+        "publishing",
+        "giant",
+        "hit"
+      ],
+      "entidades": [
+        "nature",
+        "springer"
+      ],
+      "urls": [
+        "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+        "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack"
+      ]
+    },
+    {
+      "slug": "ataque-cibernetico-a-vodafone-atinge-menos-de-25-mil-clientes-no-20261228",
+      "titulo": "Ataque cibernético à Vodafone atinge menos de 25 mil clientes no Reino Unido",
+      "subtitulo": "Operadora britânica tirou sistemas afetados do ar após invasão em 22 de dezembro e notificou diretamente os consumidores impactados em meio à alta de ataques no país",
+      "resumo": "A Vodafone confirmou que um ataque cibernético em 22 de dezembro comprometeu informações limitadas de menos de 25 mil clientes no Reino Unido. Os serviços de comunicação seguiram operando normalmente enquanto reguladores foram acionados, em um ano de escalada de invasões no país.",
+      "categoria": "seguranca",
+      "tags": [
+        "vodafone",
+        "segurança digital",
+        "ataque cibernético",
+        "reino unido",
+        "telecomunicações"
+      ],
+      "publicadoEm": "2026-12-28T13:10:43.462Z",
+      "tempoLeitura": 4,
+      "destaque": 8.03,
+      "imagem": {
+        "url": "https://media.guim.co.uk/226b55bd09ada7567f518c514f893ec0bf561438/508_76_4072_3258/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers"
+        }
+      ],
+      "chave": [
+        "vodafone",
+        "limited",
+        "information",
+        "some",
+        "customers",
+        "cyberattack",
+        "affected",
+        "accessed",
+        "cyber-attack"
+      ],
+      "entidades": [
+        "vodafone",
+        "reino",
+        "unido"
+      ],
+      "urls": [
+        "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+        "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers"
+      ]
+    },
+    {
+      "slug": "cingapura-processa-empresa-em-escandalo-envolvendo-chips-da-nvidia-20261228",
+      "titulo": "Cingapura processa empresa em escândalo envolvendo chips da Nvidia",
+      "subtitulo": "A companhia Megaspeed recebeu acusações criminais por suposta movimentação irregular de servidores e chips de alta tecnologia.",
+      "resumo": "Cingapura tornou-se o primeiro país a apresentar acusações criminais contra a Megaspeed no escândalo de chips da Nvidia que envolve desvio para a China e investigações internacionais.",
+      "categoria": "negocios",
+      "tags": [
+        "nvidia",
+        "chip",
+        "processo",
+        "cingapura",
+        "china"
+      ],
+      "publicadoEm": "2026-12-28T09:19:47.335Z",
+      "tempoLeitura": 3,
+      "destaque": 5.16,
+      "imagem": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/c1ff/live/6ce91760-026e-11f2-a70b-6d17543dc6e0.jpg",
+        "fonte": "BBC Technology"
+      },
+      "fontes": [
+        {
+          "nome": "BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "chave": [
+        "singapore",
+        "becomes",
+        "first",
+        "country",
+        "charge",
+        "megaspeed",
+        "nvidia",
+        "chip",
+        "scandal"
+      ],
+      "entidades": [
+        "megaspeed",
+        "nvidia"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
     {
       "slug": "aviso-de-donald-trump-sobre-nova-lei-de-chips-divide-republicanos-e-20261227",
       "titulo": "Aviso de Donald Trump sobre nova lei de chips divide republicanos e gera alerta",
