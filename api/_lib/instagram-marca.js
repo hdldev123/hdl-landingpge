@@ -17,11 +17,12 @@
 // Trechos entre *asteriscos* saem na cor da categoria (sem asteriscos, a última palavra).
 import {
   LARGURA, ALTURA, MARGEM, CORES, CATEGORIAS_MARCA, limpar,
-  div, fotoCobrindo, gradiente, logo, selo, rodape, manchete, partesMarcadas, renderizarJpeg,
+  div, fotoCobrindo, gradiente, larguraLogo, logo, selo, rodape, manchete, partesMarcadas, renderizarJpeg, tamanhoSelo,
 } from './instagram-base.js';
 
 export const TIPOS_SLIDE = ['capa', 'lista', 'numero', 'cta'];
 export const MAX_SLIDES = 10;
+const ALTURA_LOGO = 92;
 
 /** Valida a especificação. Devolve a lista de erros (vazia = válida). */
 export function validarPostMarca(spec) {
@@ -209,8 +210,8 @@ export async function renderizarSlideMarca(spec, n, { fotos = [] } = {}) {
     },
     ...LAYOUTS[s.tipo](s, t, foto),
     // Selo sólido na cor da categoria, no mesmo lugar do selo "CADERNO HDL" das notícias.
-    div({ position: 'absolute', left: MARGEM, top: 72 }, selo(t.rotulo, { fundo: t.cor, cor: CORES.tinta })),
-    logo({ cor: CORES.creme, posicao: { right: MARGEM, top: 72 } }),
+    div({ position: 'absolute', left: MARGEM, top: 72 }, selo(t.rotulo, { fundo: t.cor, cor: CORES.tinta, tamanho: tamanhoSelo(t.rotulo, larguraLogo(ALTURA_LOGO)) })),
+    logo({ cor: CORES.creme, altura: ALTURA_LOGO, posicao: { right: MARGEM, top: 72 } }),
     rodape({
       linha: `HDL Soluções · ${t.nomeCategoria}`,
       indicador: total > 1 ? (n < total ? 'Deslize ›' : `${n}/${total}`) : null,

@@ -1,4 +1,4 @@
-// Desenhos dos stories de datas comemorativas, feitos com os quadradinhos da "escadinha" do logo da HDL.
+// Desenhos dos stories de datas comemorativas, feitos com quadradinhos como os do logo da HDL.
 // Cada letra é uma cor de `cores`; "." é vazio. Os nomes ficam em SIMBOLOS (src/cms/arteDatas.js).
 import { CORES } from './instagram-base.js';
 
@@ -377,23 +377,6 @@ export const DESENHOS = {
     },
   },
   hdl: {
-    escadinha: {
-      cores: { C: CORES.creme, O: CORES.laranja },
-      desenho: [
-        '.........OOO',
-        '.........OOO',
-        '.........OOO',
-        '......CCCCCC',
-        '......CCCCCC',
-        '......CCCCCC',
-        '...CCCCCCCCC',
-        '...CCCCCCCCC',
-        '...CCCCCCCCC',
-        'CCCCCCCCCCCC',
-        'CCCCCCCCCCCC',
-        'CCCCCCCCCCCC',
-      ],
-    },
     monitor: {
       cores: { C: CORES.creme, T: '#2C2B28', O: CORES.laranja },
       desenho: [
