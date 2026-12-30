@@ -7,7 +7,7 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  CORES, EDITORIAS, ALTURA_STORY, LARGURA, div, logo, renderizarJpeg,
+  CORES, EDITORIAS, ALTURA_STORY, LARGURA, div, larguraLogo, logo, renderizarJpeg,
 } from '../../api/_lib/instagram-base.js';
 
 export const DESTAQUES = [
@@ -75,9 +75,9 @@ function glifo(destaque) {
 
 function conteudo(destaque) {
   if (destaque.id === 'hdl') {
-    const q = 54;
+    const altura = 236;
     return logo({
-      cor: CORES.creme, destaque: CORES.laranja, q, posicao: { left: (DIAMETRO - (4 * q + 3 * 14)) / 2, top: (DIAMETRO - (4 * q + 3 * 14)) / 2 },
+      cor: CORES.creme, altura, posicao: { left: (DIAMETRO - larguraLogo(altura)) / 2, top: (DIAMETRO - altura) / 2 },
     });
   }
   return glifo(destaque);

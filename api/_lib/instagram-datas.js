@@ -1,11 +1,11 @@
 // Arte dos stories de datas comemorativas da HDL (JPEG 1080x1920).
 //
-// Todas as datas usam a mesma linguagem: desenhos feitos com os quadradinhos da "escadinha" do logo
+// Todas as datas usam a mesma linguagem: desenhos feitos com os quadradinhos do logo
 // da HDL, a paleta da data predominando e o laranja da marca no detalhe. Em cima, o desenho; embaixo,
 // uma faixa com borda em degraus e a mensagem. "Gerar novamente", no painel, troca clima, logo, texto,
 // estilo, símbolo e arrumação (as opções ficam em src/cms/arteDatas.js).
 import {
-  LARGURA, ALTURA_STORY, MARGEM, CORES, caixaAlta, limpar, div, img, logo, selo, manchete, partesMarcadas, renderizarJpeg,
+  LARGURA, ALTURA_STORY, MARGEM, CORES, caixaAlta, limpar, div, img, larguraLogo, logo, selo, manchete, partesMarcadas, renderizarJpeg, tamanhoSelo,
 } from './instagram-base.js';
 import { DESENHOS } from './instagram-simbolos.js';
 import { TEMAS } from '../../src/cms/datas.js';
@@ -129,7 +129,7 @@ function ajustarCores({ cores, desenho }, fundo) {
   desenho.forEach((linha, l) => [...linha].forEach((letra, c) => {
     if (vazio(l - 1, c) || vazio(l + 1, c) || vazio(l, c - 1) || vazio(l, c + 1)) naBorda.add(letra);
   }));
-  // Silhueta de duas cores (a escadinha, o código) fica preta; nas outras, o preto apagaria os detalhes de dentro.
+  // Silhueta de duas cores (o código) fica preta; nas outras, o preto apagaria os detalhes de dentro.
   const neutra = Object.keys(cores).length > 2 ? AREIA : CORES.tinta;
   return {
     desenho,
@@ -203,7 +203,7 @@ const RESPINGOS = [
   [972, 900, 20, 0.65], [842, 960, 12, 0.4], [60, 130, 14, 0.4], [330, 190, 12, 0.35], [560, 110, 16, 0.4],
   [780, 180, 12, 0.35], [1000, 120, 16, 0.4],
 ];
-// Borda da faixa em degraus, como a escadinha do logo.
+// Borda da faixa em degraus.
 const DEGRAUS = [0, 1, 2, 1, 0, 0, 1, 0, 1, 2, 1, 0];
 
 /** Sorteio repetível (mulberry32): a mesma semente devolve sempre a mesma sequência. */
@@ -376,9 +376,9 @@ function mensagemDaFaixa(data, cores, arte) {
     div(
       { alignItems: 'center' },
       arte.logo === 'rodape'
-        ? div({ position: 'relative', width: 49, height: 49, marginRight: 22 }, logo({
-          cor: cores.texto, destaque: cores.destaque, q: 10, posicao: { left: 0, top: 0 },
-        }))
+        ? logo({
+          cor: cores.texto, destaque: cores.destaque, altura: 60, posicao: { position: 'relative', marginRight: 24 },
+        })
         : div({
           width: 16, height: 16, backgroundColor: cores.destaque, marginRight: 18,
         }),
@@ -394,9 +394,12 @@ function topo(data, cores, arte) {
   const cor = cores.topo || CORES.creme;
   const ladoSelo = arte.logo === 'esquerda' ? { right: MARGEM } : { left: MARGEM };
   const ladoLogo = arte.logo === 'esquerda' ? { left: MARGEM } : { right: MARGEM };
+  const altura = arte.logo === 'grande' ? 122 : 92;
+  const nome = limpar(data.nome);
+  const tamanho = tamanhoSelo(nome, arte.logo === 'rodape' ? 0 : larguraLogo(altura));
   return [
-    div({ position: 'absolute', top: SEGURA_TOPO + 10, ...ladoSelo }, selo(limpar(data.nome), { fundo: cor, cor: cores.topo ? CORES.creme : CORES.tinta })),
-    arte.logo === 'rodape' ? null : logo({ cor, posicao: { ...ladoLogo, top: SEGURA_TOPO + 8 }, ...(arte.logo === 'grande' ? { q: 28 } : {}) }),
+    div({ position: 'absolute', top: SEGURA_TOPO + 10, ...ladoSelo }, selo(nome, { fundo: cor, cor: cores.topo ? CORES.creme : CORES.tinta, tamanho })),
+    arte.logo === 'rodape' ? null : logo({ cor, altura, posicao: { ...ladoLogo, top: SEGURA_TOPO - 4 } }),
   ];
 }
 

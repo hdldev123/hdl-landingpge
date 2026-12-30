@@ -183,33 +183,34 @@ export const gradiente = (caixa, de, para, angulo = 180) => div({
   backgroundImage: `linear-gradient(${angulo}deg, ${de} 0%, ${para} 100%)`,
 });
 
-/**
- * Logo "escadinha": colunas de 1, 2, 3 e 4 quadrados alinhadas pela base; o quadrado do topo da
- * última coluna é laranja.
- */
-export function logo({ cor = CORES.tinta, destaque = CORES.laranja, q = 20, posicao } = {}) {
-  const vao = Math.round(q / 4);
-  const colunas = [1, 2, 3, 4];
-  const linhas = Math.max(...colunas);
-  const quadrados = [];
-  colunas.forEach((qtd, c) => {
-    for (let i = 0; i < qtd; i += 1) {
-      quadrados.push(div({
-        position: 'absolute',
-        left: c * (q + vao),
-        top: (linhas - 1 - i) * (q + vao),
-        width: q,
-        height: q,
-        backgroundColor: c === colunas.length - 1 && i === qtd - 1 ? destaque : cor,
-      }));
-    }
+// Contorno da logo oficial (src/assets/Logo HDL.png), nas medidas do arquivo.
+const LOGO = {
+  caixa: [228, 346, 873, 510],
+  letras: 'M233 469H337V609H470V456H610A196 195.5 0 0 1 610 847H470V685H337V847H233ZM561 530V772H603A112 121 0 0 0 603 530ZM803 456H900V770H1035V805H996V847H803V734A212 212 0 0 0 803 562ZM228 346H287V402H228ZM1050 769H1101V814H1050Z',
+  pontos: 'M286 401H345V456H286ZM1006 814H1050V856H1006Z',
+};
+const AMARELO_LOGO = '#FABD20';
+
+export const larguraLogo = (altura) => Math.round((altura * LOGO.caixa[2]) / LOGO.caixa[3]);
+
+/** Logo oficial da HDL: as letras em `cor` e os dois pontos em `destaque`. */
+export function logo({ cor = CORES.tinta, destaque = AMARELO_LOGO, altura = 92, posicao } = {}) {
+  const width = larguraLogo(altura);
+  const caminho = (d, fill) => ({ type: 'path', props: { d, fill } });
+  return div({ position: 'absolute', width, height: altura, ...posicao }, {
+    type: 'svg',
+    props: {
+      width, height: altura, viewBox: LOGO.caixa.join(' '), children: [caminho(LOGO.letras, cor), caminho(LOGO.pontos, destaque)],
+    },
   });
-  return div({
-    position: 'absolute',
-    width: colunas.length * q + (colunas.length - 1) * vao,
-    height: linhas * q + (linhas - 1) * vao,
-    ...posicao,
-  }, ...quadrados);
+}
+
+/** Letra do selo que divide a linha com um logo desta largura: até 24, menor se o texto for comprido. */
+export function tamanhoSelo(texto, larguraDoLogo = 0) {
+  const espaco = LARGURA - 2 * MARGEM - (larguraDoLogo ? larguraDoLogo + 30 : 0) - 74;
+  // Em caixa alta e com o espaçamento do selo, cada letra ocupa até 1em; M e W passam disso.
+  const letras = [...caixaAlta(texto)].reduce((soma, c) => soma + (/[MW]/.test(c) ? 1.25 : 1), 0);
+  return Math.min(24, Math.floor(espaco / Math.max(1, letras)));
 }
 
 /** Selo sólido (ex.: "CADERNO HDL" em bloco laranja). */

@@ -49,7 +49,7 @@ export const SIMBOLOS = Object.freeze({
   brasil: { bandeira: 'Bandeira', ipe: 'Flor de ipê', estrela: 'Estrela' },
   junina: { fogueira: 'Fogueira', chapeu: 'Chapéu de palha', milho: 'Milho' },
   festa: { presente: 'Presente', baloes: 'Balões', bolo: 'Bolo' },
-  hdl: { escadinha: 'Escadinha do logo', monitor: 'Monitor', codigo: 'Código' },
+  hdl: { monitor: 'Monitor', codigo: 'Código' },
 });
 
 /** O que pode mudar na arte, na ordem em que o painel pergunta. */
@@ -89,7 +89,9 @@ export function validarArte(arte, tema) {
   if (arte === undefined || arte === null) return undefined;
   if (typeof arte !== 'object') return null;
   const completa = completarArte(arte, tema);
-  return Object.keys(completa).every((k) => completa[k] === arte[k]) ? completa : null;
+  // "escadinha" saiu na 1.28.1: a data gravada com ela fica com o símbolo padrão, sem erro ao salvar.
+  const aceito = (k) => completa[k] === arte[k] || (k === 'simbolo' && arte[k] === 'escadinha' && tema === 'hdl');
+  return Object.keys(completa).every(aceito) ? completa : null;
 }
 
 export const chaveArte = (arte) => Object.keys(ASPECTOS).map((a) => arte[a]).join('|');
