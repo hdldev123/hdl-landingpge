@@ -680,6 +680,11 @@ test('publicarPost grava post e índice (ordenado, atômico, limite 300)', async
 const GANCHO_OK = 'Empresa lança recurso que corta custos de nuvem pela metade';
 const CHAMADA_OK = 'Novo recurso corta custos de nuvem';
 
+test('SCHEMA obriga ao menos 4 seções de 2 parágrafos, para o texto não sair curto', () => {
+  const { secoes } = SCHEMA.properties;
+  assert.deepEqual([secoes.minItems, secoes.items.properties.paragrafos.minItems], [4, 2]);
+});
+
 test('SCHEMA exige gancho e chamada como texto', () => {
   assert.equal(SCHEMA.properties.gancho.type, 'string');
   assert.equal(SCHEMA.properties.chamada.type, 'string');
