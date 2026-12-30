@@ -11,11 +11,12 @@ import { candidatosDasFontes, resolverImagem } from './imagem.mjs';
 import { ErroRodada, redigir, validarConfig } from './redigir.mjs';
 import { validar, MOTIVO_SEM_ACENTO } from './validar.mjs';
 import { repararMojibakeProfundo } from './texto.mjs';
-import { lerIndex, proximaAtualizacao, publicarPost, escreverJsonAtomico, resumoAgenda, INTERVALO_MIN_MS } from './publicar.mjs';
+import { lerIndex, ligarRepetida, proximaAtualizacao, publicarPost, escreverJsonAtomico, resumoAgenda, INTERVALO_MIN_MS } from './publicar.mjs';
 import { obterRedis } from '../../api/_lib/redis.js';
 import { dentroDaJanela as naJanelaDaColeta, lerConfig, normalizarConfig, podeColetar } from '../../api/_lib/caderno/agenda.js';
 import { montarRadar, gravarRadar } from '../../api/_lib/caderno/radar.js';
 import { avisarAssuntosQuentes } from './radar-aviso.mjs';
+import { acharRepetida, lerPublicadas } from './repetida.mjs';
 import { avisosDeFontesFora, ordenarPorReprovacao, registrarReprovados } from './memoria.mjs';
 import { acompanharLog, encerrar } from './encerrar.mjs';
 
@@ -241,6 +242,7 @@ async function main() {
 
   try {
     validarConfig();
+    const publicadas = await lerPublicadas(RAIZ, index.posts);
     for (const cluster of candidatos) {
       if (publicados.length >= maxRodada || tentativas >= maxTentativas) break;
       if (jaPublicado(cluster, posts)) continue; // pode ter se tornado duplicado durante a rodada
@@ -292,6 +294,13 @@ async function main() {
         break;
       }
       if (abortar) continue;
+      const original = acharRepetida(v.post, publicadas);
+      if (original) {
+        console.log(`  Repetida: conta o mesmo fato de ${original.slug}; não será publicada.`);
+        motivoSemNoticia = 'o assunto repete uma notícia já publicada';
+        posts = (await ligarRepetida(RAIZ, original.slug, cluster.urls)).posts;
+        continue;
+      }
       let usadas = Array.isArray(r.dados.fontesUsadas) ? [...new Set(r.dados.fontesUsadas)].filter((i) => Number.isInteger(i) && i >= 0 && i < fontes.length) : [];
       if (!usadas.length) usadas = fontes.map((_, i) => i);
       const itensUsados = usadas.map((i) => fontes[i].item);
@@ -322,6 +331,7 @@ async function main() {
         config,
       });
       posts = res.indice.posts;
+      publicadas.push(res.post);
       publicados.push({ titulo: v.post.titulo, categoria: v.post.categoria, fontes: [...new Set(itensUsados.map((i) => i.fonteNome))].join(', ') });
       console.log(`  Publicado: ${res.slug}`);
     }

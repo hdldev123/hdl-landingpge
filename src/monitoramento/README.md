@@ -19,6 +19,9 @@ o último motivo. Chave ou configuração recusada avisa na hora. Fonte de notí
 rodada e só avisa se ficar 24 horas seguidas sem responder. Assunto reprovado em 2 rodadas vai para o fim da fila por
 6 horas (`scripts/caderno/memoria.mjs`).
 
+**Notícia repetida:** antes de publicar, a coleta compara o texto pronto com o das notícias das últimas 72 horas
+(`scripts/caderno/repetida.mjs`). A repetida não sai, nem no Instagram e no e-mail, que só usam o que está no Caderno.
+
 **Instagram:** quando a Meta ainda não liberou a mídia (código 9007), o robô espera e repete por até 2 minutos antes de avisar.
 
 Não avisam: dado inválido, limite de tentativas, página que não existe, internet do visitante (só o formulário de
