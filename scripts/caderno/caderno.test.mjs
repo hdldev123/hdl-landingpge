@@ -146,8 +146,10 @@ test('dedupe: mesma história EN/PT bloqueada, histórias diferentes da mesma em
   // duas entidades só de big tech não bastam
   const [bt] = agrupar([mk2('verge', 'Reunião entre Google e Microsoft sobre OpenAI discute parceria', 'https://theverge.com/g3')], { agora });
   assert.equal(jaPublicado(bt, [{ publicadoEm: new Date(agora).toISOString(), chave: ['outro', 'assunto'], entidades: ['google', 'microsoft', 'openai'], urls: [] }], agora), false);
-  // fora da janela de 72h
-  assert.equal(jaPublicado(c0, [{ ...post, publicadoEm: new Date(agora - 80 * 3600e3).toISOString() }], agora), false);
+  // fora da janela de 72h só vale a URL: a matéria que repetiu uma notícia continua barrada
+  const antigo = { ...post, publicadoEm: new Date(agora - 80 * 3600e3).toISOString() };
+  assert.equal(jaPublicado(c0, [{ ...antigo, urls: [] }], agora), false);
+  assert.equal(jaPublicado(c0, [antigo], agora), true);
 });
 
 test('redigir: injeção de prompt não fecha o bloco e usa nonce', () => {

@@ -165,7 +165,7 @@ export function chaveDoCluster(cluster, max = 24) {
 const ENTIDADES_BIG_TECH = new Set(('google apple microsoft openai ai ia meta amazon samsung nvidia anthropic ' +
   'tesla intel amd ibm oracle netflix xiaomi huawei sony github android windows chatgpt youtube whatsapp instagram').split(/\s+/));
 
-const JANELA_DEDUPE_H = 72;
+export const JANELA_DEDUPE_MS = 72 * HORA;
 
 /** Entidade "forte": contém dígito (versão/modelo), ex.: gpt-6, ios-19, m5. */
 export function entidadeForte(e) {
@@ -185,24 +185,24 @@ export function entidadesDoTitulo(titulo) {
 }
 
 /**
- * true se o cluster conta a mesma história de algum post das últimas 72h.
- * Regras (qualquer uma): URL em comum; >=1 entidade forte em comum; >=2 entidades em comum
+ * true se o cluster conta a mesma história de algum post: URL em comum, em qualquer data, ou, nas últimas 72h,
+ * uma destas regras: >=1 entidade forte em comum; >=2 entidades em comum
  * (com ao menos uma que não seja só nome de big tech, ou contenção de tokens >= 0,35);
  * contenção de tokens >= 0,5 com >= 3 tokens em comum.
  * `agora` pode ser número (ms) ou { agora }.
  */
 export function jaPublicado(cluster, postsIndex, agora = Date.now()) {
   if (agora && typeof agora === 'object') agora = agora.agora ?? Date.now();
-  const limite = agora - JANELA_DEDUPE_H * HORA;
+  const limite = agora - JANELA_DEDUPE_MS;
   const urlsCluster = new Set([...(cluster.urls || []), ...cluster.itens.map((it) => it.url)]);
   const entCluster = new Set(cluster.entidades || []);
   const titulos = (cluster.titulosTokens || []).map((t) => new Set(t));
   if (!titulos.length) titulos.push(new Set(cluster.tokens || []));
   for (const p of postsIndex || []) {
+    const urlsPost = p.urls?.length ? p.urls : (p.fontes || []).map((f) => f.url);
+    if (urlsPost.some((u) => urlsCluster.has(u))) return true; // a mesma matéria não vira notícia nova com o tempo
     const t = Date.parse(p.publicadoEm);
     if (!Number.isFinite(t) || t < limite) continue;
-    const urlsPost = p.urls?.length ? p.urls : (p.fontes || []).map((f) => f.url);
-    if (urlsPost.some((u) => urlsCluster.has(u))) return true;
     const chave = new Set(p.chave || []);
     let melhor = 0;
     let melhorN = 0;

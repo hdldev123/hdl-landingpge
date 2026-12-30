@@ -156,3 +156,18 @@ export async function publicarPost(raiz, p, agora = new Date()) {
   await escreverJsonAtomico(path.join(raiz, 'index.json'), idx);
   return { slug, post, indice: idx };
 }
+
+/**
+ * Liga à notícia `slug` os links de um assunto que a repete: nas próximas rodadas `jaPublicado` o barra pelo
+ * link, sem gastar IA. Devolve o índice atualizado.
+ */
+export async function ligarRepetida(raiz, slug, urls) {
+  const idx = await lerIndex(raiz);
+  const post = idx.posts.find((p) => p.slug === slug);
+  if (!post) return idx;
+  // Notícias antigas não têm `urls`: valem os links das fontes.
+  const atuais = post.urls?.length ? post.urls : (post.fontes || []).map((f) => f.url);
+  post.urls = [...new Set([...atuais, ...urls])];
+  await escreverJsonAtomico(path.join(raiz, 'index.json'), idx);
+  return idx;
+}

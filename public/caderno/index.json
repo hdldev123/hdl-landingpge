@@ -1,7 +1,7 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-30T09:09:27.647Z",
-  "proximaAtualizacao": "2026-12-30T13:05:00.000Z",
+  "atualizadoEm": "2026-12-30T19:17:29.345Z",
+  "proximaAtualizacao": "2026-12-30T23:05:00.000Z",
   "posts": [
     {
       "slug": "audio-vazado-expoe-falas-polemicas-do-chefe-de-ia-da-meta-sobre-o-20261230",
@@ -244,7 +244,10 @@
       "urls": [
         "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
         "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach",
-        "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models"
+        "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models",
+        "https://canaltech.com.br/inteligencia-artificial/hackers-invadem-google-no-natal-e-roubam-codigo-de-modelos-do-gemini",
+        "https://tecnoblog.net/noticias/surpresa-natalina-hacker-invade-google-e-rouba-codigo-do-gemini",
+        "https://olhardigital.com.br/2026/12/30/pro/retrospectiva-google-2026"
       ]
     },
     {
