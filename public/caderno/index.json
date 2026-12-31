@@ -1,8 +1,67 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-31T13:06:46.910Z",
-  "proximaAtualizacao": "2026-12-31T17:05:00.000Z",
+  "atualizadoEm": "2026-12-31T17:09:34.916Z",
+  "proximaAtualizacao": "2026-12-31T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "samsung-apresenta-linha-odyssey-2027-com-telas-oled-que-alcancam-ate-20261231",
+      "titulo": "Samsung apresenta linha Odyssey 2027 com telas OLED que alcançam até 720 Hz",
+      "subtitulo": "Novos monitores gamers trazem painéis QD-OLED de quinta geração, modos com frequências dinâmicas e opção de 57 polegadas.",
+      "resumo": "A Samsung revelou seis monitores da família Odyssey para a CES 2027, incluindo modelos OLED com taxas de até 720 Hz, opções desenvolvidas com a Razer e telas ultrawide com formatos variados.",
+      "categoria": "hardware",
+      "tags": [
+        "samsung",
+        "odyssey",
+        "monitores",
+        "oled",
+        "hardware"
+      ],
+      "publicadoEm": "2026-12-31T17:09:34.916Z",
+      "tempoLeitura": 3,
+      "destaque": 6.06,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces/l-intro-1798661539.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/hardware/samsung-revela-seis-monitores-odyssey-para-ces-2027-com-tela-oled-de-ate-720-hz"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2360357/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces"
+        }
+      ],
+      "chave": [
+        "samsung",
+        "oled",
+        "ces",
+        "bringing",
+        "tv-sized",
+        "gaming",
+        "monitor",
+        "revela",
+        "seis",
+        "monitores",
+        "odyssey",
+        "2027",
+        "tela",
+        "720",
+        "hz"
+      ],
+      "entidades": [
+        "tv-sized",
+        "oled",
+        "ces",
+        "odyssey",
+        "hz"
+      ],
+      "urls": [
+        "https://canaltech.com.br/hardware/samsung-revela-seis-monitores-odyssey-para-ces-2027-com-tela-oled-de-ate-720-hz",
+        "https://www.engadget.com/2360357/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces"
+      ]
+    },
     {
       "slug": "espacial-teria-usado-tecnologia-da-concorrente-para-treinar-20261231",
       "titulo": "Espacial teria usado tecnologia da concorrente para treinar inteligência artificial",
@@ -230,7 +289,9 @@
       ],
       "urls": [
         "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-        "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments"
+        "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments",
+        "https://tecnoblog.net/noticias/chefe-da-meta-chama-humanos-de-retardados-e-diz-que-ia-nos-suplantara-depois-pede-desculpas",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/30/diretor-da-meta-pede-desculpas-apos-chamar-humanos-de-retardados-e-dizer-que-ia-vai-substitui-los.ghtml"
       ]
     },
     {
