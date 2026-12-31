@@ -1,8 +1,69 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-31T09:05:30.137Z",
-  "proximaAtualizacao": "2026-12-31T13:05:00.000Z",
+  "atualizadoEm": "2026-12-31T13:06:46.910Z",
+  "proximaAtualizacao": "2026-12-31T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "espacial-teria-usado-tecnologia-da-concorrente-para-treinar-20261231",
+      "titulo": "Espacial teria usado tecnologia da concorrente para treinar inteligência artificial",
+      "subtitulo": "Relatos apontam que modelos da Anthropic teriam aprimorado o assistente Grok por mais de um ano, gerando polêmica no setor",
+      "resumo": "Investigações apontam que a SpaceX utilizou modelos da Anthropic para treinar o assistente Grok, contornando bloqueios e regras de termos de serviço, enquanto executivos minimizam o caso e mantêm parcerias comerciais bilionárias.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "spacex",
+        "anthropic",
+        "grok",
+        "elon musk"
+      ],
+      "publicadoEm": "2026-12-31T13:06:46.910Z",
+      "tempoLeitura": 3,
+      "destaque": 8.75,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/VDDdXFuJjjS2SSS5HPMpF5e6Yng=/3797x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/3/i/XQEkCVT86apbAqipFRsg/2026-09-30t002232z-896588131-rc28tna9yyzz-rtrmadp-3-usa-ai-whitehouse.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/31/assistente-de-ia-da-spacex-teria-sido-treinado-indevidamente-com-tecnologia-da-anthropic-musk-minimiza-o-caso.ghtml"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok"
+        }
+      ],
+      "chave": [
+        "spacex",
+        "anthropic",
+        "reportedly",
+        "used",
+        "ai",
+        "models",
+        "train",
+        "grok",
+        "assistente",
+        "ia",
+        "teria",
+        "sido",
+        "treinado",
+        "indevidamente",
+        "tecnologia",
+        "musk",
+        "minimiza",
+        "caso"
+      ],
+      "entidades": [
+        "spacex",
+        "anthropic",
+        "grok",
+        "musk"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/31/assistente-de-ia-da-spacex-teria-sido-treinado-indevidamente-com-tecnologia-da-anthropic-musk-minimiza-o-caso.ghtml",
+        "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok"
+      ]
+    },
     {
       "slug": "eua-sancionam-lei-que-proibe-contratos-sobre-guerras-e-mortes-em-20261231",
       "titulo": "EUA sancionam lei que proíbe contratos sobre guerras e mortes em mercados de previsão",
