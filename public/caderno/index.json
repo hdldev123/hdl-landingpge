@@ -1,8 +1,72 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-31T17:09:34.916Z",
-  "proximaAtualizacao": "2026-12-31T21:05:00.000Z",
+  "atualizadoEm": "2026-12-31T21:09:39.554Z",
+  "proximaAtualizacao": "2027-01-01T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "headset-gamer-jbl-e-box-de-arte-de-death-stranding-entram-em-oferta-20261231",
+      "titulo": "Headset gamer JBL e box de arte de Death Stranding entram em oferta",
+      "subtitulo": "Plataformas de e-commerce trazem descontos em acessórios de áudio e colecionáveis para fãs de jogos eletrônicos",
+      "resumo": "O mercado de tecnologia e games registra descontos relevantes em acessórios de áudio e livros de colecionador. O headset JBL Quantum 100M2 aparece com desconto na Amazon, enquanto o box especial com os livros de arte de Death Stranding ganha opção de parcelamento sem juros.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "games",
+        "jbl",
+        "amazon"
+      ],
+      "publicadoEm": "2026-12-31T21:09:39.554Z",
+      "tempoLeitura": 2,
+      "destaque": 9.09,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/01/jbl-quantum-100m2-achados-1536x864.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/achados/custo-beneficio-jbl-quantum-100m2-custa-menos-de-r-155-na-amazon"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/edicao-limitada-box-a-arte-de-death-stranding-1-e-2-por-10x-de-r-57-na-amazon"
+        }
+      ],
+      "chave": [
+        "amazon",
+        "custo-beneficio",
+        "jbl",
+        "quantum",
+        "100m2",
+        "custa",
+        "155",
+        "edicao",
+        "limitada",
+        "box",
+        "arte",
+        "death",
+        "stranding",
+        "10x",
+        "57"
+      ],
+      "entidades": [
+        "jbl",
+        "quantum",
+        "100m2",
+        "r",
+        "amazon",
+        "limitada",
+        "box",
+        "arte",
+        "death",
+        "stranding",
+        "10x"
+      ],
+      "urls": [
+        "https://tecnoblog.net/achados/custo-beneficio-jbl-quantum-100m2-custa-menos-de-r-155-na-amazon",
+        "https://canaltech.com.br/games/edicao-limitada-box-a-arte-de-death-stranding-1-e-2-por-10x-de-r-57-na-amazon"
+      ]
+    },
     {
       "slug": "samsung-apresenta-linha-odyssey-2027-com-telas-oled-que-alcancam-ate-20261231",
       "titulo": "Samsung apresenta linha Odyssey 2027 com telas OLED que alcançam até 720 Hz",
