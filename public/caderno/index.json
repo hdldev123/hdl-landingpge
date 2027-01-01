@@ -1,8 +1,72 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01T17:14:36.874Z",
-  "proximaAtualizacao": "2027-01-01T21:05:00.000Z",
+  "atualizadoEm": "2027-01-01T21:06:43.895Z",
+  "proximaAtualizacao": "2027-01-02T01:05:00.000Z",
   "posts": [
+    {
+      "slug": "o-que-esperar-dos-principais-lancamentos-automotivos-no-brasil-para-20270101",
+      "titulo": "O que esperar dos principais lançamentos automotivos no Brasil para 2027",
+      "subtitulo": "Fabricantes preparam uma forte ofensiva com novos hatches eletrificados, picapes e SUVs híbridos flex para o mercado nacional",
+      "resumo": "O setor automotivo brasileiro prepara uma grande movimentação para 2027, com foco em eletrificação, novas picapes e SUVs de marcas como BYD, Fiat, Volkswagen e Leapmotor.",
+      "categoria": "negocios",
+      "tags": [
+        "mercado de tecnologia",
+        "carros",
+        "inovação",
+        "indústria"
+      ],
+      "publicadoEm": "2027-01-01T21:06:43.895Z",
+      "tempoLeitura": 3,
+      "destaque": 8.84,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/BYD_Zhengzhou_All-Terrain_Circuit_entrance.png/1280px-BYD_Zhengzhou_All-Terrain_Circuit_entrance.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "inteira"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/carros/quais-carros-a-byd-vai-lancar-no-brasil-em-2027"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/carros/10-carros-que-serao-lancados-no-brasil-em-2027"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/carros/quais-carros-a-fiat-vai-lancar-no-brasil-em-2027"
+        }
+      ],
+      "chave": [
+        "carros",
+        "brasil",
+        "2027",
+        "quais",
+        "byd",
+        "vai",
+        "lancar",
+        "10",
+        "serao",
+        "lancados",
+        "fiat",
+        "fecha",
+        "2026",
+        "quarta",
+        "marca",
+        "vende"
+      ],
+      "entidades": [
+        "byd",
+        "brasil",
+        "fiat"
+      ],
+      "urls": [
+        "https://canaltech.com.br/carros/quais-carros-a-byd-vai-lancar-no-brasil-em-2027",
+        "https://canaltech.com.br/carros/10-carros-que-serao-lancados-no-brasil-em-2027",
+        "https://canaltech.com.br/carros/quais-carros-a-fiat-vai-lancar-no-brasil-em-2027",
+        "https://olhardigital.com.br/2027/01/01/pro/byd-fecha-2026-como-a-quarta-marca-que-mais-vende-carros-no-brasil"
+      ]
+    },
     {
       "slug": "bacterias-e-fragmentos-bacterianos-podem-ajustar-o-relogio-biologico-20270101",
       "titulo": "Bactérias e fragmentos bacterianos podem ajustar o relógio biológico celular",
