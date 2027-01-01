@@ -1,8 +1,50 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01T09:05:29.115Z",
-  "proximaAtualizacao": "2027-01-01T13:05:00.000Z",
+  "atualizadoEm": "2027-01-01T13:13:15.286Z",
+  "proximaAtualizacao": "2027-01-01T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "avanco-da-ia-fisica-acelera-automacao-em-fabricas-e-guerras-mas-20270101",
+      "titulo": "Avanço da IA física acelera automação em fábricas e guerras mas enfrenta gargalos",
+      "subtitulo": "A expansão de robôs logísticos e drones militares esbarra em limitações de hardware, dados e segurança no mundo real",
+      "resumo": "Sistemas de inteligência artificial física avançam em galpões e frentes de combate, mas entraves de processamento e dados ainda impedem a substituição humana irrestrita.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "robótica",
+        "automação",
+        "drones",
+        "ia"
+      ],
+      "publicadoEm": "2027-01-01T13:13:15.286Z",
+      "tempoLeitura": 4,
+      "destaque": 5.83,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Amazon-delivery-drones-in-Papillon-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing"
+        }
+      ],
+      "chave": [
+        "physical",
+        "ai",
+        "big",
+        "year",
+        "came",
+        "warning",
+        "signs",
+        "possible",
+        "slowdown"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing"
+      ]
+    },
     {
       "slug": "reino-unido-debate-expansao-de-data-centers-para-ia-em-meio-a-riscos-20270101",
       "titulo": "Reino Unido debate expansão de data centers para IA em meio a riscos elétricos e metas ambientais",
