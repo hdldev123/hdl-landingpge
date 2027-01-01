@@ -1,8 +1,47 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01T13:13:15.286Z",
-  "proximaAtualizacao": "2027-01-01T17:05:00.000Z",
+  "atualizadoEm": "2027-01-01T17:14:36.874Z",
+  "proximaAtualizacao": "2027-01-01T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "bacterias-e-fragmentos-bacterianos-podem-ajustar-o-relogio-biologico-20270101",
+      "titulo": "Bactérias e fragmentos bacterianos podem ajustar o relógio biológico celular",
+      "subtitulo": "Pesquisadores descobrem que compostos liberados por microrganismos vivos ou inativados conseguem alterar ciclos circadianos em até doze horas em laboratório.",
+      "resumo": "Estudo liderado pelas universidades de Edimburgo e da Califórnia demonstra que bactérias atuam como sincronizadores do relógio celular em mamíferos, plantas e algas, alterando o ciclo circadiano mesmo quando estão mortas.",
+      "categoria": "ciencia",
+      "tags": [
+        "ciencia",
+        "biologia",
+        "relogio biologico",
+        "bacterias",
+        "microbiologia"
+      ],
+      "publicadoEm": "2027-01-01T17:14:36.874Z",
+      "tempoLeitura": 4,
+      "destaque": 5.97,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2189065780-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks"
+        }
+      ],
+      "chave": [
+        "bacterial",
+        "debris",
+        "reset",
+        "cells",
+        "internal",
+        "clocks"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks"
+      ]
+    },
     {
       "slug": "avanco-da-ia-fisica-acelera-automacao-em-fabricas-e-guerras-mas-20270101",
       "titulo": "Avanço da IA física acelera automação em fábricas e guerras mas enfrenta gargalos",
