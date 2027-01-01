@@ -1,0 +1,88 @@
+{
+  "versao": 1,
+  "slug": "app-e-site-da-caixa-enfrentam-instabilidade-antes-do-fim-das-apostas-20261231",
+  "titulo": "App e site da Caixa enfrentam instabilidade antes do fim das apostas da Mega da Virada",
+  "subtitulo": "Plataformas digitais registram grande volume de acessos simultâneos no último dia do ano, gerando filas virtuais e reclamações",
+  "resumo": "Usuários relatam falhas e lentidão no aplicativo e no site da Caixa Econômica Federal devido ao alto volume de acessos nas últimas horas do prazo de apostas da Mega da Virada.",
+  "categoria": "negocios",
+  "tags": [
+    "caixa",
+    "mega da virada",
+    "aplicativo",
+    "tecnologia"
+  ],
+  "publicadoEm": "2027-01-01T01:06:44.885Z",
+  "atualizadoEm": "2027-01-01T01:06:44.885Z",
+  "tempoLeitura": 2,
+  "palavras": 400,
+  "pontosChave": [
+    "Aplicativo e site da Caixa registraram instabilidade e filas virtuais.",
+    "Plataforma Downdetector contabilizou mais de 700 queixas por volta das 13h.",
+    "Banco atribuiu a lentidão ao volume elevado de acessos simultâneos."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "Milhares de brasileiros que deixaram para registrar os seus palpites de última hora enfrentaram sérios transtornos nesta quinta-feira ao tentar acessar as plataformas digitais do banco federal. O aplicativo e o portal online voltados para a realização de bilhetes apresentaram falhas significativas de funcionamento e mensagens de indisponibilidade.",
+        "A concentração maciça de acessos ocorreu nas horas que antecederam o fechamento definitivo do prazo para registrar as jogadas, marcado para as vinte e duas horas. O site especializado Downdetector, que rastreia interrupções em serviços virtuais, apontou um pico com mais de setecentas queixas de usuários por volta das treze horas."
+      ]
+    },
+    {
+      "titulo": "Fila virtual e mensagens de erro",
+      "paragrafos": [
+        "Quem tentou utilizar o sistema pelo celular deparou-se com avisos indicando que a ferramenta estava temporariamente inoperante para manutenções programadas ou precisou enfrentar uma sala de espera digital. Em vários momentos do dia, o tempo estimado de permanência na fila ultrapassou cinquenta e cinco minutos.",
+        "Em nota oficial distribuída à imprensa, a instituição financeira explicou que os canais eletrônicos receberam uma quantidade massiva de conexões ao mesmo tempo. Segundo o banco, o recurso de atendimento em etapas serve para organizar o fluxo e processar as jogadas de forma gradual."
+      ]
+    },
+    {
+      "titulo": "Medida preventiva nos sistemas",
+      "paragrafos": [
+        "A administração da empresa pública destacou que a ativação da barreira de espera possui caráter preventivo, tendo como objetivo principal proteger a integridade da infraestrutura tecnológica e evitar quedas totais mais graves. No entanto, a realizadora não detalhou reclamações pontuais de clientes afetados pelas falhas.",
+        "Enquanto alguns enfrentavam dificuldades no ambiente virtual, o valor mínimo para concorrer aos prêmios ficou estabelecido em seis reais para a modalidade simples com seis dezenas escolhidas, permitindo também a utilização da opção automatizada para seleção randômica."
+      ]
+    },
+    {
+      "titulo": "Regras e detalhes do sorteio",
+      "paragrafos": [
+        "A competição milionária segue os mesmos parâmetros dos concursos regulares da modalidade, exigindo a marcação correta de seis dezenas entre as sessenta disponíveis no volante. O diferencial histórico é que a quantia principal não acumula para o próximo concurso caso não haja vencedores na faixa máxima.",
+        "Se nenhum participante acertar todos os números sorteados, o montante é repassado integralmente para quem acertar cinco dezenas, seguindo a mesma lógica para quatro acertos caso a faixa anterior também fique vazia. O sorteio oficial está programado para acontecer no primeiro dia do ano."
+      ]
+    }
+  ],
+  "porQueImporta": "A instabilidade nos canais digitais da Caixa demonstra o enorme desafio de infraestrutura enfrentado por grandes instituições ao lidarem com picos extremos de tráfego em datas comerciais críticas, exigindo investimentos robustos em capacidade de servidores para evitar prejuízos aos usuários.",
+  "gancho": "Aplicativo e site da Caixa registram instabilidade no último dia de apostas da Mega da Virada.",
+  "chamada": "Instabilidade no app da Caixa",
+  "assuntosImagem": [
+    "Caixa Econômica Federal",
+    "Mega-Sena"
+  ],
+  "imagem": {
+    "url": "https://s2-g1.glbimg.com/e47MUcx3GyoBmQHfaSbfkkclaqk=/1700x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/j/D/IsgSPFRiKpzOfCQi7muQ/foto.jpg",
+    "largura": 1700,
+    "altura": 1065,
+    "tipo": "image/jpeg",
+    "fonte": "g1 Tecnologia"
+  },
+  "fontes": [
+    {
+      "nome": "g1 Tecnologia",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/12/31/app-da-caixa-sofre-instabilidade-nesta-quinta-feira.ghtml",
+      "titulo": "App e site da Caixa ficam fora do ar a poucas horas do fim das apostas da Mega da Virada",
+      "publicadoEm": "2026-12-31T16:25:22.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Olhar Digital",
+      "url": "https://olhardigital.com.br/2026/12/31/internet-e-redes-sociais/app-e-site-da-caixa-apresentam-instabilidade-a-poucas-horas-do-fim-das-apostas-da-mega-da-virada",
+      "titulo": "App e site da Caixa apresentam instabilidade a poucas horas do fim das apostas da Mega da Virada",
+      "publicadoEm": "2026-12-31T18:00:12.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2027-01-01T01:06:44.885Z"
+  }
+}

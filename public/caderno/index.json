@@ -1,8 +1,63 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-31T21:09:39.554Z",
-  "proximaAtualizacao": "2027-01-01T01:05:00.000Z",
+  "atualizadoEm": "2027-01-01T01:06:44.885Z",
+  "proximaAtualizacao": "2027-01-01T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "app-e-site-da-caixa-enfrentam-instabilidade-antes-do-fim-das-apostas-20261231",
+      "titulo": "App e site da Caixa enfrentam instabilidade antes do fim das apostas da Mega da Virada",
+      "subtitulo": "Plataformas digitais registram grande volume de acessos simultâneos no último dia do ano, gerando filas virtuais e reclamações",
+      "resumo": "Usuários relatam falhas e lentidão no aplicativo e no site da Caixa Econômica Federal devido ao alto volume de acessos nas últimas horas do prazo de apostas da Mega da Virada.",
+      "categoria": "negocios",
+      "tags": [
+        "caixa",
+        "mega da virada",
+        "aplicativo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2027-01-01T01:06:44.885Z",
+      "tempoLeitura": 2,
+      "destaque": 7.93,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/e47MUcx3GyoBmQHfaSbfkkclaqk=/1700x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/j/D/IsgSPFRiKpzOfCQi7muQ/foto.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/31/app-da-caixa-sofre-instabilidade-nesta-quinta-feira.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/31/internet-e-redes-sociais/app-e-site-da-caixa-apresentam-instabilidade-a-poucas-horas-do-fim-das-apostas-da-mega-da-virada"
+        }
+      ],
+      "chave": [
+        "app",
+        "site",
+        "caixa",
+        "poucas",
+        "horas",
+        "fim",
+        "apostas",
+        "mega",
+        "virada",
+        "apresentam",
+        "instabilidade",
+        "ficam",
+        "fora",
+        "ar"
+      ],
+      "entidades": [
+        "caixa",
+        "mega",
+        "virada"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/31/app-da-caixa-sofre-instabilidade-nesta-quinta-feira.ghtml",
+        "https://olhardigital.com.br/2026/12/31/internet-e-redes-sociais/app-e-site-da-caixa-apresentam-instabilidade-a-poucas-horas-do-fim-das-apostas-da-mega-da-virada"
+      ]
+    },
     {
       "slug": "headset-gamer-jbl-e-box-de-arte-de-death-stranding-entram-em-oferta-20261231",
       "titulo": "Headset gamer JBL e box de arte de Death Stranding entram em oferta",
