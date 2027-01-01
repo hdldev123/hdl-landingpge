@@ -1,8 +1,52 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01T01:06:44.885Z",
-  "proximaAtualizacao": "2027-01-01T09:05:00.000Z",
+  "atualizadoEm": "2027-01-01T09:05:29.115Z",
+  "proximaAtualizacao": "2027-01-01T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "reino-unido-debate-expansao-de-data-centers-para-ia-em-meio-a-riscos-20270101",
+      "titulo": "Reino Unido debate expansão de data centers para IA em meio a riscos elétricos e metas ambientais",
+      "subtitulo": "Parlamentares alertam para impacto na rede de energia após empresas solicitarem quase 80 gigawatts em novos centros de computação para suportar demandas de inteligência artificial.",
+      "resumo": "Comitê parlamentar britânico avalia impacto da corrida por data centers voltados à inteligência artificial, alertando para consumo excessivo de energia, água e riscos para as metas climáticas do país.",
+      "categoria": "nuvem",
+      "tags": [
+        "data center",
+        "inteligência artificial",
+        "reino unido",
+        "energia",
+        "nuvem"
+      ],
+      "publicadoEm": "2027-01-01T09:05:29.115Z",
+      "tempoLeitura": 3,
+      "destaque": 5.54,
+      "imagem": {
+        "url": "https://media.guim.co.uk/b06cb76a8d1930cd7908c77e28a524a5ece8ed02/1342_0_6726_5381/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins"
+        }
+      ],
+      "chave": [
+        "risks",
+        "economy",
+        "environment",
+        "datacentre",
+        "rollout",
+        "bungled",
+        "mp",
+        "warns"
+      ],
+      "entidades": [
+        "mp",
+        "unido"
+      ],
+      "urls": [
+        "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins"
+      ]
+    },
     {
       "slug": "app-e-site-da-caixa-enfrentam-instabilidade-antes-do-fim-das-apostas-20261231",
       "titulo": "App e site da Caixa enfrentam instabilidade antes do fim das apostas da Mega da Virada",
