@@ -67,6 +67,13 @@ export function tempoRelativo(iso, agora) {
   return diff >= 0 ? `em ${texto}` : `há ${texto}`;
 }
 
+const fmtDiaCheio = new Intl.DateTimeFormat('pt-BR', {
+  timeZone: 'UTC', weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric',
+});
+
+/** "2027-01-05" -> "ter., 05/01/2027"; vazio -> "—". */
+export const formatarDia = (dia) => (dia ? fmtDiaCheio.format(new Date(`${dia}T00:00:00Z`)) : '—');
+
 /** Chave AAAA-MM-DD do dia em Brasília. */
 export const chaveDia = (iso) => fmtDia.format(new Date(iso));
 
@@ -83,14 +90,16 @@ export const ROTULOS_TIPO = {
   coleta: 'Coleta de notícia',
   instagram: 'Post no Instagram',
   newsletter: 'Newsletter',
+  reel: 'Reel próprio',
 };
 
 export const ROTULOS_FORMATO = { carrossel: 'Carrossel', reel: 'Reel automático' };
 /** Rótulos do painel de desempenho: inclui o Reel autoral, que não é um horário fixo. */
 export const ROTULOS_FORMATO_DESEMPENHO = { ...ROTULOS_FORMATO, 'reel-autoral': 'Reel autoral' };
 
-/** Rótulo de um item do cronograma: "Carrossel no Instagram", "Reel no Instagram" ou o rótulo do tipo. */
+/** Rótulo de um item do cronograma: "Carrossel no Instagram", "Reel: título" ou o rótulo do tipo. */
 export function rotuloItem(item) {
+  if (item.tipo === 'reel') return `Reel: ${item.titulo}`;
   if (item.tipo === 'instagram' && ROTULOS_FORMATO[item.formato]) return `${ROTULOS_FORMATO[item.formato]} no Instagram`;
   return ROTULOS_TIPO[item.tipo];
 }
@@ -109,7 +118,7 @@ export const formatarSegundos = (v) => (Number.isFinite(v) ? `${fmtSegundos.form
 /** Fração 0-1 -> "2,5%". */
 export const formatarPercentual = (v) => `${fmtPercentual.format((Number.isFinite(v) ? v : 0) * 100)}%`;
 
-/** Mistura coletas, posts e newsletters em ordem cronológica. */
+/** Mistura coletas, posts, Reels próprios e newsletters em ordem cronológica. */
 export function montarCronograma(previsao = {}) {
   const itens = [];
   for (const tipo of ['coleta', 'instagram', 'newsletter']) {
@@ -120,8 +129,14 @@ export function montarCronograma(previsao = {}) {
     const lista = tipo === 'coleta' ? previsao.coletas : previsao[tipo];
     for (const iso of lista || []) itens.push({ iso, tipo });
   }
-  const ordem = { coleta: 0, instagram: 1, newsletter: 2 };
+  for (const { iso, titulo } of previsao.reels || []) itens.push({ iso, tipo: 'reel', titulo });
+  const ordem = { coleta: 0, instagram: 1, reel: 2, newsletter: 3 };
   return itens.sort((a, b) => Date.parse(a.iso) - Date.parse(b.iso) || ordem[a.tipo] - ordem[b.tipo]);
+}
+
+/** O post do Instagram que sai primeiro: automático ou Reel próprio. */
+export function proximoPost(previsao = {}) {
+  return [previsao.instagram?.[0], previsao.reels?.[0]?.iso].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
 }
 
 /** [{ chave, rotulo, itens }] agrupado por dia de Brasília, mantendo a ordem. */

@@ -1,8 +1,633 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-30T19:17:29.345Z",
-  "proximaAtualizacao": "2026-12-30T23:05:00.000Z",
+  "atualizadoEm": "2027-01-02T09:10:28.619Z",
+  "proximaAtualizacao": "2027-01-02T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "entenda-o-significado-da-capacidade-em-servicos-de-uma-lava-loucas-20270102",
+      "titulo": "Entenda o significado da capacidade em serviços de uma lava-louças",
+      "subtitulo": "Saiba como escolher a máquina ideal avaliando os hábitos de consumo e o espaço disponível na cozinha",
+      "resumo": "A quantidade de serviços em uma lava-louças indica o volume de utensílios que o aparelho suporta, mas a escolha correta depende dos hábitos culinários e do espaço.",
+      "categoria": "negocios",
+      "tags": [
+        "eletrodomésticos",
+        "cozinha",
+        "consumo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2027-01-02T09:10:28.619Z",
+      "tempoLeitura": 2,
+      "destaque": 4.98,
+      "imagem": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/New_York_Stock_Exchange_-_panoramio_%282%29.jpg/1280px-New_York_Stock_Exchange_-_panoramio_%282%29.jpg",
+        "fonte": "Wikimedia Commons",
+        "reserva": true
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/eletro/o-que-quer-dizer-a-quantidade-de-servicos-de-uma-lava-loucas-saiba-antes-de-comprar"
+        }
+      ],
+      "chave": [
+        "quer",
+        "dizer",
+        "quantidade",
+        "servicos",
+        "lava-loucas",
+        "saiba",
+        "antes",
+        "comprar"
+      ],
+      "entidades": [
+        "saiba"
+      ],
+      "urls": [
+        "https://canaltech.com.br/eletro/o-que-quer-dizer-a-quantidade-de-servicos-de-uma-lava-loucas-saiba-antes-de-comprar"
+      ]
+    },
+    {
+      "slug": "pesquisadores-recriam-ondas-quanticas-complexas-usando-filme-de-agua-20270101",
+      "titulo": "Pesquisadores recriam ondas quânticas complexas usando filme de água e sabão",
+      "subtitulo": "Experimento de baixo custo com lâmina de detergente reproduz padrões de fluidos quânticos e facilita observações em laboratório",
+      "resumo": "Cientistas da Universidade Tsinghua demonstraram que ondulações em películas de sabão compartilham o mesmo comportamento matemático de fluidos quânticos, abrindo caminho para estudos mais acessíveis.",
+      "categoria": "ciencia",
+      "tags": [
+        "ciencia",
+        "fisica",
+        "pesquisa",
+        "estudo"
+      ],
+      "publicadoEm": "2027-01-02T01:15:03.144Z",
+      "tempoLeitura": 4,
+      "destaque": 5.07,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1287697251-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles"
+        }
+      ],
+      "chave": [
+        "exotic",
+        "quantum",
+        "vortexes",
+        "modeled",
+        "soap",
+        "bubbles"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles"
+      ]
+    },
+    {
+      "slug": "o-que-esperar-dos-principais-lancamentos-automotivos-no-brasil-para-20270101",
+      "titulo": "O que esperar dos principais lançamentos automotivos no Brasil para 2027",
+      "subtitulo": "Fabricantes preparam uma forte ofensiva com novos hatches eletrificados, picapes e SUVs híbridos flex para o mercado nacional",
+      "resumo": "O setor automotivo brasileiro prepara uma grande movimentação para 2027, com foco em eletrificação, novas picapes e SUVs de marcas como BYD, Fiat, Volkswagen e Leapmotor.",
+      "categoria": "negocios",
+      "tags": [
+        "mercado de tecnologia",
+        "carros",
+        "inovação",
+        "indústria"
+      ],
+      "publicadoEm": "2027-01-01T21:06:43.895Z",
+      "tempoLeitura": 3,
+      "destaque": 8.84,
+      "imagem": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/BYD_Zhengzhou_All-Terrain_Circuit_entrance.png/1280px-BYD_Zhengzhou_All-Terrain_Circuit_entrance.png",
+        "fonte": "Wikimedia Commons",
+        "modo": "inteira"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/carros/quais-carros-a-byd-vai-lancar-no-brasil-em-2027"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/carros/10-carros-que-serao-lancados-no-brasil-em-2027"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/carros/quais-carros-a-fiat-vai-lancar-no-brasil-em-2027"
+        }
+      ],
+      "chave": [
+        "carros",
+        "brasil",
+        "2027",
+        "quais",
+        "byd",
+        "vai",
+        "lancar",
+        "10",
+        "serao",
+        "lancados",
+        "fiat",
+        "fecha",
+        "2026",
+        "quarta",
+        "marca",
+        "vende"
+      ],
+      "entidades": [
+        "byd",
+        "brasil",
+        "fiat"
+      ],
+      "urls": [
+        "https://canaltech.com.br/carros/quais-carros-a-byd-vai-lancar-no-brasil-em-2027",
+        "https://canaltech.com.br/carros/10-carros-que-serao-lancados-no-brasil-em-2027",
+        "https://canaltech.com.br/carros/quais-carros-a-fiat-vai-lancar-no-brasil-em-2027",
+        "https://olhardigital.com.br/2027/01/01/pro/byd-fecha-2026-como-a-quarta-marca-que-mais-vende-carros-no-brasil"
+      ]
+    },
+    {
+      "slug": "bacterias-e-fragmentos-bacterianos-podem-ajustar-o-relogio-biologico-20270101",
+      "titulo": "Bactérias e fragmentos bacterianos podem ajustar o relógio biológico celular",
+      "subtitulo": "Pesquisadores descobrem que compostos liberados por microrganismos vivos ou inativados conseguem alterar ciclos circadianos em até doze horas em laboratório.",
+      "resumo": "Estudo liderado pelas universidades de Edimburgo e da Califórnia demonstra que bactérias atuam como sincronizadores do relógio celular em mamíferos, plantas e algas, alterando o ciclo circadiano mesmo quando estão mortas.",
+      "categoria": "ciencia",
+      "tags": [
+        "ciencia",
+        "biologia",
+        "relogio biologico",
+        "bacterias",
+        "microbiologia"
+      ],
+      "publicadoEm": "2027-01-01T17:14:36.874Z",
+      "tempoLeitura": 4,
+      "destaque": 5.97,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2189065780-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks"
+        }
+      ],
+      "chave": [
+        "bacterial",
+        "debris",
+        "reset",
+        "cells",
+        "internal",
+        "clocks"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks"
+      ]
+    },
+    {
+      "slug": "avanco-da-ia-fisica-acelera-automacao-em-fabricas-e-guerras-mas-20270101",
+      "titulo": "Avanço da IA física acelera automação em fábricas e guerras mas enfrenta gargalos",
+      "subtitulo": "A expansão de robôs logísticos e drones militares esbarra em limitações de hardware, dados e segurança no mundo real",
+      "resumo": "Sistemas de inteligência artificial física avançam em galpões e frentes de combate, mas entraves de processamento e dados ainda impedem a substituição humana irrestrita.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "robótica",
+        "automação",
+        "drones",
+        "ia"
+      ],
+      "publicadoEm": "2027-01-01T13:13:15.286Z",
+      "tempoLeitura": 4,
+      "destaque": 5.83,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Amazon-delivery-drones-in-Papillon-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing"
+        }
+      ],
+      "chave": [
+        "physical",
+        "ai",
+        "big",
+        "year",
+        "came",
+        "warning",
+        "signs",
+        "possible",
+        "slowdown"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing"
+      ]
+    },
+    {
+      "slug": "reino-unido-debate-expansao-de-data-centers-para-ia-em-meio-a-riscos-20270101",
+      "titulo": "Reino Unido debate expansão de data centers para IA em meio a riscos elétricos e metas ambientais",
+      "subtitulo": "Parlamentares alertam para impacto na rede de energia após empresas solicitarem quase 80 gigawatts em novos centros de computação para suportar demandas de inteligência artificial.",
+      "resumo": "Comitê parlamentar britânico avalia impacto da corrida por data centers voltados à inteligência artificial, alertando para consumo excessivo de energia, água e riscos para as metas climáticas do país.",
+      "categoria": "nuvem",
+      "tags": [
+        "data center",
+        "inteligência artificial",
+        "reino unido",
+        "energia",
+        "nuvem"
+      ],
+      "publicadoEm": "2027-01-01T09:05:29.115Z",
+      "tempoLeitura": 3,
+      "destaque": 5.54,
+      "imagem": {
+        "url": "https://media.guim.co.uk/b06cb76a8d1930cd7908c77e28a524a5ece8ed02/1342_0_6726_5381/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins"
+        }
+      ],
+      "chave": [
+        "risks",
+        "economy",
+        "environment",
+        "datacentre",
+        "rollout",
+        "bungled",
+        "mp",
+        "warns"
+      ],
+      "entidades": [
+        "mp",
+        "unido"
+      ],
+      "urls": [
+        "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins"
+      ]
+    },
+    {
+      "slug": "app-e-site-da-caixa-enfrentam-instabilidade-antes-do-fim-das-apostas-20261231",
+      "titulo": "App e site da Caixa enfrentam instabilidade antes do fim das apostas da Mega da Virada",
+      "subtitulo": "Plataformas digitais registram grande volume de acessos simultâneos no último dia do ano, gerando filas virtuais e reclamações",
+      "resumo": "Usuários relatam falhas e lentidão no aplicativo e no site da Caixa Econômica Federal devido ao alto volume de acessos nas últimas horas do prazo de apostas da Mega da Virada.",
+      "categoria": "negocios",
+      "tags": [
+        "caixa",
+        "mega da virada",
+        "aplicativo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2027-01-01T01:06:44.885Z",
+      "tempoLeitura": 2,
+      "destaque": 7.93,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/e47MUcx3GyoBmQHfaSbfkkclaqk=/1700x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/j/D/IsgSPFRiKpzOfCQi7muQ/foto.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/31/app-da-caixa-sofre-instabilidade-nesta-quinta-feira.ghtml"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/31/internet-e-redes-sociais/app-e-site-da-caixa-apresentam-instabilidade-a-poucas-horas-do-fim-das-apostas-da-mega-da-virada"
+        }
+      ],
+      "chave": [
+        "app",
+        "site",
+        "caixa",
+        "poucas",
+        "horas",
+        "fim",
+        "apostas",
+        "mega",
+        "virada",
+        "apresentam",
+        "instabilidade",
+        "ficam",
+        "fora",
+        "ar"
+      ],
+      "entidades": [
+        "caixa",
+        "mega",
+        "virada"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/31/app-da-caixa-sofre-instabilidade-nesta-quinta-feira.ghtml",
+        "https://olhardigital.com.br/2026/12/31/internet-e-redes-sociais/app-e-site-da-caixa-apresentam-instabilidade-a-poucas-horas-do-fim-das-apostas-da-mega-da-virada"
+      ]
+    },
+    {
+      "slug": "headset-gamer-jbl-e-box-de-arte-de-death-stranding-entram-em-oferta-20261231",
+      "titulo": "Headset gamer JBL e box de arte de Death Stranding entram em oferta",
+      "subtitulo": "Plataformas de e-commerce trazem descontos em acessórios de áudio e colecionáveis para fãs de jogos eletrônicos",
+      "resumo": "O mercado de tecnologia e games registra descontos relevantes em acessórios de áudio e livros de colecionador. O headset JBL Quantum 100M2 aparece com desconto na Amazon, enquanto o box especial com os livros de arte de Death Stranding ganha opção de parcelamento sem juros.",
+      "categoria": "hardware",
+      "tags": [
+        "hardware",
+        "games",
+        "jbl",
+        "amazon"
+      ],
+      "publicadoEm": "2026-12-31T21:09:39.554Z",
+      "tempoLeitura": 2,
+      "destaque": 9.09,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2026/01/jbl-quantum-100m2-achados-1536x864.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/achados/custo-beneficio-jbl-quantum-100m2-custa-menos-de-r-155-na-amazon"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/edicao-limitada-box-a-arte-de-death-stranding-1-e-2-por-10x-de-r-57-na-amazon"
+        }
+      ],
+      "chave": [
+        "amazon",
+        "custo-beneficio",
+        "jbl",
+        "quantum",
+        "100m2",
+        "custa",
+        "155",
+        "edicao",
+        "limitada",
+        "box",
+        "arte",
+        "death",
+        "stranding",
+        "10x",
+        "57"
+      ],
+      "entidades": [
+        "jbl",
+        "quantum",
+        "100m2",
+        "r",
+        "amazon",
+        "limitada",
+        "box",
+        "arte",
+        "death",
+        "stranding",
+        "10x"
+      ],
+      "urls": [
+        "https://tecnoblog.net/achados/custo-beneficio-jbl-quantum-100m2-custa-menos-de-r-155-na-amazon",
+        "https://canaltech.com.br/games/edicao-limitada-box-a-arte-de-death-stranding-1-e-2-por-10x-de-r-57-na-amazon"
+      ]
+    },
+    {
+      "slug": "samsung-apresenta-linha-odyssey-2027-com-telas-oled-que-alcancam-ate-20261231",
+      "titulo": "Samsung apresenta linha Odyssey 2027 com telas OLED que alcançam até 720 Hz",
+      "subtitulo": "Novos monitores gamers trazem painéis QD-OLED de quinta geração, modos com frequências dinâmicas e opção de 57 polegadas.",
+      "resumo": "A Samsung revelou seis monitores da família Odyssey para a CES 2027, incluindo modelos OLED com taxas de até 720 Hz, opções desenvolvidas com a Razer e telas ultrawide com formatos variados.",
+      "categoria": "hardware",
+      "tags": [
+        "samsung",
+        "odyssey",
+        "monitores",
+        "oled",
+        "hardware"
+      ],
+      "publicadoEm": "2026-12-31T17:09:34.916Z",
+      "tempoLeitura": 3,
+      "destaque": 6.06,
+      "imagem": {
+        "url": "https://www.engadget.com/img/gallery/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces/l-intro-1798661539.jpg",
+        "fonte": "Engadget"
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/hardware/samsung-revela-seis-monitores-odyssey-para-ces-2027-com-tela-oled-de-ate-720-hz"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2360357/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces"
+        }
+      ],
+      "chave": [
+        "samsung",
+        "oled",
+        "ces",
+        "bringing",
+        "tv-sized",
+        "gaming",
+        "monitor",
+        "revela",
+        "seis",
+        "monitores",
+        "odyssey",
+        "2027",
+        "tela",
+        "720",
+        "hz"
+      ],
+      "entidades": [
+        "tv-sized",
+        "oled",
+        "ces",
+        "odyssey",
+        "hz"
+      ],
+      "urls": [
+        "https://canaltech.com.br/hardware/samsung-revela-seis-monitores-odyssey-para-ces-2027-com-tela-oled-de-ate-720-hz",
+        "https://www.engadget.com/2360357/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces"
+      ]
+    },
+    {
+      "slug": "espacial-teria-usado-tecnologia-da-concorrente-para-treinar-20261231",
+      "titulo": "Espacial teria usado tecnologia da concorrente para treinar inteligência artificial",
+      "subtitulo": "Relatos apontam que modelos da Anthropic teriam aprimorado o assistente Grok por mais de um ano, gerando polêmica no setor",
+      "resumo": "Investigações apontam que a SpaceX utilizou modelos da Anthropic para treinar o assistente Grok, contornando bloqueios e regras de termos de serviço, enquanto executivos minimizam o caso e mantêm parcerias comerciais bilionárias.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "spacex",
+        "anthropic",
+        "grok",
+        "elon musk"
+      ],
+      "publicadoEm": "2026-12-31T13:06:46.910Z",
+      "tempoLeitura": 3,
+      "destaque": 8.75,
+      "imagem": {
+        "url": "https://s2-g1.glbimg.com/VDDdXFuJjjS2SSS5HPMpF5e6Yng=/3797x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/3/i/XQEkCVT86apbAqipFRsg/2026-09-30t002232z-896588131-rc28tna9yyzz-rtrmadp-3-usa-ai-whitehouse.jpg",
+        "fonte": "g1 Tecnologia"
+      },
+      "fontes": [
+        {
+          "nome": "g1 Tecnologia",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/31/assistente-de-ia-da-spacex-teria-sido-treinado-indevidamente-com-tecnologia-da-anthropic-musk-minimiza-o-caso.ghtml"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok"
+        }
+      ],
+      "chave": [
+        "spacex",
+        "anthropic",
+        "reportedly",
+        "used",
+        "ai",
+        "models",
+        "train",
+        "grok",
+        "assistente",
+        "ia",
+        "teria",
+        "sido",
+        "treinado",
+        "indevidamente",
+        "tecnologia",
+        "musk",
+        "minimiza",
+        "caso"
+      ],
+      "entidades": [
+        "spacex",
+        "anthropic",
+        "grok",
+        "musk"
+      ],
+      "urls": [
+        "https://g1.globo.com/tecnologia/noticia/2026/12/31/assistente-de-ia-da-spacex-teria-sido-treinado-indevidamente-com-tecnologia-da-anthropic-musk-minimiza-o-caso.ghtml",
+        "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok"
+      ]
+    },
+    {
+      "slug": "eua-sancionam-lei-que-proibe-contratos-sobre-guerras-e-mortes-em-20261231",
+      "titulo": "EUA sancionam lei que proíbe contratos sobre guerras e mortes em mercados de previsão",
+      "subtitulo": "Legislação mira plataformas como Polymarket e Kalshi após episódios suspeitos de negociação com dados confidenciais e vazamentos militares.",
+      "resumo": "O governo norte-americano sancionou a lei que impede mercados de previsão financeira de ofertar apostas sobre conflitos armados, atentados, assassinatos e falecimento de indivíduos. A medida atinge plataformas digitais como Polymarket e Kalshi após casos envolvendo uso de informações sigilosas.",
+      "categoria": "negocios",
+      "tags": [
+        "mercados de previsao",
+        "polymarket",
+        "kalshi",
+        "regulamentacao",
+        "mercado de tecnologia"
+      ],
+      "publicadoEm": "2026-12-31T09:05:30.137Z",
+      "tempoLeitura": 3,
+      "destaque": 14.74,
+      "imagem": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STKS527_PREDICTION_MARKETS_CVIRGINIA3_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "fonte": "The Verge"
+      },
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law"
+        },
+        {
+          "nome": "Engadget",
+          "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act"
+        }
+      ],
+      "chave": [
+        "trump",
+        "signs",
+        "market",
+        "ban",
+        "prediction",
+        "death",
+        "gambling",
+        "involving",
+        "war",
+        "bets",
+        "act",
+        "banning",
+        "wagers",
+        "wars",
+        "legislation",
+        "chinese",
+        "cars",
+        "us"
+      ],
+      "entidades": [
+        "death",
+        "bets",
+        "act",
+        "chinese",
+        "eua"
+      ],
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+        "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+        "https://www.engadget.com/2360764/trump-signs-death-bets-act"
+      ]
+    },
+    {
+      "slug": "estudantes-hackeiam-antena-da-starlink-e-faturam-alto-20261230",
+      "titulo": "Estudantes hackeiam antena da Starlink e faturam alto",
+      "subtitulo": "Pesquisadores da Áustria assumem controle remoto de terminal da SpaceX e recebem recompensa financeira",
+      "resumo": "Dois estudantes universitários da Áustria descobriram falhas de segurança em uma antena da Starlink e ganharam uma recompensa de cem mil dólares da SpaceX após demonstrarem invasão sem contato físico.",
+      "categoria": "seguranca",
+      "tags": [
+        "segurança digital",
+        "starlink",
+        "spacex",
+        "vulnerabilidade",
+        "hacker"
+      ],
+      "publicadoEm": "2026-12-30T22:10:55.138Z",
+      "tempoLeitura": 3,
+      "destaque": 9.23,
+      "imagem": {
+        "url": "https://files.tecnoblog.net/wp-content/uploads/2025/04/Capa-Starlink-Mini.png",
+        "fonte": "Tecnoblog"
+      },
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/estudantes-hackeiam-antena-da-starlink-e-ganham-r-568-mil"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/seguranca/tcc-de-milhoes-estudantes-hackeiam-antena-da-starlink-e-ganham-recompensa"
+        }
+      ],
+      "chave": [
+        "estudantes",
+        "hackeiam",
+        "antena",
+        "starlink",
+        "ganham",
+        "568",
+        "mil",
+        "tcc",
+        "milhoes",
+        "recompensa"
+      ],
+      "entidades": [
+        "starlink",
+        "r",
+        "tcc",
+        "estudantes"
+      ],
+      "urls": [
+        "https://tecnoblog.net/noticias/estudantes-hackeiam-antena-da-starlink-e-ganham-r-568-mil",
+        "https://canaltech.com.br/seguranca/tcc-de-milhoes-estudantes-hackeiam-antena-da-starlink-e-ganham-recompensa"
+      ]
+    },
     {
       "slug": "audio-vazado-expoe-falas-polemicas-do-chefe-de-ia-da-meta-sobre-o-20261230",
       "titulo": "Áudio vazado expõe falas polêmicas do chefe de IA da Meta sobre o futuro do trabalho",
@@ -53,7 +678,9 @@
       ],
       "urls": [
         "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-        "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments"
+        "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments",
+        "https://tecnoblog.net/noticias/chefe-da-meta-chama-humanos-de-retardados-e-diz-que-ia-nos-suplantara-depois-pede-desculpas",
+        "https://g1.globo.com/tecnologia/noticia/2026/12/30/diretor-da-meta-pede-desculpas-apos-chamar-humanos-de-retardados-e-dizer-que-ia-vai-substitui-los.ghtml"
       ]
     },
     {

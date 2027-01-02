@@ -6,6 +6,7 @@ import {
   proximasNewsletters, modoAntigo,
 } from '../caderno/agenda.js';
 import { CHAVE_AUTORAIS, chaveMetricas, resumirMetricas } from '../caderno/metricas.js';
+import { chaveReelPublicado, lerReels } from '../caderno/reels.js';
 import { lerJson } from './registro.js';
 
 const TIMEOUT_MS = 8000;
@@ -82,6 +83,18 @@ async function lerDesempenho(redis, posts, agoraMs) {
     .map((m) => (m.titulo || !titulos.get(m.slug) ? m : { ...m, titulo: titulos.get(m.slug) }));
   lista.push(...await lerAutorais(redis, agoraMs));
   return resumirMetricas(lista);
+}
+
+/** Próximos Reels próprios, ligados e ainda não publicados: [{ iso, titulo }]. */
+async function proximosReels(redis, agoraMs, quantidade = 4) {
+  const futuros = (await lerReels(redis))
+    .filter((r) => r.ativo)
+    .map((r) => ({ id: r.id, titulo: r.titulo, iso: new Date(`${r.data}T${String(r.hora).padStart(2, '0')}:00:00-03:00`).toISOString() }))
+    .filter((r) => Date.parse(r.iso) > agoraMs)
+    .sort((a, b) => a.iso.localeCompare(b.iso));
+  if (!futuros.length) return [];
+  const marcas = await lerChaves(redis, futuros.map((r) => chaveReelPublicado(r.id)));
+  return futuros.filter((_, i) => !marcas[i]).slice(0, quantidade).map(({ iso, titulo }) => ({ iso, titulo }));
 }
 
 async function lerExecucoes(fetchFn, env) {
@@ -181,7 +194,15 @@ export async function montarPainelAgenda({ redis, env, agora, fetch: fetchInjeta
     instagram: proximasPostagens(config, { agora: agoraDate, ultimaPublicacao, pendentes: pendentesInstagram, quantidade: 4 }),
     instagramDetalhada: proximasPostagensDetalhadas(config, { agora: agoraDate, ultimaPublicacao, pendentes: pendentesInstagram, quantidade: 4 }),
     newsletter: proximasNewsletters(agoraDate, 3),
+    reels: [],
   };
+  if (config.instagram.ativo) {
+    try {
+      previsao.reels = await proximosReels(redis, agoraDate.getTime());
+    } catch {
+      avisos.push('Não foi possível ler os Reels agendados.');
+    }
+  }
 
   let desempenho = null;
   try {

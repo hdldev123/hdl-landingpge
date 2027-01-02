@@ -28,6 +28,18 @@ test('criarReel: parâmetros sem trial', async () => {
   assert.equal(p.get('upload_type'), 'resumable');
   assert.equal(p.get('caption'), 'Oi');
   assert.equal(p.has('trial_params'), false);
+  assert.equal(p.has('thumb_offset'), false);
+  assert.equal(p.has('share_to_feed'), false);
+});
+
+test('criarReel: capa e grade do perfil; buscarLink devolve o endereço do post', async () => {
+  const f = fetchFalso({ corpo: { id: 'c3', permalink: 'https://instagram.test/p' } });
+  await cliente(f).criarReel({ legenda: 'x', capaMs: 0, noFeed: true });
+  const p = new URLSearchParams(f.chamadas[0].init.body);
+  assert.equal(p.get('thumb_offset'), '0');
+  assert.equal(p.get('share_to_feed'), 'true');
+  assert.equal(await cliente(f).buscarLink('m1'), 'https://instagram.test/p');
+  assert.match(f.chamadas[1].url, /\/m1\?fields=permalink$/);
 });
 
 test('criarReel: trial envia trial_params com a graduação', async () => {

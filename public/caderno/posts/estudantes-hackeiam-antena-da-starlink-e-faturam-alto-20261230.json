@@ -1,0 +1,91 @@
+{
+  "versao": 1,
+  "slug": "estudantes-hackeiam-antena-da-starlink-e-faturam-alto-20261230",
+  "titulo": "Estudantes hackeiam antena da Starlink e faturam alto",
+  "subtitulo": "Pesquisadores da Áustria assumem controle remoto de terminal da SpaceX e recebem recompensa financeira",
+  "resumo": "Dois estudantes universitários da Áustria descobriram falhas de segurança em uma antena da Starlink e ganharam uma recompensa de cem mil dólares da SpaceX após demonstrarem invasão sem contato físico.",
+  "categoria": "seguranca",
+  "tags": [
+    "segurança digital",
+    "starlink",
+    "spacex",
+    "vulnerabilidade",
+    "hacker"
+  ],
+  "publicadoEm": "2026-12-30T22:10:55.138Z",
+  "atualizadoEm": "2026-12-30T22:10:55.138Z",
+  "tempoLeitura": 3,
+  "palavras": 434,
+  "pontosChave": [
+    "Estudantes austríacos invadiram antena da Starlink remotamente.",
+    "A SpaceX pagou cem mil dólares aos pesquisadores.",
+    "A falha foi corrigida no mesmo dia da notificação.",
+    "O trabalho começou como um projeto universitário."
+  ],
+  "secoes": [
+    {
+      "titulo": "A pesquisa e a invasão remota",
+      "paragrafos": [
+        "Dois estudantes da Universidade Técnica de Viena alcançaram um feito inédito no setor de telecomunicações via satélite ao assumirem o comando total de um terminal de internet da Starlink sem precisar de qualquer modificação física. Georg Felber e Johannes Berndorfer revelaram os detalhes da pesquisa durante um grande congresso de segurança digital realizado em solo alemão no final de dezembro.",
+        "O projeto acadêmico teve início quando Felber analisava serviços orbitais modernos e decidiu focar na tecnologia da empresa comandada por Elon Musk. Ao lado de Berndorfer, especialista em sistemas robóticos, a dupla adquiriu dois aparelhos usados para analisar minuciosamente o código do firmware e o funcionamento interno das peças."
+      ]
+    },
+    {
+      "titulo": "Exploração de falhas e software",
+      "paragrafos": [
+        "Durante a investigação técnica, os universitários descobriram brechas que permitiram burlar os protocolos de proteção do sistema operacional Linux que equipa os terminais de internet. Uma das falhas identificadas possibilitava a inserção de comandos remotos não autorizados, enquanto outra brecha concedia o nível máximo de privilégios aos invasores.",
+        "Os pesquisadores destacaram que o ataque dependia exclusivamente de conexão com a rede local onde o equipamento estava operando, dispensando qualquer tipo de interferência direta nos circuitos eletrônicos. A demonstração não ofereceu riscos aos satélites em órbita nem aos dados de outros clientes do serviço."
+      ]
+    },
+    {
+      "titulo": "Recompensa e correção imediata",
+      "paragrafos": [
+        "A dupla reportou as fragilidades encontradas diretamente à empresa responsável em março, mantendo os dados em sigilo até a apresentação pública. Segundo os estudantes, a resposta da companhia ocorreu em tempo recorde e a correção foi aplicada no mesmo dia, surpreendendo os pesquisadores pela rapidez na solução do problema.",
+        "Como reconhecimento pelo trabalho de identificação de vulnerabilidades, a corporação concedeu aos jovens uma premiação em dinheiro equivalente a cem mil dólares. Além do valor pago, a empresa enviou hardwares especiais para testes e convidou a dupla para debater melhorias de segurança com os engenheiros responsáveis pelo software."
+      ]
+    },
+    {
+      "titulo": "Atualização e impacto atual",
+      "paragrafos": [
+        "A correção de segurança disponibilizada pela companhia aeroespacial já integra as versões recentes do firmware distribuído aos terminais ao redor do mundo. Como as atualizações ocorrem de forma automatizada pela rede, a maioria dos aparelhos em funcionamento diário já se encontra protegida contra esse tipo específico de ataque.",
+        "Especialistas recomendam que antenas mantidas desligadas por longos períodos realizem uma verificação manual por meio do aplicativo oficial para garantir que o sistema receba os pacotes de correção mais recentes. Atualmente, os jovens mantêm parceria técnica com a companhia para fortalecer a blindagem dos dispositivos."
+      ]
+    }
+  ],
+  "porQueImporta": "O caso demonstra a importância de programas de identificação de falhas para a segurança digital de grandes corporações. Para o mercado brasileiro e global, a resposta rápida da empresa evidencia que testes rigorosos de software protegem infraestruturas críticas contra acessos não autorizados.",
+  "gancho": "Estudantes ganham mais de quinhentos mil reais após hackear antena da Starlink sem nenhum contato físico.",
+  "chamada": "Estudantes hackeiam Starlink",
+  "assuntosImagem": [
+    "Starlink",
+    "SpaceX",
+    "Elon Musk"
+  ],
+  "imagem": {
+    "url": "https://files.tecnoblog.net/wp-content/uploads/2025/04/Capa-Starlink-Mini.png",
+    "largura": 1920,
+    "altura": 1080,
+    "tipo": "image/png",
+    "fonte": "Tecnoblog"
+  },
+  "fontes": [
+    {
+      "nome": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/estudantes-hackeiam-antena-da-starlink-e-ganham-r-568-mil",
+      "titulo": "Estudantes hackeiam antena da Starlink e ganham R$ 568 mil",
+      "publicadoEm": "2026-12-30T17:02:19.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/seguranca/tcc-de-milhoes-estudantes-hackeiam-antena-da-starlink-e-ganham-recompensa",
+      "titulo": "TCC de milhões: Estudantes hackeiam antena da Starlink e ganham recompensa",
+      "publicadoEm": "2026-12-29T17:01:00.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-30T22:10:55.138Z"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "eua-sancionam-lei-que-proibe-contratos-sobre-guerras-e-mortes-em-20261231",
+  "titulo": "EUA sancionam lei que proíbe contratos sobre guerras e mortes em mercados de previsão",
+  "subtitulo": "Legislação mira plataformas como Polymarket e Kalshi após episódios suspeitos de negociação com dados confidenciais e vazamentos militares.",
+  "resumo": "O governo norte-americano sancionou a lei que impede mercados de previsão financeira de ofertar apostas sobre conflitos armados, atentados, assassinatos e falecimento de indivíduos. A medida atinge plataformas digitais como Polymarket e Kalshi após casos envolvendo uso de informações sigilosas.",
+  "categoria": "negocios",
+  "tags": [
+    "mercados de previsao",
+    "polymarket",
+    "kalshi",
+    "regulamentacao",
+    "mercado de tecnologia"
+  ],
+  "publicadoEm": "2026-12-31T09:05:30.137Z",
+  "atualizadoEm": "2026-12-31T09:05:30.137Z",
+  "tempoLeitura": 3,
+  "palavras": 564,
+  "pontosChave": [
+    "Nova legislação federal proíbe contratos vinculados a conflitos militares, assassinatos e mortes em bolsas de apostas.",
+    "Medida atinge plataformas populares do setor, incluindo Polymarket e Kalshi, sob supervisão da CFTC.",
+    "Proposta avançou após apostadores lucrarem com informações privilegiadas em operações militares e governamentais.",
+    "Parlamentares articulam projeto adicional para vetar apostas esportivas, responsáveis pela maior fatia do volume negociado."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "O presidente dos Estados Unidos sancionou uma nova legislação que veda expressamente a criação e negociação de contratos vinculados a conflitos armados, atos de terrorismo, assassinatos e falecimento de indivíduos em plataformas financeiras de previsão. A medida, aprovada de maneira unânime pelo Senado em novembro e ratificada pela Câmara posteriormente, transforma em texto legal restrições que antes dependiam do critério discricionário da Comissão de Negociação de Futuros de Commodities.",
+        "Com a nova norma em vigor, bolsas que operam modelos preditivos regulados não poderão hospedar apostas cuja liquidação dependa fundamentalmente da perda de vidas humanas. O projeto reuniu apoio bipartidário expressivo no Congresso americano diante do receio generalizado de que a monetização de tragédias e crises de segurança internacional incentive comportamentos violentos ou permita a exploração indevida de dados restritos para ganhos financeiros privados."
+      ]
+    },
+    {
+      "titulo": "Casos de espionagem e uso de dados sigilosos",
+      "paragrafos": [
+        "A aceleração da tramitação legislativa ocorreu após sucessivos incidentes envolvendo palpites altamente suspeitos em plataformas digitais. Poucas semanas antes da assinatura, um militar norte-americano foi condenado por fraude eletrônica após faturar 400 mil dólares na plataforma Polymarket apostando na captura do líder venezuelano Nicolás Maduro, ação da qual o próprio soldado participou, embora ele tenha sido absolvido de acusações de roubo de dados estatais.",
+        "Em outro episódio recente, a consultoria BETINT identificou mais de sessenta contas recém-criadas que aportaram quantias vultosas com precisão cirúrgica pouco antes de uma ofensiva americana em Cuba. Movimentos semelhantes foram registrados horas antes de bombardeios contra o Irã, situação que levou a Casa Branca a alertar seus próprios funcionários para que evitassem negociar nesses serviços com base em conhecimentos internos de operações militares em andamento."
+      ]
+    },
+    {
+      "titulo": "Impacto regulatório e defesa das plataformas",
+      "paragrafos": [
+        "O enquadramento legal provocou reações distintas entre as empresas que lideram essa indústria tecnológica. A Kalshi já mantinha termos de uso internos que proibiam mercados considerados violentos, abrangendo sequestros e fatalidades, e utilizou a nova lei em petições recentes à Suprema Corte americana para defender que seu modelo deve responder exclusivamente à regulação financeira federal, e não às rígidas leis estaduais de jogos de azar.",
+        "Por outro lado, plataformas descentralizadas como a Polymarket vinham sustentando uma tese jurídica alternativa, apresentando-se como veículos informativos e argumentando que o fluxo de negociações em seus livros seria protegido pelo direito constitucional à livre expressão. A intervenção direta do Congresso reduz a margem de manobra dessas companhias para ofertar contratos sobre eventos geopolíticos extremos ou crises bélicas sob a justificativa de liberdade editorial."
+      ]
+    },
+    {
+      "titulo": "Próximo alvo mira apostas no setor esportivo",
+      "paragrafos": [
+        "Os mesmos senadores responsáveis pelo texto recém-sancionado já apresentaram outra proposição legal focada em limitar drasticamente o modelo de negócios desses ecossistemas. A iniciativa pretende proibir palpites esportivos e jogos similares a cassinos, sob o argumento de que contratos financeiros estruturados não devem servir como atalho regulatório para driblar legislações estaduais e tribais de apostas.",
+        "A eventual aprovação dessa segunda ofensiva representaria um abalo estrutural severo nas receitas das plataformas de mercado preditivo. De acordo com relatório divulgado pela autoridade financeira federal, as apostas em eventos e resultados esportivos representaram aproximadamente 86 por cento de todo o volume transacionado no setor ao longo do último ano, configurando o verdadeiro motor econômico dessas ferramentas tecnológicas."
+      ]
+    }
+  ],
+  "porQueImporta": "A decisão impõe fronteiras rígidas ao avanço das plataformas de predição sobre eventos críticos globais, reduzindo a liquidez de contratos sensíveis e estabelecendo um precedente para formuladores de políticas públicas e empresas do mercado de tecnologia financeira no Brasil, que acompanham de perto os limites entre inovação em finanças descentralizadas e regras contra a manipulação de informações privilegiadas.",
+  "gancho": "Nova lei nos Estados Unidos proíbe apostas em guerras e mortes em plataformas como Polymarket e Kalshi.",
+  "chamada": "EUA vetam apostas em mortes e guerras",
+  "assuntosImagem": [
+    "Prediction market",
+    "Polymarket"
+  ],
+  "imagem": {
+    "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STKS527_PREDICTION_MARKETS_CVIRGINIA3_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "largura": 1200,
+    "altura": 624,
+    "tipo": "image/jpeg",
+    "fonte": "The Verge"
+  },
+  "fontes": [
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+      "titulo": "Trump signs ban on prediction market gambling involving war and death",
+      "publicadoEm": "2026-12-30T18:25:25.000Z",
+      "idioma": "en"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act",
+      "titulo": "Trump signs Death Bets Act banning prediction market wagers on wars and death",
+      "publicadoEm": "2026-12-31T05:06:20.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-31T09:05:30.137Z"
+  }
+}

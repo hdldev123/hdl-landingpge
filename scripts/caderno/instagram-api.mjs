@@ -119,11 +119,16 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
       return r.id;
     },
 
-    /** Container de Reel com upload resumível (o vídeo vai depois com enviarVideo); trial = Trial Reel. */
-    async criarReel({ legenda, trial = false, graduacao = 'SS_PERFORMANCE' } = {}) {
+    /**
+     * Container de Reel com upload resumível (o vídeo vai depois com enviarVideo); trial = Trial Reel.
+     * capaMs: momento do vídeo usado como capa. noFeed: aparece também na grade do perfil.
+     */
+    async criarReel({ legenda, trial = false, graduacao = 'SS_PERFORMANCE', capaMs, noFeed } = {}) {
       const id = await resolverUserId();
       const params = { media_type: 'REELS', upload_type: 'resumable', caption: legenda || '' };
       if (trial) params.trial_params = JSON.stringify({ graduation_strategy: graduacao });
+      if (capaMs !== undefined) params.thumb_offset = String(capaMs);
+      if (noFeed !== undefined) params.share_to_feed = String(noFeed);
       const r = await chamar('POST', `${base}/${id}/media`, { params });
       return { id: r.id, uri: r.uri };
     },
@@ -152,6 +157,11 @@ export function criarInstagram({ token, userId, versao, modo = 'unificado', fetc
         });
       }
       return corpo;
+    },
+
+    /** Endereço público do post. */
+    async buscarLink(mediaId) {
+      return (await chamar('GET', `${base}/${mediaId}`, { params: { fields: 'permalink' } })).permalink || null;
     },
 
     /** Métricas de uma mídia: { nome: número }. */

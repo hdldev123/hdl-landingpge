@@ -11,9 +11,11 @@
 #   o envio é resumível, sem hospedagem. O ffmpeg é instalado só quando formato=reel.
 # - Datas comemorativas (CMS > Datas comemorativas): o schedule instagram-datas confere de hora em hora
 #   e dispara com formato=data; quem publica é scripts/caderno/instagram-datas.mjs.
+# - Reels próprios (CMS > Reels): o schedule instagram-reels confere de hora em hora e dispara com
+#   formato=reel-autoral; quem publica é scripts/caderno/instagram-reels.mjs. O ffmpeg só ajusta vídeo de celular.
 # - Depois de publicar, coleta as métricas (insights) dos posts com 48h ou mais (continue-on-error).
 #
-# Grupos de concorrência separados (coleta, carrossel, reel, data): uma rodada de horário fixo pendente nunca
+# Grupos de concorrência separados (coleta, carrossel, reel, data, reel-autoral): uma rodada de horário fixo pendente nunca
 # é substituída por outra disparada pela coleta; as travas no Redis evitam publicação duplicada.
 # Só publica de verdade com a variável INSTAGRAM_ATIVO=true; fora isso apenas lista o que seria
 # publicado. No login unificado o token é de usuário do sistema (não expira, sem renovação);
@@ -42,6 +44,7 @@ on:
           - carrossel
           - reel
           - data
+          - reel-autoral
         default: carrossel
       agendado:
         description: 'Disparo do agendador da Vercel'
@@ -73,7 +76,7 @@ jobs:
       - run: npm ci
 
       - name: Instalar ffmpeg
-        if: ${{ inputs.formato == 'reel' }}
+        if: ${{ startsWith(inputs.formato, 'reel') }}
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Publicar no Instagram
@@ -97,6 +100,10 @@ jobs:
         run: |
           if [ "$FORMATO" = "data" ]; then
             if [ "$DRY_RUN" = "true" ]; then node scripts/caderno/instagram-datas.mjs --dry-run; else node scripts/caderno/instagram-datas.mjs; fi
+            exit
+          fi
+          if [ "$FORMATO" = "reel-autoral" ]; then
+            if [ "$DRY_RUN" = "true" ]; then node scripts/caderno/instagram-reels.mjs --dry-run; else node scripts/caderno/instagram-reels.mjs; fi
             exit
           fi
           ARGS=""

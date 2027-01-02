@@ -9,13 +9,16 @@ import {
   ASPECTOS, chaveArte, completarArte, descreverArte, gerarArte, opcoesDe,
 } from '../../cms/arteDatas.js';
 import { enviar, enviarArquivo, ler, mensagemDe } from '../api.js';
+import { agruparPorCampo } from '../logica.js';
 import { useMensagens, useSessao } from '../Contexto.jsx';
-import { dataHoraBrasilia, horasDoDia, rotuloHora } from '../agendaLogica.js';
+import {
+  dataHoraBrasilia, formatarDia, horasDoDia, rotuloHora,
+} from '../agendaLogica.js';
 import { ENQUADRAMENTOS, prepararImagemStory, problemaDoArquivo } from '../imagemStory.js';
 import { textoSimples } from '../../cms/textoRico.js';
 import { EditorRico } from '../EditorRico.jsx';
 import {
-  Botao, Carregando, Mensagem, Modal, ModalConfirmar, Pagina, Selo,
+  Botao, Campo, Carregando, Mensagem, Modal, ModalConfirmar, Pagina, Selo, mostrarFocado,
 } from '../ui.jsx';
 
 const ESPERA_PREVIA_MS = 700;
@@ -32,34 +35,6 @@ const REGRAS = {
 const NOVA = {
   nome: '', regra: REGRAS.fixa.inicial, tema: 'festa', titulo: '', texto: '', hora: 9, ativo: true,
 };
-
-const fmtDia = new Intl.DateTimeFormat('pt-BR', {
-  timeZone: 'UTC', weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric',
-});
-const formatarDia = (dia) => (dia ? fmtDia.format(new Date(`${dia}T00:00:00Z`)) : '—');
-
-const agruparPorCampo = (erros) => {
-  const m = {};
-  for (const e of erros || []) (m[e.campo] ||= []).push(e.mensagem);
-  return m;
-};
-
-function Campo({ id, rotulo, ajuda, erros, rico = false, children }) {
-  return (
-    <div className="adm-campo">
-      {/* Rótulo não foca caixa de edição rica sozinho: ela não é um campo de formulário. */}
-      <label className="adm-rotulo" id={`${id}-rotulo`} htmlFor={id} onClick={rico ? () => document.getElementById(id)?.focus() : undefined}>{rotulo}</label>
-      {children({
-        id,
-        className: 'adm-entrada',
-        'aria-invalid': erros ? 'true' : undefined,
-        'aria-describedby': [ajuda && `${id}-ajuda`, erros && `${id}-erro`].filter(Boolean).join(' ') || undefined,
-      })}
-      {ajuda && <p className="adm-ajuda" id={`${id}-ajuda`}>{ajuda}</p>}
-      {erros && <p className="adm-campo-erro" id={`${id}-erro`}>{erros.join(' ')}</p>}
-    </div>
-  );
-}
 
 function SelectNumero({ rotulo, valor, onChange, opcoes }) {
   return (
@@ -324,13 +299,6 @@ function useImagemImportada() {
   return {
     importada, preparando, erro, preparar, descartar,
   };
-}
-
-/** Em janela baixa, o fim da prévia fixa fica atrás dos botões: quem chega pelo teclado precisa ver onde está. */
-function mostrarFocado({ target }) {
-  const janela = target.closest('dialog');
-  const botoes = janela.querySelector('.adm-modal-acoes');
-  if (target.matches(':focus-visible') && target.getBoundingClientRect().bottom > botoes.getBoundingClientRect().top) janela.scrollTop = janela.scrollHeight;
 }
 
 /** Prévia do story, com as duas saídas para quem não gostou: gerar de novo ou importar uma imagem. */

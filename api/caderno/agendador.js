@@ -15,6 +15,7 @@ import {
   lerConfig, dentroDaJanela, modoAntigo, formatoDoHorario, horaBrt,
 } from '../_lib/caderno/agenda.js';
 import { datasPendentes } from '../_lib/caderno/datas.js';
+import { reelsPendentes } from '../_lib/caderno/reels.js';
 import { reportarErro } from '../_lib/monitoramento.js';
 
 const REPO_PADRAO = 'hdldev123/hdl-solucoes.github.io';
@@ -35,6 +36,13 @@ export const AGENDAMENTOS = {
   'caderno-newsletter': { workflow: 'caderno-newsletter.yml', inputs: {} },
   'caderno-instagram': { workflow: 'caderno-instagram.yml', inputs: {} },
   'instagram-datas': { workflow: 'caderno-instagram.yml', inputs: { formato: 'data', agendado: 'true' } },
+  'instagram-reels': { workflow: 'caderno-instagram.yml', inputs: { formato: 'reel-autoral', agendado: 'true' } },
+};
+
+// De hora em hora: se a publicação falhar, a hora seguinte do mesmo dia tenta de novo.
+const CONFERENCIAS = {
+  'instagram-datas': { pendentes: datasPendentes, vazio: 'nenhuma data comemorativa para agora' },
+  'instagram-reels': { pendentes: reelsPendentes, vazio: 'nenhum Reel para agora' },
 };
 
 // O GitHub informa a validade em cada resposta ("2026-12-26 12:20:00 UTC" ou com "-0300"); token sem
@@ -103,12 +111,12 @@ export async function executarAgendamento(metadata, {
       return { disparado: false, motivo };
     }
   }
-  if (metadata.name === 'instagram-datas') {
-    // De hora em hora: se o story da data falhar, a hora seguinte do mesmo dia tenta de novo.
+  const conferencia = CONFERENCIAS[metadata.name];
+  if (conferencia) {
     const banco = redis === undefined ? obterRedis(env) : redis;
     let motivo = '';
     if (!(await lerConfig(banco)).instagram.ativo) motivo = 'postagem no Instagram desativada no CMS (Agendamentos)';
-    else if (!(await datasPendentes(banco, agora)).length) motivo = 'nenhuma data comemorativa para agora';
+    else if (!(await conferencia.pendentes(banco, agora)).length) motivo = conferencia.vazio;
     if (motivo) {
       console.log(`[agendador] ${metadata.name} (${metadata.executionId}) não disparado: ${motivo}.`);
       return { disparado: false, motivo };

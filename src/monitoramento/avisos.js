@@ -90,6 +90,7 @@ const LUGARES = {
   'cms:publico': ['Conteúdo da página inicial', 'A página inicial usa a última versão guardada ou o texto padrão.'],
   'cms:midia': ['Imagens do painel', 'O envio, a troca ou a exibição de uma imagem falhou.'],
   'cms:radar': ['Radar de assuntos do painel', 'O radar não carregou ou não gerou o kit.'],
+  'cms:reels': ['Reels do painel', 'O envio, a exibição ou a remoção de um vídeo falhou.'],
   'cms:registro': ['Histórico do painel', 'Uma ação foi feita, mas não entrou no histórico.'],
   cms: ['Painel de edição', 'Uma ação do painel não foi concluída.'],
   'caderno:config': ['Configuração do Caderno', 'O site segue no ar, mas com uma proteção mais fraca.'],
@@ -98,11 +99,12 @@ const LUGARES = {
   'jogos:primeiro-acorde': ['Primeiro Acorde', 'O jogo do dia pode ficar indisponível.'],
   jogos: ['Jogos', 'Um jogo não respondeu ou ficou sem o desafio do dia.'],
   agendador: ['Agendador do Caderno', 'O robô não foi iniciado nesse horário.'],
-  'agendador:chave': ['Chave do agendador do Caderno', 'Os robôs ainda funcionam. Depois dessa data, carrossel e Reel de horário fixo e datas comemorativas não saem, e notícias e newsletter atrasam.'],
+  'agendador:chave': ['Chave do agendador do Caderno', 'Os robôs ainda funcionam. Depois dessa data, carrossel e Reel de horário fixo, Reels próprios e datas comemorativas não saem, e notícias e newsletter atrasam.'],
   redis: ['Banco de dados (Redis)', 'Comentários, curtidas, painel e jogos ficam sem funcionar.'],
   'robo:caderno-coleta': ['Coleta de notícias', 'Notícias podem não ter sido publicadas nesta rodada.'],
   'robo:caderno-newsletter': ['Envio da newsletter', 'Assinantes podem não ter recebido o e-mail de hoje.'],
   'robo:caderno-instagram': ['Postagem no Instagram', 'A postagem pode não ter saído; a próxima rodada tenta de novo.'],
+  'robo:instagram-reels': ['Reels próprios no Instagram', 'Um Reel agendado pode não ter saído. A situação dele está no painel, em Reels.'],
   'robo:instagram-metricas': ['Métricas do Instagram', 'Os números do Instagram podem estar desatualizados.'],
 };
 

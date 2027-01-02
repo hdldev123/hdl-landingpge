@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CalendarClock, ExternalLink, Flame, Instagram, Mail, Newspaper } from 'lucide-react';
+import {
+  CalendarClock, Clapperboard, ExternalLink, Flame, Instagram, Mail, Newspaper,
+} from 'lucide-react';
 import { proximasColetas, proximasPostagensDetalhadas, validarConfig } from '../../../api/_lib/caderno/agenda.js';
 import { enviar, ler, mensagemDe } from '../api.js';
 import { rotuloCategoria } from '../../caderno/dados.js';
@@ -7,13 +9,13 @@ import { useSessao } from '../Contexto.jsx';
 import { formatarData } from '../logica.js';
 import {
   ROTULOS_EVENTO, ROTULOS_FLUXO, ROTULOS_FORMATO, ROTULOS_FORMATO_DESEMPENHO, agruparPorDia, dataHoraBrasilia, estadoExecucao, estadoInstagram,
-  formatarNumero, formatarPercentual, formatarSegundos, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, resumoDiaInstagram, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
+  formatarNumero, formatarPercentual, formatarSegundos, horaBrasilia, horasDoDia, montarCronograma, opcoesIntervalo, proximoPost, resumoDiaInstagram, rotuloHora, rotuloIntervalo, rotuloItem, tempoRelativo,
 } from '../agendaLogica.js';
 import {
   Botao, Carregando, Mensagem, Pagina, Selo,
 } from '../ui.jsx';
 
-const ICONES_TIPO = { coleta: Newspaper, instagram: Instagram, newsletter: Mail };
+const ICONES_TIPO = { coleta: Newspaper, instagram: Instagram, newsletter: Mail, reel: Clapperboard };
 
 function Destaque({ titulo, Icone, iso, agora, desligado }) {
   return (
@@ -527,7 +529,7 @@ export default function Agendamentos() {
         <div className="adm-agenda">
           <div className="adm-agenda-destaques">
             <Destaque titulo="Próxima notícia" Icone={Newspaper} iso={dados.previsao.coletas[0]} agora={dados.agora} desligado="Coleta desligada" />
-            <Destaque titulo="Próximo post no Instagram" Icone={Instagram} iso={dados.previsao.instagram[0]} agora={dados.agora} desligado="Instagram desligado" />
+            <Destaque titulo="Próximo post no Instagram" Icone={Instagram} iso={proximoPost(dados.previsao)} agora={dados.agora} desligado="Instagram desligado" />
             <Destaque titulo="Próxima newsletter" Icone={Mail} iso={dados.previsao.newsletter[0]} agora={dados.agora} desligado="Sem envio previsto" />
           </div>
 
@@ -548,7 +550,7 @@ export default function Agendamentos() {
                       {g.itens.map((it) => {
                         const Icone = ICONES_TIPO[it.tipo];
                         return (
-                          <li key={`${it.tipo}-${it.iso}`}>
+                          <li key={`${it.tipo}-${it.iso}-${it.titulo || ''}`}>
                             <time dateTime={it.iso} className="adm-nowrap">{horaBrasilia(it.iso)}</time>
                             <Icone size={16} aria-hidden="true" />
                             <span>{rotuloItem(it)}</span>

@@ -1,0 +1,90 @@
+{
+  "versao": 1,
+  "slug": "samsung-apresenta-linha-odyssey-2027-com-telas-oled-que-alcancam-ate-20261231",
+  "titulo": "Samsung apresenta linha Odyssey 2027 com telas OLED que alcançam até 720 Hz",
+  "subtitulo": "Novos monitores gamers trazem painéis QD-OLED de quinta geração, modos com frequências dinâmicas e opção de 57 polegadas.",
+  "resumo": "A Samsung revelou seis monitores da família Odyssey para a CES 2027, incluindo modelos OLED com taxas de até 720 Hz, opções desenvolvidas com a Razer e telas ultrawide com formatos variados.",
+  "categoria": "hardware",
+  "tags": [
+    "samsung",
+    "odyssey",
+    "monitores",
+    "oled",
+    "hardware"
+  ],
+  "publicadoEm": "2026-12-31T17:09:34.916Z",
+  "atualizadoEm": "2026-12-31T17:09:34.916Z",
+  "tempoLeitura": 3,
+  "palavras": 558,
+  "pontosChave": [
+    "Odyssey OLED G9 de 49 polegadas atinge taxa de atualização de 720 Hz em resolução Dual HD.",
+    "Odyssey OLED G8 de 32 polegadas traz modo triplo capaz de operar em até 680 Hz em Full HD.",
+    "Dois monitores de 45 polegadas foram desenvolvidos em colaboração direta com a Razer.",
+    "Portfólio conta com tela Neo G9 de 57 polegadas com tecnologia para mitigar desfoque de movimento."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "A Samsung anunciou a sua nova geração de monitores voltados ao público gamer da família Odyssey, programada para demonstração detalhada durante a CES 2027. O catálogo principal é composto por seis modelos, com forte presença de telas ultrawide e tecnologias projetadas para responder às demandas de jogadores competitivos que priorizam taxas extremas de atualização.",
+        "O grande destaque desta atualização reside no uso de painéis QD-OLED de quinta geração, denominados Penta Tandem, além da implementação de múltiplos perfis de exibição que adaptam resolução e fluidez conforme a necessidade do usuário. Valores oficiais de venda e datas exatas de disponibilização no mercado internacional ainda não foram divulgados pela fabricante."
+      ]
+    },
+    {
+      "titulo": "Frequências extremas e resolução dinâmica nos modelos G8 e G9",
+      "paragrafos": [
+        "Entre os modelos convencionais, o Odyssey OLED G8 de 32 polegadas adota a quinta geração de painéis QD-OLED com organização de subpixels em padrão RGB, ajuste voltado para aprimorar a nitidez de textos e mitigar problemas visuais em tarefas diárias. O periférico estreia o recurso Triple Mode, concedendo a escolha entre resolução 4K a 360 Hz, Quad HD a 520 Hz ou Full HD a impressionantes 680 Hz.",
+        "No segmento ultrawide com proporção 32:9, o Odyssey OLED G9 de 49 polegadas oferece um painel vinte por cento mais brilhante em comparação ao modelo antecessor da marca. O display opera nativamente em Dual QHD com taxa de 360 Hz, mas disponibiliza uma modalidade alternativa que reduz a definição para Dual HD, elevando o desempenho para uma taxa inédita de 720 Hz voltada a títulos de ritmo acelerado."
+      ]
+    },
+    {
+      "titulo": "Parceria com a Razer e display curvo tradicional",
+      "paragrafos": [
+        "Expandindo o portfólio de formatos amplos, a Samsung confirmou dois novos monitores Odyssey OLED G9 de 45 polegadas construídos em parceria com a Razer. Ambos compartilham um raio de curvatura profundo de 1000R, mas diferem nas especificações de imagem: o primeiro utiliza resolução 5K2K, enquanto o segundo adota a proporção ultrawide em 3.440 por 1.440 pixels, com as frequências finais mantidas em sigilo até o evento presencial.",
+        "Para os jogadores que dispensam formatos superalongados, a empresa preparou o Odyssey OLED G7 de 42 polegadas com curvatura 1000R e formato tradicional 16:9. A unidade entrega resolução 4K a 165 Hz, tempo de resposta de apenas 0,03 milissegundo e sistema sonoro interno desenvolvido com tecnologia de áudio assinada pela JBL."
+      ]
+    },
+    {
+      "titulo": "Opção em painel gigante de LCD e certificações gráficas",
+      "paragrafos": [
+        "Para usuários que preferem telas de dimensões massivas sem matriz orgânica, o Odyssey Neo G9 aposta em um painel LCD de 57 polegadas na proporção 32:9. O equipamento mantém definição nativa Dual UHD a 240 Hz e oferece modo alternativo para Dual Full HD a 360 Hz, incorporando o recurso Clear Motion Pro para modular a iluminação traseira e diminuir o borrão de movimento sem prejudicar a intensidade do brilho.",
+        "Todos os seis monitores anunciados contam com o selo AMD FreeSync Premium Pro, ao passo que as cinco versões OLED também recebem compatibilidade com NVIDIA G-SYNC. A fabricante sul-coreana confirmou ainda o desenvolvimento futuro de cinco monitores de 27 polegadas pertencentes às séries G6 e G5, os quais trarão definição Quad HD e frequências variando entre 180 Hz e 500 Hz."
+      ]
+    }
+  ],
+  "porQueImporta": "A aposta da Samsung em frequências flexíveis permite que profissionais de criação e entusiastas de jogos utilizem o mesmo monitor para fluxos que exigem alta densidade de pixels ou velocidade bruta. No cenário corporativo e doméstico, o aprimoramento dos subpixels RGB em painéis OLED também reduz o cansaço visual ao trabalhar com códigos e documentos, eliminando um dos gargalos históricos dessa tecnologia em monitores de produtividade.",
+  "gancho": "A Samsung apresentou monitores Odyssey OLED que chegam a 720 Hz para jogos competitivos.",
+  "chamada": "Samsung revela monitores OLED de 720 Hz",
+  "assuntosImagem": [
+    "Samsung Odyssey",
+    "Computer monitor"
+  ],
+  "imagem": {
+    "url": "https://www.engadget.com/img/gallery/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces/l-intro-1798661539.jpg",
+    "largura": 1600,
+    "altura": 899,
+    "tipo": "image/jpeg",
+    "fonte": "Engadget"
+  },
+  "fontes": [
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/hardware/samsung-revela-seis-monitores-odyssey-para-ces-2027-com-tela-oled-de-ate-720-hz",
+      "titulo": "Samsung revela seis monitores Odyssey para CES 2027 com tela OLED de até 720 Hz",
+      "publicadoEm": "2026-12-30T21:33:00.000Z",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/2360357/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces",
+      "titulo": "Samsung is bringing a TV-sized OLED gaming monitor to CES",
+      "publicadoEm": "2026-12-30T20:13:55.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.8-flash",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2026-12-31T17:09:34.916Z"
+  }
+}

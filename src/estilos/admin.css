@@ -1272,6 +1272,19 @@ textarea.adm-entrada { resize: vertical; min-height: 96px; }
 .adm-data-mudar-itens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px 16px; align-items: start; }
 .adm-data-mudar-item { display: grid; gap: 4px; }
 .adm-data-enquadrar { display: grid; gap: 4px; width: 100%; max-width: 270px; }
+/* Reels: a tela de edição usa as mesmas colunas das datas. */
+.adm-reel-video { width: 100%; max-width: 270px; aspect-ratio: 9 / 16; border: 1px solid var(--adm-borda); border-radius: 12px; background: #000; object-fit: contain; }
+.adm-reel-capa { display: grid; gap: 4px; width: 100%; max-width: 270px; }
+.adm-reel-capa input { width: 100%; accent-color: var(--adm-link); }
+.adm-reel-envio { display: grid; gap: 4px; }
+.adm-reel-envio progress { width: 100%; accent-color: var(--adm-link); }
+.adm-reel-resultado { display: grid; gap: 2px; min-width: 130px; white-space: nowrap; }
+/* Duas colunas de botões: em uma linha só, a tabela passaria da largura da tela. */
+.adm-reel-acoes { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; }
+.adm-reel-acoes .adm-botao { justify-content: flex-start; white-space: nowrap; }
+.adm-reel-situacao a { white-space: nowrap; }
+.adm-reel-situacao { display: grid; gap: 4px; justify-items: start; }
+.adm-reel-situacao .adm-ajuda { min-width: 150px; white-space: normal; }
 @media (max-width: 760px) {
   .adm-data-colunas { grid-template-columns: minmax(0, 1fr); }
   .adm-data-editor > .adm-modal-acoes .adm-botao { flex: 1 1 0; }
