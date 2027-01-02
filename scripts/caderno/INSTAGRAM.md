@@ -187,6 +187,52 @@ Datas comemorativas**, sem mexer em código.
 - **Opção de arte já publicada não se apaga:** climas, estilos e símbolos ficam gravados nas datas. Sem a
   opção, a data que a usa deixa de ser válida e o story não sai.
 
+## Reels próprios
+
+Vídeos prontos, feitos pela equipe, são enviados e agendados no CMS em **Conteúdo → Reels**. Não confundir
+com os Reels automáticos das notícias, que saem nos horários fixos de Agendamentos.
+
+- **O que se define:** vídeo (MP4 ou MOV, até 100 MB), quadro da capa, legenda, dia e horário. O ideal é
+  1080 × 1920 com as legendas já gravadas na imagem: a API não liga a legenda automática do Instagram.
+- **Só sai o que está ligado.** Ligar é a aprovação: exige vídeo, legenda e um dia que não passou, e a
+  permissão de configurar os agendamentos (administradores e editores). A lista começa com quatro
+  rascunhos sem vídeo. O Reel do 9º número do CPF foi publicado pelo app antes desta tela existir.
+- **Como sai:** o schedule `instagram-reels` da Vercel roda de hora em hora, no minuto 0. Com Reel ligado
+  para hoje e horário atingido, dispara este workflow com `formato=reel-autoral`, que roda
+  `scripts/caderno/instagram-reels.mjs`. Se falhar, tenta de novo na hora seguinte, até o fim do dia. No
+  dia seguinte não sai sozinho: o painel mostra "Não saiu" e alguém escolhe outro dia.
+- **Publicou pelo app?** Use **Já saiu pelo app** no Reel do painel, senão o robô publica o mesmo vídeo.
+  Reels que nunca passaram pelo painel entram na lista sozinhos quando as métricas são coletadas.
+- **Não repete:** a marca `caderno:instagram:reel-autoral:{id}` garante uma publicação. Se a Meta não
+  confirmar, o Reel fica em "Confira no app" até alguém responder no painel se ele saiu. Não é preciso
+  mexer no Redis. A marca continua mesmo depois de excluir o Reel do painel.
+- **Mudança de última hora:** o robô relê o painel antes de cada Reel e de novo antes de publicar. Corrigir
+  a legenda, desligar ou marcar "Já saiu pelo app" vale até ele começar aquele Reel. Depois disso, o
+  painel avisa que o Reel está saindo.
+- **Resultado:** 48 h depois, na próxima coleta de métricas, aparecem visualizações, alcance, envios,
+  salvamentos e tempo médio. Com cinco Reels medidos, o que passa de 3 vezes a mediana ganha destaque.
+- **Onde fica o vídeo:** na loja do Vercel Blob, em `cms/reels/`. O navegador envia direto para lá, porque
+  a função da Vercel não recebe arquivo desse tamanho. Trocar o vídeo ou excluir o Reel apaga o arquivo.
+  Depois de publicado, excluir do painel libera espaço e não tira o Reel do Instagram. Vídeo enviado e
+  nunca salvo sai da loja um dia depois, no próximo envio.
+- **Vídeo só para o robô:** `/api/caderno/ig/{id}.reel.mp4` exige o código que o robô grava no Redis, válido
+  por 10 minutos, e só responde no dia, a partir do horário e com o Reel ligado. Antes do envio, o ffmpeg
+  tira os dados que o celular grava no arquivo, como o lugar da filmagem.
+- **Como desligar:** um Reel, na própria tela. Todos, desligando o Instagram em **Agendamentos** ou com
+  `INSTAGRAM_ATIVO` diferente de `true`. A janela de horário de Agendamentos vale só para as notícias.
+- **Testar sem publicar:** Actions > Run workflow com `formato=reel-autoral` e `dry_run`. Os Reels
+  pendentes têm o vídeo conferido, e só a legenda vai para o artifact `instagram-preview`, que é público.
+
+Fontes dos números dos primeiros Reels (conferidas em 02/01/2027):
+
+| Reel | Fonte |
+|---|---|
+| 9º número do CPF | Receita Federal, folheto "CPF" (gov.br/receitafederal) |
+| Fechar apps | Craig Federighi, Apple (9to5mac, março de 2016); Hiroshi Lockheimer, Android (techspot.com) |
+| Senha de 132 anos | Hive Systems, tabela de 2026: 8 caracteres sorteados, bcrypt custo 10, 16 placas RTX 5090 |
+| Carregador e Apollo 11 | Forrest Heller, 2020 (gizmodo.com): Anker PowerPort Atom PD 2 |
+| reCAPTCHA | TechRadar, "Captcha if you can": 13 milhões de artigos do New York Times |
+
 ## Destaque Caderno HDL
 
 A API oficial da Meta **não oferece endpoint para destaques** (highlights). Por isso colocar o story
@@ -201,7 +247,7 @@ Duas opções, e basta uma delas:
 - Na tela **Agendamentos** do CMS, desligue o Instagram (ou estreite a janela de horário, que segura só as notícias). A mudança vale já na próxima rodada, sem mexer no GitHub.
 - Defina `INSTAGRAM_ATIVO=false` (chave-mestra). Nada é publicado e nenhuma chamada à API é feita.
 
-Para publicar, as duas precisam estar ligadas: `INSTAGRAM_ATIVO=true` e o Instagram ligado no CMS. As notícias ainda precisam estar dentro da janela; as datas comemorativas não a seguem.
+Para publicar, as duas precisam estar ligadas: `INSTAGRAM_ATIVO=true` e o Instagram ligado no CMS. As notícias ainda precisam estar dentro da janela; as datas comemorativas e os Reels próprios não a seguem.
 
 ## Token revogado
 

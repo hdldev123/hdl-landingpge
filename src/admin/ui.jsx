@@ -188,3 +188,30 @@ export function Botao({ carregando, children, className = '', ...rest }) {
     </button>
   );
 }
+
+/* ---------------- Formulários ---------------- */
+
+/** Campo com rótulo, ajuda e erro. `children` recebe as propriedades do controle. */
+export function Campo({ id, rotulo, ajuda, erros, rico = false, children }) {
+  return (
+    <div className="adm-campo">
+      {/* Rótulo não foca caixa de edição rica sozinho: ela não é um campo de formulário. */}
+      <label className="adm-rotulo" id={`${id}-rotulo`} htmlFor={id} onClick={rico ? () => document.getElementById(id)?.focus() : undefined}>{rotulo}</label>
+      {children({
+        id,
+        className: 'adm-entrada',
+        'aria-invalid': erros ? 'true' : undefined,
+        'aria-describedby': [ajuda && `${id}-ajuda`, erros && `${id}-erro`].filter(Boolean).join(' ') || undefined,
+      })}
+      {ajuda && <p className="adm-ajuda" id={`${id}-ajuda`}>{ajuda}</p>}
+      {erros && <p className="adm-campo-erro" id={`${id}-erro`}>{erros.join(' ')}</p>}
+    </div>
+  );
+}
+
+/** Em janela baixa, o fim da prévia fixa fica atrás dos botões: quem chega pelo teclado precisa ver onde está. */
+export function mostrarFocado({ target }) {
+  const janela = target.closest('dialog');
+  const botoes = janela.querySelector('.adm-modal-acoes');
+  if (target.matches(':focus-visible') && target.getBoundingClientRect().bottom > botoes.getBoundingClientRect().top) janela.scrollTop = janela.scrollHeight;
+}

@@ -76,7 +76,7 @@ function lojaPrivada(e) {
 }
 
 /** Converte falhas do Vercel Blob em ErroHttp com motivo seguro (nunca expõe o token). */
-function traduzirErroBlob(e) {
+export function traduzirErroBlob(e) {
   if (e instanceof ErroHttp) return e;
   console.error('[midia] falha no Blob:', e?.name, e?.message);
   reportarErro(e, { origem: 'cms:midia' });

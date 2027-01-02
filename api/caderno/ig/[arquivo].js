@@ -2,12 +2,14 @@
 //   /api/caderno/ig/{slug}.{n}.jpg      (n = 1..9, 1-based: slides do carrossel, 1080x1350)
 //   /api/caderno/ig/{slug}.story.jpg    (arte vertical do story, 1080x1920)
 //   /api/caderno/ig/{id}.data.jpg       (story da data comemorativa de hoje, 1080x1920: arte ou imagem importada)
+//   /api/caderno/ig/{id}.reel.mp4       (vídeo do Reel próprio, só para o robô: redireciona para a loja de arquivos)
 // O JPEG é gerado sob demanda a partir de public/caderno/posts/{slug}.json; o CDN guarda por 1 ano.
 import {
   renderizarSlide, renderizarStory, contarSlides, carregarFotoPost,
 } from '../../_lib/instagram-slides.js';
 import { renderizarStoryData } from '../../_lib/instagram-datas.js';
 import { datasDoMomento, lerDatas } from '../../_lib/caderno/datas.js';
+import { reelSeAindaVale, urlDoVideo, videoLiberado } from '../../_lib/caderno/reels.js';
 import { baixarMidia } from '../../_lib/cms/midia.js';
 import { obterRedis } from '../../_lib/redis.js';
 import { reportarErro } from '../../_lib/monitoramento.js';
@@ -17,6 +19,7 @@ export const CACHE_CURTO = 'public, max-age=60, s-maxage=300';
 
 const PADRAO_ARQUIVO = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([1-9]|story)\.jpg$/;
 const PADRAO_DATA = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.data\.jpg$/;
+const PADRAO_REEL = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.reel\.mp4$/;
 const SITE_PADRAO = 'https://hdl-solucoes-mu.vercel.app';
 const TIMEOUT_MS = 8000;
 
@@ -54,16 +57,35 @@ async function processarData(id, { redis, agora, env, blob, fetchFn }) {
   }
 }
 
+/**
+ * Vídeo de um Reel próprio. Só o robô baixa, com o código curto que ele mesmo grava no Redis: o arquivo
+ * original é grande e pode levar dados de quem filmou, como o lugar. Para os outros, a resposta é 404.
+ */
+async function processarReel(id, { redis, agora, env, blob, autorizacao }) {
+  try {
+    const item = redis && await videoLiberado(redis, id, autorizacao) ? await reelSeAindaVale(redis, id, agora) : null;
+    if (!item) return texto(404, 'Reel não encontrado.');
+    const destino = await urlDoVideo(item.video, { env, blob, agora });
+    return { status: 302, headers: { Location: destino, 'Cache-Control': 'no-store' }, corpo: '' };
+  } catch (erro) {
+    console.error('[caderno/ig] erro ao localizar o vídeo do Reel:', erro);
+    reportarErro(erro, { origem: 'caderno:ig' });
+    return texto(500, 'Erro ao localizar o vídeo.');
+  }
+}
+
 /** Lógica pura (testável): resolve o nome do arquivo em { status, headers, corpo }. */
 export async function processar({
-  arquivo, fetchFn = fetch, fetchFoto = fetch, env = process.env, redis, agora = new Date(),
+  arquivo, fetchFn = fetch, fetchFoto = fetch, env = process.env, redis, agora = new Date(), autorizacao,
   blob = () => import('@vercel/blob'),
 }) {
   const data = PADRAO_DATA.exec(String(arquivo ?? ''));
-  if (data) {
-    return processarData(data[1], {
-      redis: redis === undefined ? obterRedis(env) : redis, agora, env, blob, fetchFn,
-    });
+  const reel = PADRAO_REEL.exec(String(arquivo ?? ''));
+  if (data || reel) {
+    const ctx = {
+      redis: redis === undefined ? obterRedis(env) : redis, agora, env, blob, fetchFn, autorizacao,
+    };
+    return data ? processarData(data[1], ctx) : processarReel(reel[1], ctx);
   }
   const m = PADRAO_ARQUIVO.exec(String(arquivo ?? ''));
   if (!m) return texto(400, 'Nome de arquivo inválido.');
@@ -129,7 +151,7 @@ export default async function handler(req, res) {
     res.end('Método não permitido.');
     return;
   }
-  const { status, headers, corpo } = await processar({ arquivo: req.query?.arquivo });
+  const { status, headers, corpo } = await processar({ arquivo: req.query?.arquivo, autorizacao: req.headers?.authorization });
   res.statusCode = status;
   for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
   res.setHeader('Content-Length', Buffer.byteLength(corpo));

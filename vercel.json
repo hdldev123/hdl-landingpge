@@ -89,6 +89,11 @@
       "schedule": "0 * * * *",
       "timezone": "America/Sao_Paulo",
       "function": "api/caderno/agendador"
+    },
+    "instagram-reels": {
+      "schedule": "0 * * * *",
+      "timezone": "America/Sao_Paulo",
+      "function": "api/caderno/agendador"
     }
   }
 }

@@ -26,6 +26,9 @@ import { salvarConfig } from '../caderno/agenda.js';
 import { montarPainelAgenda } from './agendamentos.js';
 import { procDatasGet, procDatasPost, procDatasPrevia } from './datas.js';
 import { lerDatas } from '../caderno/datas.js';
+import {
+  procReelsEnvio, procReelsGet, procReelsPost, procReelsVideo,
+} from './reels.js';
 import { procRadarGet, procRadarKit, procRadarKitGet } from './radar.js';
 import { reportarErro } from '../monitoramento.js';
 
@@ -365,6 +368,12 @@ export const ROTAS = {
     { metodo: 'POST', permissao: 'agenda.editar', processar: procDatasPost },
   ],
   'datas-previa': { metodo: 'POST', permissao: 'agenda.editar', processar: procDatasPrevia },
+  reels: [
+    { metodo: 'GET', permissao: 'logado', processar: procReelsGet },
+    { metodo: 'POST', permissao: 'agenda.editar', processar: procReelsPost },
+  ],
+  'reels-envio': { metodo: 'POST', permissao: 'agenda.editar', processar: procReelsEnvio },
+  'reels-video': { metodo: 'GET', permissao: 'logado', processar: procReelsVideo },
   radar: { metodo: 'GET', permissao: 'logado', processar: procRadarGet },
   'radar-kit': [
     { metodo: 'GET', permissao: 'logado', processar: procRadarKitGet },

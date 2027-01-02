@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  rotuloIntervalo, opcoesIntervalo, tempoRelativo, rotuloDia, montarCronograma, agruparPorDia,
+  rotuloIntervalo, opcoesIntervalo, tempoRelativo, rotuloDia, montarCronograma, proximoPost, rotuloItem, agruparPorDia,
   estadoExecucao, estadoInstagram, horaBrasilia, resumoDiaInstagram,
 } from './agendaLogica.js';
 
@@ -48,6 +48,14 @@ test('montarCronograma mistura e ordena; agruparPorDia separa por dia', () => {
   assert.deepEqual(itens.map((i) => i.tipo), ['coleta', 'instagram', 'newsletter', 'coleta']);
   const grupos = agruparPorDia(itens, AGORA);
   assert.deepEqual(grupos.map((g) => [g.rotulo, g.itens.length]), [['Hoje', 2], ['Amanhã', 2]]);
+});
+
+test('cronograma: Reel próprio entra com o título e conta como próximo post', () => {
+  const previsao = { instagram: ['2027-01-05T22:30:00Z'], reels: [{ iso: '2027-01-05T22:00:00Z', titulo: 'Senha' }] };
+  assert.deepEqual(montarCronograma(previsao).map(rotuloItem), ['Reel: Senha', 'Post no Instagram']);
+  assert.equal(proximoPost(previsao), '2027-01-05T22:00:00Z');
+  assert.equal(proximoPost({ ...previsao, reels: [] }), '2027-01-05T22:30:00Z');
+  assert.equal(proximoPost({ instagram: [], reels: [] }), undefined);
 });
 
 test('estadoExecucao', () => {
