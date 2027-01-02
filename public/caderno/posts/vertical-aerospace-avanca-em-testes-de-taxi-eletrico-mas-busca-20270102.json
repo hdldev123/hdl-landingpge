@@ -1,0 +1,92 @@
+{
+  "versao": 1,
+  "slug": "vertical-aerospace-avanca-em-testes-de-taxi-eletrico-mas-busca-20270102",
+  "titulo": "Vertical Aerospace avança em testes de táxi elétrico, mas busca capital para sobreviver",
+  "subtitulo": "Com mais de 1.500 pedidos potenciais, incluindo da Gol, fabricante britânica enfrenta queda drástica no valor de mercado e mira certificação para 2029.",
+  "resumo": "A britânica Vertical Aerospace realiza testes com sua aeronave elétrica de pouso e decolagem vertical enquanto busca um investidor estratégico. Avaliada em cerca de US$ 40 milhões após já ter superado US$ 2 bilhões, a empresa negocia potenciais pedidos com aéreas como American Airlines, Japan Airlines e Gol.",
+  "categoria": "negocios",
+  "tags": [
+    "vertical aerospace",
+    "evtol",
+    "táxi aéreo elétrico",
+    "aviação elétrica",
+    "mercado de tecnologia"
+  ],
+  "publicadoEm": "2027-01-02T17:18:51.294Z",
+  "atualizadoEm": "2027-01-02T17:18:51.294Z",
+  "tempoLeitura": 5,
+  "palavras": 929,
+  "pontosChave": [
+    "A Vertical Aerospace caiu de mais de US$ 2 bilhões na estreia em bolsa para cerca de US$ 40 milhões.",
+    "A fabricante acumula mais de 1.500 pedidos potenciais, incluindo acordos com American Airlines, Japan Airlines e Gol.",
+    "Com apoio do banco Jefferies, a empresa procura um investidor estratégico para chegar à certificação prevista para 2029.",
+    "O uso inicial dos eVTOLs deve focar rotas curtas entre aeroportos e centros urbanos, não transporte ponto a ponto.",
+    "Um protótipo híbrido com alcance de até 1.000 milhas também está em desenvolvimento para o mercado militar."
+  ],
+  "secoes": [
+    {
+      "titulo": null,
+      "paragrafos": [
+        "No aeródromo de Cotswold, perto da vila de Kemble, em Gloucestershire, um hangar reformado da Segunda Guerra Mundial abriga uma das apostas mais ambiciosas da aviação britânica. Em meio a velhos jatos aposentados, a Vertical Aerospace realiza voos semanais com sua aeronave elétrica de pouso e decolagem vertical, conhecida como eVTOL. O projeto busca transformar em negócio viável o conceito de táxi aéreo movido a baterias, sem queimar combustível fóssil durante o deslocamento.",
+        "O progresso nos testes práticos e as demonstrações no show aéreo de Farnborough contrastam, porém, com a situação financeira da companhia. Criada por Stephen Fitzpatrick, fundador da empresa de energia Ovo, a fabricante abriu capital em Nova York no fim de 2021 valendo mais de US$ 2 bilhões (cerca de £ 1,5 bilhão). Após a retração do setor no mercado de tecnologia e capital de risco, a avaliação atual ronda os US$ 40 milhões."
+      ]
+    },
+    {
+      "titulo": "Queda na bolsa e busca por novo sócio",
+      "paragrafos": [
+        "A empresa quase ficou sem caixa em 2024 e só evitou o encerramento quando o investidor norte-americano Jason Mudrick assumiu o controle, em uma operação que levou à saída definitiva de Fitzpatrick. No balanço do ano anterior, auditores registraram dúvidas substanciais sobre a continuidade dos negócios do grupo. O alerta ecoa fracassos recentes do Reino Unido em setores emergentes, como a fabricante de vans elétricas Arrival e a produtora de baterias Britishvolt.",
+        "Diante desse cenário, o presidente-executivo Stuart Simpson afirma que “o preço das ações não está respondendo à tecnologia” e recorre ao banco norte-americano Jefferies para atrair um parceiro estratégico com grande capacidade financeira. Segundo o executivo, a Vertical gastou cerca de um quarto do que desembolsaram alguns rivais diretos. Em setembro, o conselho ganhou o reforço do ex-diretor de operações da Airbus Fabrice Brégier, em um plano que diluirá a participação de Mudrick caso um novo aporte se concretize."
+      ]
+    },
+    {
+      "titulo": "Rotas curtas, preços e corrida global",
+      "paragrafos": [
+        "Os recursos buscados precisam sustentar a companhia até a certificação pela Autoridade de Aviação Civil do Reino Unido, cuja meta adiada aponta para 2029, além de viabilizar uma fábrica capaz de montar 1.000 aeronaves por ano ou um acordo industrial. Comercialmente, há mais de 1.500 pedidos potenciais com companhias como American Airlines, Japan Airlines e a brasileira Gol. Ainda assim, o serviço inicial deve se parecer com o de helicópteros, operando corredores dedicados para clientes de maior renda, longe da lógica ponto a ponto.",
+        "A aposta comercial se apoia no custo de US$ 2,50 a US$ 3 por passageiro por quilômetro, que a empresa diz ficar abaixo de um táxi tradicional de Londres. O trajeto de 12 milhas (cerca de 19 quilômetros) entre Heathrow e Battersea levaria oito minutos, e a rota entre Miami e Fort Lauderdale, 11 minutos. A operadora de helicópteros Bristow Group estima queda de até 70% nos custos. Disputam o mercado as norte-americanas Joby Aviation, Archer Aviation e Beta Technologies, a brasileira Eve Air Mobility, mais atrasada segundo a reportagem, e chinesas como a EHang, que enfrentam resistência regulatória no Ocidente."
+      ]
+    },
+    {
+      "titulo": "Como funciona o projeto técnico",
+      "paragrafos": [
+        "Na decolagem vertical, oito hélices entram em operação. Ao ganhar altura, as quatro dianteiras se inclinam para a frente para iniciar o voo horizontal, enquanto as traseiras param e as asas assumem a sustentação. O processo se inverte no pouso, e a aeronave também consegue pairar, girar no próprio eixo e mover-se lateralmente como um drone. A 1.000 pés de altitude, o ruído previsto fica abaixo de 50 decibéis, próximo ao de uma geladeira, ante 79 decibéis de um helicóptero, embora pousos e decolagens sejam bem mais ruidosos.",
+        "A engenharia aposta em redundância para ganhar a confiança do público. São três computadores de voo e oito motores, cada um ligado à bateria por dois canais; até dois motores podem falhar sem impedir a viagem, e o aparelho consegue planar em caso extremo. Na cabine, ao lado das telas de teste, ficam apenas uma alavanca de potência à esquerda e um manche à direita. Para o chefe de montagem e manutenção, Andy Jenkins, essa arquitetura garante segurança elevada; já o piloto-chefe de testes, Simon Davies, ex-piloto de caças Tornado da Força Aérea Real, destaca que o veículo simplesmente paira se o piloto soltar os controles."
+      ]
+    },
+    {
+      "titulo": "Fábrica enxuta e versão híbrida militar",
+      "paragrafos": [
+        "A estrutura da fabricante é modesta diante de grandes montadoras aeroespaciais. Cerca de 400 funcionários trabalham sobretudo na sede em Bristol, com uma equipe menor em Kemble, incluindo 18 engenheiros de teste de voo e especialistas em propulsão elétrica, aerodinâmica e hélices. Peças como a fuselagem de fibra de carbono chegam sob demanda de fornecedores, mas os pacotes de bateria são montados pela própria empresa em Avonmouth, perto de Bristol, usando células de Taiwan. No voo de nove minutos em Farnborough, a energia gasta custou menos de £ 5, segundo Simpson.",
+        "O exemplar exibido em Farnborough foi desmontado para dar origem a um protótipo híbrido que une baterias e gerador a querosene. A adaptação visa ampliar a autonomia para entre 300 e 400 milhas, chegando a até 1.000 milhas no limite superior, com foco em clientes militares que procuram alternativas mais baratas aos helicópteros para logística. Embora Simpson preveja forte procura após a aprovação regulatória, o obstáculo imediato continua sendo conseguir financiamento suficiente até lá."
+      ]
+    }
+  ],
+  "porQueImporta": "Para o Brasil, o desempenho da Vertical Aerospace reflete dois pontos sensíveis no avanço da mobilidade aérea elétrica. A Gol integra a lista de companhias com pedidos potenciais voltados à conexão entre aeroportos e centros urbanos, enquanto a Eve Air Mobility participa da mesma disputa global por capital e certificação. O caso deixa claro para empresas e passageiros que a tecnologia ainda não está pronta para o uso diário em massa e depende de fôlego financeiro, aprovação regulatória rigorosa e infraestrutura específica antes de chegar às cidades.",
+  "gancho": "Da marca de US$ 2 bilhões a cerca de US$ 40 milhões: a Vertical Aerospace corre para financiar seu eVTOL.",
+  "chamada": "Vertical Aerospace tenta salvar projeto de táxi elétrico",
+  "assuntosImagem": [
+    "Vertical Aerospace",
+    "Air taxi",
+    "Electric aircraft"
+  ],
+  "imagem": {
+    "url": "https://media.guim.co.uk/5830ad6b300a7da9139dfdf470a229a960ad1193/500_0_3760_3008/2000.jpg",
+    "largura": 2000,
+    "altura": 1600,
+    "tipo": "image/jpeg",
+    "fonte": "The Guardian"
+  },
+  "fontes": [
+    {
+      "nome": "The Guardian",
+      "url": "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype",
+      "titulo": "‘A once-in-a-lifetime chance’: can Britain’s flying taxi pioneer live up to the hype?",
+      "publicadoEm": "2027-01-02T12:00:48.000Z",
+      "idioma": "en"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-helium",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2027-01-02T17:18:51.294Z"
+  }
+}

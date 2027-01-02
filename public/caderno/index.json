@@ -1,8 +1,52 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-02T13:15:08.781Z",
-  "proximaAtualizacao": "2027-01-02T17:05:00.000Z",
+  "atualizadoEm": "2027-01-02T17:18:51.294Z",
+  "proximaAtualizacao": "2027-01-02T21:05:00.000Z",
   "posts": [
+    {
+      "slug": "vertical-aerospace-avanca-em-testes-de-taxi-eletrico-mas-busca-20270102",
+      "titulo": "Vertical Aerospace avança em testes de táxi elétrico, mas busca capital para sobreviver",
+      "subtitulo": "Com mais de 1.500 pedidos potenciais, incluindo da Gol, fabricante britânica enfrenta queda drástica no valor de mercado e mira certificação para 2029.",
+      "resumo": "A britânica Vertical Aerospace realiza testes com sua aeronave elétrica de pouso e decolagem vertical enquanto busca um investidor estratégico. Avaliada em cerca de US$ 40 milhões após já ter superado US$ 2 bilhões, a empresa negocia potenciais pedidos com aéreas como American Airlines, Japan Airlines e Gol.",
+      "categoria": "negocios",
+      "tags": [
+        "vertical aerospace",
+        "evtol",
+        "táxi aéreo elétrico",
+        "aviação elétrica",
+        "mercado de tecnologia"
+      ],
+      "publicadoEm": "2027-01-02T17:18:51.294Z",
+      "tempoLeitura": 5,
+      "destaque": 5.21,
+      "imagem": {
+        "url": "https://media.guim.co.uk/5830ad6b300a7da9139dfdf470a229a960ad1193/500_0_3760_3008/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype"
+        }
+      ],
+      "chave": [
+        "once-in-a-lifetime",
+        "chance",
+        "britain",
+        "flying",
+        "taxi",
+        "pioneer",
+        "live",
+        "hype"
+      ],
+      "entidades": [
+        "britain",
+        "aerospace"
+      ],
+      "urls": [
+        "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype"
+      ]
+    },
     {
       "slug": "especialistas-e-lideres-da-industria-projetam-riscos-severos-e-20270102",
       "titulo": "Especialistas e líderes da indústria projetam riscos severos e transformações da inteligência artificial para 2027",
