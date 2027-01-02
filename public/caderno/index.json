@@ -1,8 +1,51 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-02T01:15:03.144Z",
-  "proximaAtualizacao": "2027-01-02T09:05:00.000Z",
+  "atualizadoEm": "2027-01-02T09:10:28.619Z",
+  "proximaAtualizacao": "2027-01-02T13:05:00.000Z",
   "posts": [
+    {
+      "slug": "entenda-o-significado-da-capacidade-em-servicos-de-uma-lava-loucas-20270102",
+      "titulo": "Entenda o significado da capacidade em serviços de uma lava-louças",
+      "subtitulo": "Saiba como escolher a máquina ideal avaliando os hábitos de consumo e o espaço disponível na cozinha",
+      "resumo": "A quantidade de serviços em uma lava-louças indica o volume de utensílios que o aparelho suporta, mas a escolha correta depende dos hábitos culinários e do espaço.",
+      "categoria": "negocios",
+      "tags": [
+        "eletrodomésticos",
+        "cozinha",
+        "consumo",
+        "tecnologia"
+      ],
+      "publicadoEm": "2027-01-02T09:10:28.619Z",
+      "tempoLeitura": 2,
+      "destaque": 4.98,
+      "imagem": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/New_York_Stock_Exchange_-_panoramio_%282%29.jpg/1280px-New_York_Stock_Exchange_-_panoramio_%282%29.jpg",
+        "fonte": "Wikimedia Commons",
+        "reserva": true
+      },
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/eletro/o-que-quer-dizer-a-quantidade-de-servicos-de-uma-lava-loucas-saiba-antes-de-comprar"
+        }
+      ],
+      "chave": [
+        "quer",
+        "dizer",
+        "quantidade",
+        "servicos",
+        "lava-loucas",
+        "saiba",
+        "antes",
+        "comprar"
+      ],
+      "entidades": [
+        "saiba"
+      ],
+      "urls": [
+        "https://canaltech.com.br/eletro/o-que-quer-dizer-a-quantidade-de-servicos-de-uma-lava-loucas-saiba-antes-de-comprar"
+      ]
+    },
     {
       "slug": "pesquisadores-recriam-ondas-quanticas-complexas-usando-filme-de-agua-20270101",
       "titulo": "Pesquisadores recriam ondas quânticas complexas usando filme de água e sabão",

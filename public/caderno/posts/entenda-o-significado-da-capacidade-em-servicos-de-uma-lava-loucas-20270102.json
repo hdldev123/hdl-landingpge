@@ -1,0 +1,87 @@
+{
+  "versao": 1,
+  "slug": "entenda-o-significado-da-capacidade-em-servicos-de-uma-lava-loucas-20270102",
+  "titulo": "Entenda o significado da capacidade em serviços de uma lava-louças",
+  "subtitulo": "Saiba como escolher a máquina ideal avaliando os hábitos de consumo e o espaço disponível na cozinha",
+  "resumo": "A quantidade de serviços em uma lava-louças indica o volume de utensílios que o aparelho suporta, mas a escolha correta depende dos hábitos culinários e do espaço.",
+  "categoria": "negocios",
+  "tags": [
+    "eletrodomésticos",
+    "cozinha",
+    "consumo",
+    "tecnologia"
+  ],
+  "publicadoEm": "2027-01-02T09:10:28.619Z",
+  "atualizadoEm": "2027-01-02T09:10:28.619Z",
+  "tempoLeitura": 2,
+  "palavras": 351,
+  "pontosChave": [
+    "Cada serviço representa um conjunto padrão de onze peças individuais.",
+    "A capacidade nominal varia entre modelos de 8, 10 e 14 serviços.",
+    "O consumo de água e energia depende do uso e não apenas do tamanho.",
+    "Hábitos culinários influenciam mais na escolha do que o número de moradores."
+  ],
+  "secoes": [
+    {
+      "titulo": "O conceito de serviços em eletrodomésticos",
+      "paragrafos": [
+        "A unidade de medida chamada serviço serve para padronizar internacionalmente a capacidade das máquinas de lavar louças. Essa métrica indica o volume total de itens de uso individual que o equipamento consegue higienizar simultaneamente durante um ciclo completo de funcionamento.",
+        "Segundo manuais de fabricantes como a Brastemp, um único serviço engloba pratos rasos, fundos e de sobremesa, além de copos, xícaras, pires e talheres variados. Em média, essa composição padrão soma onze peças para cada unidade contabilizada pela marca no projeto do aparelho."
+      ]
+    },
+    {
+      "titulo": "Diferenças práticas entre os modelos",
+      "paragrafos": [
+        "Os modelos compactos de 8 serviços costumam ser instalados sobre bancadas e atendem bem quem consome refeições simples no cotidiano. No entanto, o espaço interno reduzido pode exigir ciclos extras quando panelas volumosas entram na rotina de preparo dos alimentos.",
+        "As versões intermediárias de 10 serviços oferecem um ganho útil de espaço com largura aproximada de 45 centímetros, sendo fabricadas por marcas como Samsung e Electrolux. Já as opções de 14 serviços alcançam cerca de 60 centímetros e acomodam travessas maiores com facilidade."
+      ]
+    },
+    {
+      "titulo": "Habitos de consumo versus moradores",
+      "paragrafos": [
+        "Muitos consumidores cometem o equívoco de associar o número de serviços diretamente à quantidade exata de residentes na residência. Um casal que cozinha todas as refeições em casa gera um volume expressivo de panelas e recipientes, exigindo um eletrodoméstico mais espaçoso.",
+        "Por outro lado, uma família de quatro pessoas que passa o dia fora e faz poucas refeições no domicílio pode se adaptar perfeitamente a uma máquina menor. Avaliar a frequência com que se cozinha é fundamental para evitar frustrações com o equipamento."
+      ]
+    },
+    {
+      "titulo": "Organização interna e consumo",
+      "paragrafos": [
+        "Duas máquinas com a mesma capacidade nominal podem entregar experiências bem distintas devido ao design dos cestos internos. Marcas como LG, Samsung e Electrolux disponibilizam prateleiras ajustáveis e suportes retráteis que facilitam o encaixe de utensílios complexos.",
+        "O tamanho do equipamento não determina obrigatoriamente um gasto maior de recursos hídricos ou elétricos. Um modelo maior pode ser mais eficiente ao concentrar toda a lavagem diária em um único ciclo completo, otimizando o tempo e os recursos."
+      ]
+    }
+  ],
+  "porQueImporta": "A escolha correta de uma lava-louças evita desperdícios financeiros e garante mais eficiência na rotina doméstica das famílias brasileiras, otimizando o tempo gasto nas tarefas diárias.",
+  "gancho": "A quantidade de serviços de uma lava-louças nem sempre corresponde ao número de moradores da casa.",
+  "chamada": "O que significa a capacidade de uma lava-louças",
+  "assuntosImagem": [
+    "Dishwasher",
+    "Home appliance"
+  ],
+  "imagem": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/New_York_Stock_Exchange_-_panoramio_%282%29.jpg/1280px-New_York_Stock_Exchange_-_panoramio_%282%29.jpg",
+    "largura": 1280,
+    "altura": 850,
+    "tipo": "image/jpeg",
+    "fonte": "Wikimedia Commons",
+    "autor": "TomasEE",
+    "licenca": "CC BY 3.0",
+    "credito": "TomasEE / Wikimedia Commons (CC BY 3.0)",
+    "pagina": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_-_panoramio_(2).jpg",
+    "reserva": true
+  },
+  "fontes": [
+    {
+      "nome": "Canaltech",
+      "url": "https://canaltech.com.br/eletro/o-que-quer-dizer-a-quantidade-de-servicos-de-uma-lava-loucas-saiba-antes-de-comprar",
+      "titulo": "O que quer dizer a \"quantidade de serviços\" de uma lava-louças? Saiba antes de comprar",
+      "publicadoEm": "2027-01-02T09:00:00.000Z",
+      "idioma": "pt"
+    }
+  ],
+  "geracao": {
+    "modelo": "gemini-3.5-flash-lite",
+    "metodo": "ia-a-partir-de-fontes",
+    "geradoEm": "2027-01-02T09:10:28.619Z"
+  }
+}
