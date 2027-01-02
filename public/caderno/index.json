@@ -1,8 +1,50 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-02T09:10:28.619Z",
-  "proximaAtualizacao": "2027-01-02T13:05:00.000Z",
+  "atualizadoEm": "2027-01-02T13:15:08.781Z",
+  "proximaAtualizacao": "2027-01-02T17:05:00.000Z",
   "posts": [
+    {
+      "slug": "especialistas-e-lideres-da-industria-projetam-riscos-severos-e-20270102",
+      "titulo": "Especialistas e líderes da indústria projetam riscos severos e transformações da inteligência artificial para 2027",
+      "subtitulo": "Cenários avaliados por cientistas e executivos do setor abrangem desde colapsos em redes digitais e agentes criminosos autônomos até saltos sem precedentes no desenvolvimento de medicamentos.",
+      "resumo": "Pesquisadores e executivos do setor tecnológico apontam o ano de 2027 como um divisor de águas para a inteligência artificial. Entre as projeções debatidas estão a fragilidade da cibersegurança global, a entrada de robôs humanoides nas residências e os impactos da tecnologia na ciência e no mercado de trabalho.",
+      "categoria": "ia",
+      "tags": [
+        "inteligência artificial",
+        "ia",
+        "cibersegurança",
+        "robótica"
+      ],
+      "publicadoEm": "2027-01-02T13:15:08.781Z",
+      "tempoLeitura": 4,
+      "destaque": 4.92,
+      "imagem": {
+        "url": "https://media.guim.co.uk/f4912ff32cad9a6f9622b352439fc51ef1ea2103/0_0_5000_4000/2000.jpg",
+        "fonte": "The Guardian"
+      },
+      "fontes": [
+        {
+          "nome": "The Guardian",
+          "url": "https://www.theguardian.com/news/2027/jan/02/ai-mob-bosses-first-kill-by-robot-technology-predictions-2027"
+        }
+      ],
+      "chave": [
+        "ai",
+        "mob",
+        "bosses",
+        "first",
+        "kill",
+        "robot",
+        "2027",
+        "troubling",
+        "tech",
+        "predictions"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://www.theguardian.com/news/2027/jan/02/ai-mob-bosses-first-kill-by-robot-technology-predictions-2027"
+      ]
+    },
     {
       "slug": "entenda-o-significado-da-capacidade-em-servicos-de-uma-lava-loucas-20270102",
       "titulo": "Entenda o significado da capacidade em serviços de uma lava-louças",
