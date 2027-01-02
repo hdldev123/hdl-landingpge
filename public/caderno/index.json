@@ -1,8 +1,46 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01T21:06:43.895Z",
-  "proximaAtualizacao": "2027-01-02T01:05:00.000Z",
+  "atualizadoEm": "2027-01-02T01:15:03.144Z",
+  "proximaAtualizacao": "2027-01-02T09:05:00.000Z",
   "posts": [
+    {
+      "slug": "pesquisadores-recriam-ondas-quanticas-complexas-usando-filme-de-agua-20270101",
+      "titulo": "Pesquisadores recriam ondas quânticas complexas usando filme de água e sabão",
+      "subtitulo": "Experimento de baixo custo com lâmina de detergente reproduz padrões de fluidos quânticos e facilita observações em laboratório",
+      "resumo": "Cientistas da Universidade Tsinghua demonstraram que ondulações em películas de sabão compartilham o mesmo comportamento matemático de fluidos quânticos, abrindo caminho para estudos mais acessíveis.",
+      "categoria": "ciencia",
+      "tags": [
+        "ciencia",
+        "fisica",
+        "pesquisa",
+        "estudo"
+      ],
+      "publicadoEm": "2027-01-02T01:15:03.144Z",
+      "tempoLeitura": 4,
+      "destaque": 5.07,
+      "imagem": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1287697251-1152x648.jpg",
+        "fonte": "Ars Technica"
+      },
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles"
+        }
+      ],
+      "chave": [
+        "exotic",
+        "quantum",
+        "vortexes",
+        "modeled",
+        "soap",
+        "bubbles"
+      ],
+      "entidades": [],
+      "urls": [
+        "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles"
+      ]
+    },
     {
       "slug": "o-que-esperar-dos-principais-lancamentos-automotivos-no-brasil-para-20270101",
       "titulo": "O que esperar dos principais lançamentos automotivos no Brasil para 2027",
